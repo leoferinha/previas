@@ -1,0 +1,151 @@
+{
+  "cidade": "Arapoti - PR",
+  "data": "17/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "oficinas": [
+    {
+      "slug": "mecanica-la-arapoti",
+      "nome": "Mecânica L.A",
+      "titulo": "Mecânica e socorro para leves, pesados e máquinas agrícolas.",
+      "slogan": "Manutenção de carros, caminhões e máquinas agrícolas em Arapoti. Chame no WhatsApp e receba seu orçamento.",
+      "bio": "Mecânica e socorro em Arapoti - PR.\nLeves, pesados e máquinas agrícolas.",
+      "cor": "#2B5C9E",
+      "whatsapp": "5543999338550",
+      "telefone": "(43) 99933-8550",
+      "endereco": "R. Francisco Luis Esteves, 254 - Bosque, Arapoti - PR",
+      "horarios": {"dom": null, "seg": ["08:00","18:00"], "ter": ["08:00","18:00"], "qua": ["08:00","18:00"], "qui": ["08:00","18:00"], "sex": ["08:00","18:00"], "sab": ["08:00","18:00"]},
+      "servicos": [
+        {"titulo": "Veículos leves", "texto": "Manutenção e reparo de carros e utilitários."},
+        {"titulo": "Veículos pesados", "texto": "Caminhões e ônibus, da revisão ao reparo."},
+        {"titulo": "Máquinas agrícolas", "texto": "Manutenção de tratores e implementos."},
+        {"titulo": "Socorro mecânico", "texto": "Atendimento onde o veículo parou."},
+        {"titulo": "Freios e suspensão", "texto": "Diagnóstico e troca de peças com orçamento antes."},
+        {"titulo": "Revisão preventiva", "texto": "Evite parar no meio da safra ou da viagem."}
+      ],
+      "diferenciais": [
+        {"titulo": "Do carro ao trator", "texto": "Leves, pesados e agrícolas no mesmo lugar."},
+        {"titulo": "Socorro mecânico", "texto": "Seu veículo parou? Chame no WhatsApp."},
+        {"titulo": "Gestão feminina", "texto": "Empresa que se identifica como de propriedade de mulheres no Google."}
+      ],
+      "faq": [{"p": "Vocês atendem fora da oficina?", "r": "Sim, fazemos socorro mecânico. Chame no WhatsApp com a localização."}],
+      "problema": "O link de site que aparece no Google deles (business.google.com/website/mecanica-la) dá erro 404. Esses sites do Google foram desativados em 2024. Nota 4,3 com 4 avaliações, sem Instagram.",
+      "conferir": "Socorro e atendimento a máquinas agrícolas vêm do nome no Google; o FAQ sobre socorro é suposição.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti no Google e vi que o link de site da Mecânica L.A leva pra uma página de erro. Aqueles sites do próprio Google foram desativados em 2024, então quem clica pra conhecer vocês não encontra nada.\n\nTomei a liberdade de montar uma prévia de como poderia ficar, já com o horário e o WhatsApp de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "santana-auto-socorro-arapoti",
+      "nome": "Santana Auto Socorro",
+      "titulo": "Socorro mecânico 24 horas em Arapoti.",
+      "slogan": "Carro parou? A gente vai até você, de dia ou de madrugada. Chame no WhatsApp.",
+      "bio": "Socorro mecânico 24 horas em Arapoti - PR.\nChame no WhatsApp.",
+      "cor": "#B8322A",
+      "animacao": "pneu",
+      "whatsapp": "5543999827239",
+      "telefone": "(43) 99982-7239",
+      "endereco": "Av. Johannes Salomons, 62 - Arapoti - PR",
+      "nota": 4.6, "avaliacoes": 11,
+      "horarios": {"dom": ["00:00","24:00"], "seg": ["00:00","24:00"], "ter": ["00:00","24:00"], "qua": ["00:00","24:00"], "qui": ["00:00","24:00"], "sex": ["00:00","24:00"], "sab": ["00:00","24:00"]},
+      "servicos": [
+        {"titulo": "Socorro 24 horas", "texto": "Atendimento onde o carro parou, a qualquer hora."},
+        {"titulo": "Pane elétrica e bateria", "texto": "Carga e troca de bateria no local."},
+        {"titulo": "Mecânica geral", "texto": "Reparo e manutenção na oficina."},
+        {"titulo": "Freios e suspensão", "texto": "Diagnóstico e troca de peças."},
+        {"titulo": "Troca de óleo", "texto": "Óleo e filtros na hora."},
+        {"titulo": "Revisão antes de viajar", "texto": "Pra não ter surpresa na estrada."}
+      ],
+      "diferenciais": [
+        {"titulo": "24 horas, todos os dias", "texto": "Inclusive fim de semana e feriado."},
+        {"titulo": "Vamos até você", "texto": "Mande a localização pelo WhatsApp."},
+        {"titulo": "Nota 4,6 no Google", "texto": "Avaliado por clientes de Arapoti."}
+      ],
+      "problema": "Socorro 24h com nota 4,6 (11 avaliações), mas sem site e sem Instagram. Quem está com o carro parado procura no celular e chama o primeiro que passa confiança.",
+      "conferir": "Serviços de pane elétrica e bateria são suposição pelo tipo de negócio.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei socorro mecânico em Arapoti e vi que vocês atendem 24 horas e têm nota 4,6 no Google, mas ainda sem site nem Instagram. Quem está com o carro parado de madrugada procura no celular e chama quem aparece mais completo.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "oficina-do-natto-arapoti",
+      "nome": "Oficina do Natto",
+      "titulo": "Mecânica de confiança no centro de Arapoti.",
+      "slogan": "Manutenção do seu carro com orçamento pelo WhatsApp e conversa franca.",
+      "bio": "Oficina mecânica em Arapoti - PR.\nOrçamento pelo WhatsApp.",
+      "cor": "#C8501E",
+      "whatsapp": "5543996345739",
+      "telefone": "(43) 99634-5739",
+      "endereco": "R. Francisco Lemes Ribeiro, 77 - Arapoti - PR",
+      "nota": 5.0, "avaliacoes": 3,
+      "horarios": {"dom": null, "seg": ["08:00","18:00"], "ter": ["08:00","18:00"], "qua": ["08:00","18:00"], "qui": ["08:00","18:00"], "sex": ["08:00","18:00"], "sab": ["08:00","12:00"]},
+      "servicos": [
+        {"titulo": "Revisão", "texto": "Check-up dos itens de segurança do seu carro."},
+        {"titulo": "Troca de óleo e filtros", "texto": "Na hora, com o óleo certo pro seu motor."},
+        {"titulo": "Freios", "texto": "Pastilhas, discos e fluido."},
+        {"titulo": "Suspensão", "texto": "Amortecedores, buchas e terminais."},
+        {"titulo": "Motor", "texto": "Diagnóstico e reparo."},
+        {"titulo": "Embreagem", "texto": "Troca e regulagem."}
+      ],
+      "diferenciais": [
+        {"titulo": "Nota 5 no Google", "texto": "Todos os clientes que avaliaram deram 5 estrelas."},
+        {"titulo": "Orçamento pelo WhatsApp", "texto": "Mande uma mensagem e combine o melhor horário."},
+        {"titulo": "No centro", "texto": "Na Rua Francisco Lemes Ribeiro, fácil de chegar."}
+      ],
+      "problema": "Nota 5,0, mas só 3 avaliações, sem site e sem Instagram. Perfil novo no Google, ainda dá pra construir do jeito certo.",
+      "conferir": "Lista de serviços é genérica de oficina.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Natto já tem nota 5 no Google, mas ainda sem site nem Instagram. É o momento certo pra construir isso, antes dos concorrentes.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário e WhatsApp: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "oficina-do-maxuxo-arapoti",
+      "nome": "Oficina do Maxuxo",
+      "titulo": "Seu carro em boas mãos, de segunda a sexta.",
+      "slogan": "Oficina mecânica em Arapoti, das 7h30 às 18h30. Orçamento sem compromisso pelo WhatsApp.",
+      "bio": "Oficina mecânica em Arapoti - PR.\nSegunda a sexta, 7h30 às 18h30.",
+      "cor": "#2F7D4F",
+      "whatsapp": "5543920035180",
+      "telefone": "(43) 92003-5180",
+      "endereco": "R. Luís Huges, 404 - Arapoti - PR",
+      "horarios": {"dom": null, "sab": null, "seg": ["07:30","18:30"], "ter": ["07:30","18:30"], "qua": ["07:30","18:30"], "qui": ["07:30","18:30"], "sex": ["07:30","18:30"]},
+      "servicos": [
+        {"titulo": "Revisão", "texto": "Check-up completo antes de viajar."},
+        {"titulo": "Troca de óleo e filtros", "texto": "Rápido e com o óleo certo."},
+        {"titulo": "Freios", "texto": "Pastilhas, discos e fluido."},
+        {"titulo": "Suspensão", "texto": "Amortecedores e alinhamento."},
+        {"titulo": "Motor", "texto": "Diagnóstico e reparo."},
+        {"titulo": "Arrefecimento", "texto": "Radiador, mangueiras e bomba d'água."}
+      ],
+      "diferenciais": [
+        {"titulo": "Abre às 7h30", "texto": "Deixe o carro antes do trabalho."},
+        {"titulo": "Até 18h30", "texto": "E busque depois do expediente."},
+        {"titulo": "Orçamento pelo WhatsApp", "texto": "Combine tudo sem sair de casa."}
+      ],
+      "problema": "Perfil no Google com 1 avaliação, sem site e sem Instagram. Horário bom (7h30 às 18h30) que ninguém vê.",
+      "conferir": "Lista de serviços é genérica de oficina. O número começa com 9200, confira se é WhatsApp.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Maxuxo abre às 7h30 e vai até 18h30, um horário ótimo pra quem trabalha, mas no Google ainda aparece sem site, sem Instagram e com só 1 avaliação.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "mecanica-ferreira-arapoti",
+      "nome": "Mecânica Ferreira",
+      "titulo": "Mecânica em Arapoti, com orçamento antes do serviço.",
+      "slogan": "Manutenção e reparo do seu carro. Chame no WhatsApp e combine o melhor horário.",
+      "bio": "Oficina mecânica em Arapoti - PR.\nSegunda a sábado.",
+      "cor": "#9A6418",
+      "whatsapp": "5543999210869",
+      "telefone": "(43) 99921-0869",
+      "endereco": "R. Gov. Parigot de Souza - Arapoti - PR",
+      "horarios": {"dom": null, "seg": ["07:30","11:30","13:00","18:00"], "ter": ["07:30","11:30","13:00","18:00"], "qua": ["07:30","11:30","13:00","18:00"], "qui": ["07:30","11:30","13:00","18:00"], "sex": ["07:30","11:30","13:00","18:00"], "sab": ["07:30","11:30"]},
+      "servicos": [
+        {"titulo": "Revisão", "texto": "Check-up dos itens de segurança."},
+        {"titulo": "Troca de óleo e filtros", "texto": "Na hora."},
+        {"titulo": "Freios", "texto": "Pastilhas, discos e fluido."},
+        {"titulo": "Suspensão", "texto": "Amortecedores, buchas e terminais."},
+        {"titulo": "Motor", "texto": "Diagnóstico e reparo."},
+        {"titulo": "Embreagem", "texto": "Troca e regulagem."}
+      ],
+      "diferenciais": [
+        {"titulo": "Segunda a sábado", "texto": "Sábado de manhã também."},
+        {"titulo": "Orçamento antes", "texto": "Você sabe o valor antes do serviço."},
+        {"titulo": "WhatsApp direto", "texto": "Fale direto com a oficina."}
+      ],
+      "problema": "Sem site e sem Instagram. Nota 3,7 com 6 avaliações: uma ou duas avaliações boas de clientes satisfeitos já mudam a média. Gancho pro pacote Google.",
+      "conferir": "Endereço sem número no Google. 'Orçamento antes' é suposição: confirme na conversa. Tom da mensagem: não fale da nota baixa de cara.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Mecânica Ferreira aparece no Google sem site, sem Instagram e com poucas avaliações. Dá pra melhorar bastante isso com pouco trabalho, inclusive incentivando os clientes satisfeitos a avaliar.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

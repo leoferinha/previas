@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links</title>
+<meta name="theme-color" content="#F3F0EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DO CLIENTE — árvore de links (link da bio)
+   ============================================================ */
+const CONFIG = {
+  "previa": true,
+  "nome": "Mecânica L.A",
+  "descricao": "Mecânica e socorro em Arapoti - PR.\nLeves, pesados e máquinas agrícolas.",
+  "cor": "#2B5C9E",
+  "logo": "",
+  "capa": "",
+  "whatsapp": "5543999338550",
+  "mensagemWhats": "Olá! Vim pelo Instagram e gostaria de um orçamento.",
+  "horarios": {
+    "dom": null,
+    "seg": [
+      "08:00",
+      "18:00"
+    ],
+    "ter": [
+      "08:00",
+      "18:00"
+    ],
+    "qua": [
+      "08:00",
+      "18:00"
+    ],
+    "qui": [
+      "08:00",
+      "18:00"
+    ],
+    "sex": [
+      "08:00",
+      "18:00"
+    ],
+    "sab": [
+      "08:00",
+      "18:00"
+    ]
+  },
+  "destaque": null,
+  "links": [
+    {
+      "titulo": "Pedir orçamento no WhatsApp",
+      "tipo": "whats"
+    },
+    {
+      "titulo": "Site",
+      "sub": "Serviços, horários e endereço",
+      "url": "https://leoferinha.github.io/previas/mecanica-la-arapoti/"
+    },
+    {
+      "titulo": "Como chegar",
+      "sub": "R. Francisco Luis Esteves, 254",
+      "url": "https://www.google.com/maps/dir/?api=1&destination=R.%20Francisco%20Luis%20Esteves%2C%20254%20-%20Bosque%2C%20Arapoti%20-%20PR"
+    },
+    {
+      "titulo": "Ligar",
+      "sub": "(43) 99933-8550",
+      "url": "tel:+5543999338550"
+    }
+  ],
+  "instagram": "",
+  "creditos": {
+    "texto": "Leonardo Plinta",
+    "url": "https://www.linkedin.com/in/leoplinta/"
+  }
+};
+</script>
+<style>
+:root{--c:#C8501E;--paper:#F3F0EA;--paper2:#EAE6DE;--ink:#151412;--mut:#76726A;--line:#D9D4CA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.capa{height:190px;background:var(--ink) center/cover no-repeat;position:relative}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,20,18,0) 40%,rgba(21,20,18,.35))}
+.capa.vazia{display:none}
+.capa.vazia + main .topo{margin-top:0;padding-top:48px}
+main{width:min(460px,100%);margin:0 auto;padding:0 22px 40px}
+.topo{margin-top:-46px;position:relative;z-index:2}
+.av{width:92px;height:92px;border-radius:14px;border:4px solid var(--paper);object-fit:cover;background:var(--paper)}
+.mono{width:92px;height:92px;border-radius:14px;border:4px solid var(--paper);background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:1.7rem;letter-spacing:.02em}
+h1{font-size:1.65rem;font-weight:700;letter-spacing:-.03em;margin-top:16px;line-height:1.1}
+.desc{color:var(--mut);margin-top:8px;white-space:pre-line;line-height:1.5;font-size:.98rem}
+.aberto{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.88rem;color:var(--ink)}
+.aberto i{width:7px;height:7px;border-radius:50%;background:#a19c92}
+.aberto.on i{background:#2E9B55;animation:p 2.2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(46,155,85,.45)}70%{box-shadow:0 0 0 8px rgba(46,155,85,0)}100%{box-shadow:0 0 0 0 rgba(46,155,85,0)}}
+.dest{display:block;margin-top:26px;padding:18px 20px;border-radius:8px;background:var(--c);color:#fff;position:relative;overflow:hidden}
+.dest small{font-size:.78rem;opacity:.8}
+.dest b{display:block;font-size:1.08rem;font-weight:600;margin-top:2px}
+.dest::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.2rem;transition:transform .2s}
+.dest:hover::after{transform:translate(4px,-50%)}
+.links{margin-top:8px}
+.l{display:flex;align-items:center;gap:14px;padding:18px 2px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.l:hover{padding-left:12px;padding-right:12px;background:var(--paper2)}
+.l div{flex:1}
+.l b{display:block;font-weight:600;font-size:1.02rem}
+.l small{color:var(--mut);font-size:.86rem}
+.l .s{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:background .25s,color .25s,border-color .25s}
+.l:hover .s{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.l .s svg{width:13px;height:13px}
+.l.wa{background:var(--ink);color:var(--paper);border-radius:8px;padding:18px 18px;margin:18px 0 6px;border:0}
+.l.wa:hover{background:#000}
+.l.wa .s{border-color:rgba(243,240,234,.3)}
+.l.wa svg.z{width:22px;height:22px;color:#5CC27A;flex:none}
+.rod{margin-top:34px;display:flex;justify-content:space-between;font-size:.84rem;color:var(--mut)}
+.rod a:hover{color:var(--ink)}
+.rv{opacity:0;transform:translateY(12px);animation:in .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.previa-marca{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.previa-marca div{position:absolute;inset:-50%;transform:rotate(-24deg);display:flex;flex-wrap:wrap;gap:70px 90px;align-content:center;justify-content:center;font-weight:800;font-size:1.8rem;letter-spacing:.2em;color:rgba(128,120,110,.13)}
+.previa-barra{position:sticky;top:0;z-index:31;background:var(--c);color:#fff;font-size:.82rem;padding:9px 16px;text-align:center}
+@media (prefers-reduced-motion:reduce){.rv{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="capa" id="capa"></div>
+<main>
+  <div class="topo rv"><div id="av"></div><h1 id="nome"></h1><p class="desc" id="desc"></p><div class="aberto" id="ab"><i></i><span id="abt"></span></div></div>
+  <div id="dest"></div>
+  <nav class="links" id="links"></nav>
+  <div class="rod rv" id="rod"></div>
+</main>
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const seta = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg>';
+const zap = '<svg class="z" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>';
+document.documentElement.style.setProperty("--c", C.cor);
+document.title = C.nome;
+if (C.capa) $("capa").style.backgroundImage = `url("${C.capa}")`; else $("capa").classList.add("vazia");
+const ini = C.nome.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+$("av").innerHTML = C.logo ? `<img class="av" src="${esc(C.logo)}" alt="">` : `<div class="mono">${esc(ini)}</div>`;
+$("nome").textContent = C.nome; $("desc").textContent = C.descricao;
+
+const D = ["dom","seg","ter","qua","qui","sex","sab"], n = new Date(), d = n.getDay(), mi = n.getHours() * 60 + n.getMinutes();
+const m = s => { const [h, mm] = s.split(":").map(Number); return h * 60 + mm; };
+const h = C.horarios[D[d]] || [], pr = []; for (let i = 0; i < h.length; i += 2) pr.push([h[i], h[i + 1]]);
+const at = pr.find(([a, b]) => mi >= m(a) && mi < m(b)), px = pr.find(([a]) => mi < m(a));
+$("ab").classList.toggle("on", !!at);
+$("abt").textContent = at ? (h[0] === "00:00" && h[1] === "24:00" ? "Aberto agora, 24 horas" : `Aberto agora, até ${at[1]}`) : (px ? `Abre hoje às ${px[0]}` : "Fechado agora. Pode chamar no WhatsApp");
+
+const waUrl = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.mensagemWhats)}`;
+if (C.destaque) $("dest").innerHTML = `<a class="dest rv" style="animation-delay:.08s" href="${esc(C.destaque.url)}" target="_blank" rel="noopener"><small>${esc(C.destaque.titulo)}</small><b>${esc(C.destaque.texto)}</b></a>`;
+$("links").innerHTML = C.links.map((l, i) => {
+  const url = l.tipo === "whats" ? waUrl : l.url, ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+  const delay = `style="animation-delay:${.14 + i * .06}s"`;
+  if (l.tipo === "whats") return `<a class="l wa rv" ${delay} href="${esc(url)}"${ext}>${zap}<div><b>${esc(l.titulo)}</b></div><span class="s">${seta}</span></a>`;
+  return `<a class="l rv" ${delay} href="${esc(url)}"${ext}><div><b>${esc(l.titulo)}</b>${l.sub ? `<small>${esc(l.sub)}</small>` : ""}</div><span class="s">${seta}</span></a>`;
+}).join("");
+if (C.previa) {
+  document.body.insertAdjacentHTML("afterbegin", `<div class="previa-barra"><b>Prévia gratuita</b> feita para ${esc(C.nome)}</div>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="previa-marca"><div>${"<span>PRÉVIA</span>".repeat(60)}</div></div>`);
+  const r = document.createElement("meta"); r.name = "robots"; r.content = "noindex,nofollow"; document.head.appendChild(r);
+}
+$("rod").innerHTML = (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">@${esc(C.instagram)}</a>` : "<span></span>") + `<a href="${esc(C.creditos.url)}" target="_blank" rel="noopener">${esc(C.creditos.texto)}</a>`;
+</script>
+</body>
+</html>

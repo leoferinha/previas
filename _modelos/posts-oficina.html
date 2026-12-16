@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de posts · Oficina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#E6E2DA;color:#151412;display:grid;grid-template-columns:360px 1fr;min-height:100vh}
+aside{background:#F3F0EA;border-right:1px solid #D9D4CA;padding:24px;overflow:auto;max-height:100vh;position:sticky;top:0}
+h1{font-size:1.1rem;font-weight:700;letter-spacing:-.02em}
+.sub{color:#76726A;font-size:.85rem;margin:4px 0 22px}
+.bloco{border-top:1px solid #D9D4CA;padding:18px 0}
+.tit{font-size:.78rem;color:#76726A;margin-bottom:10px}
+label{display:block;font-size:.82rem;color:#3A3833;margin:12px 0 5px}
+input[type=text],textarea{width:100%;background:#fff;border:1px solid #D9D4CA;border-radius:6px;color:#151412;padding:9px 11px;font:inherit;font-size:.9rem}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#151412}
+textarea{min-height:80px;resize:vertical}
+input[type=file]{font-size:.8rem}
+input[type=color]{width:42px;height:32px;border:1px solid #D9D4CA;border-radius:6px;background:#fff;cursor:pointer;padding:2px}
+.row{display:flex;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:8px 12px;border-radius:6px;border:1px solid #D9D4CA;background:#fff;font:inherit;font-size:.84rem;cursor:pointer;color:#3A3833}
+.seg button.on{background:#151412;color:#F3F0EA;border-color:#151412}
+.acts{display:grid;gap:8px;padding-top:18px;border-top:1px solid #D9D4CA}
+.b{padding:12px;border-radius:6px;border:1px solid #151412;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+.b1{background:#151412;color:#F3F0EA}
+.b2{background:transparent;color:#151412}
+.hint{font-size:.78rem;color:#76726A;margin-top:12px;line-height:1.5}
+main{display:flex;justify-content:center;align-items:flex-start;padding:32px}
+canvas{width:min(440px,88vw);height:auto;border-radius:4px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
+canvas.story{width:min(380px,80vw)}
+@media (max-width:860px){body{grid-template-columns:1fr}aside{position:static;max-height:none}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Gerador de posts</h1>
+  <p class="sub">Troque a marca uma vez, edite os textos e baixe em PNG.</p>
+  <div class="bloco">
+    <div class="tit">Marca do cliente</div>
+    <label>Nome</label><input type="text" id="nome">
+    <label>WhatsApp</label><input type="text" id="zap">
+    <label>Instagram (sem @)</label><input type="text" id="insta">
+    <label>Cor de destaque</label><div class="row"><input type="color" id="cor"></div>
+    <label>Logo (opcional)</label><input type="file" id="logo" accept="image/*">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="previa" checked> Marca d'água "PRÉVIA" (pra prospecção)</label>
+  </div>
+  <div class="bloco"><div class="tit">Modelo</div><div class="seg" id="tabs"></div></div>
+  <div class="bloco"><div class="tit">Formato</div><div class="seg" id="fmt"><button data-f="feed" class="on">Feed 4:5</button><button data-f="story">Story 9:16</button></div></div>
+  <div class="bloco" id="campos"></div>
+  <div class="acts"><button class="b b1" id="baixar">Baixar PNG</button><button class="b b2" id="todos">Baixar os 6 modelos</button></div>
+  <p class="hint">Pro agendador: salve como <b>AAAA-MM-DD_HHMM_feed.png</b> ou <b>_story.png</b> na pasta do cliente.</p>
+</aside>
+<main><canvas id="cv" width="1080" height="1350"></canvas></main>
+
+<script>
+/* ===== marca padrão ===== */
+const MARCA = { nome: "Auto Center Rodrigues", zap: "(15) 99999-9999", insta: "autocenterrodrigues", cor: "#C8501E" };
+const PAPER = "#F3F0EA", INK = "#151412", MUT = "#76726A", LINE = "#D9D4CA";
+
+const MODELOS = {
+  dica: { rotulo: "Dica", campos: {
+    selo: ["Selo", "Dica do mecânico"],
+    titulo: ["Título", "Quando trocar o óleo do carro?"],
+    texto: ["Texto", "A cada 5 a 10 mil km ou 6 meses, o que vier primeiro. Óleo vencido desgasta o motor e aumenta o consumo.", "area"],
+    cta: ["Chamada", "Agende sua troca pelo WhatsApp"] } },
+  promo: { rotulo: "Promoção", campos: {
+    selo: ["Selo", "Promoção de dezembro"],
+    servico: ["Serviço", "Troca de óleo + filtro"],
+    preco: ["Preço", "R$ 149"],
+    detalhe: ["Detalhe", "Até 31/12. Mão de obra inclusa."],
+    cta: ["Chamada", "Chame no WhatsApp"] } },
+  antes: { rotulo: "Antes e depois", campos: {
+    titulo: ["Título", "Faróis como novos"],
+    sub: ["Serviço", "Revitalização de faróis"],
+    fotoA: ["Foto antes", "", "foto"],
+    fotoB: ["Foto depois", "", "foto"] } },
+  depo: { rotulo: "Depoimento", campos: {
+    texto: ["Depoimento (real, do Google)", "Atendimento honesto. Me mostraram a peça velha e cobraram exatamente o combinado.", "area"],
+    nome: ["Nome", "Marcos S."],
+    origem: ["Origem", "Avaliação no Google"] } },
+  aviso: { rotulo: "Aviso", campos: {
+    selo: ["Selo", "Aviso"],
+    titulo: ["Título", "Sábado aberto até o meio-dia"],
+    texto: ["Texto", "Aproveite pra revisar o carro antes de viajar no fim de ano.", "area"] } },
+  lista: { rotulo: "Checklist", campos: {
+    selo: ["Selo", "Fique atento"],
+    titulo: ["Título", "5 sinais de que o freio pede revisão"],
+    itens: ["Itens (um por linha)", "Barulho ao frear\nPedal mais baixo ou mole\nCarro puxando pro lado\nVibração no volante\nLuz do freio acesa no painel", "area"],
+    cta: ["Chamada", "Revisão de freios? Chame a gente"] } }
+};
+
+let atual = "dica", formato = "feed", logoImg = null;
+const fotos = {}, dados = {};
+for (const [k, m] of Object.entries(MODELOS)) { dados[k] = {}; for (const [c, v] of Object.entries(m.campos)) dados[k][c] = v[1]; }
+const $ = id => document.getElementById(id), cv = $("cv"), x = cv.getContext("2d");
+
+["nome", "zap", "insta", "cor"].forEach(k => { $(k).value = MARCA[k]; $(k).oninput = () => { MARCA[k] = $(k).value; render(); }; });
+let previa = true; $("previa").onchange = e => { previa = e.target.checked; render(); };
+$("logo").onchange = e => carrega(e, im => logoImg = im);
+function carrega(e, fn) { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.onload = () => { fn(im); render(); }; im.src = URL.createObjectURL(f); }
+
+$("tabs").innerHTML = Object.entries(MODELOS).map(([k, m]) => `<button data-k="${k}" class="${k === atual ? "on" : ""}">${m.rotulo}</button>`).join("");
+$("tabs").onclick = e => { const k = e.target.dataset.k; if (!k) return; atual = k; [...$("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.k === k)); campos(); render(); };
+$("fmt").onclick = e => {
+  const f = e.target.dataset.f; if (!f) return; formato = f;
+  [...$("fmt").children].forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  cv.height = f === "feed" ? 1350 : 1920; cv.classList.toggle("story", f === "story"); render();
+};
+
+function campos() {
+  const box = $("campos"); box.innerHTML = '<div class="tit">Textos</div>';
+  for (const [c, [rot, , tipo]] of Object.entries(MODELOS[atual].campos)) {
+    const l = document.createElement("label"); l.textContent = rot; box.appendChild(l);
+    let el;
+    if (tipo === "foto") { el = document.createElement("input"); el.type = "file"; el.accept = "image/*"; el.onchange = e => carrega(e, im => fotos[c] = im); }
+    else { el = document.createElement(tipo === "area" ? "textarea" : "input"); if (tipo !== "area") el.type = "text"; el.value = dados[atual][c]; el.oninput = () => { dados[atual][c] = el.value; render(); }; }
+    box.appendChild(el);
+  }
+}
+
+/* ===== desenho ===== */
+const W = 1080, M = 90; let H = 1350;
+const F = (p, s) => `${p} ${Math.round(s)}px Archivo`;
+function rr(px, py, w, h, r) { x.beginPath(); x.roundRect(px, py, w, h, r); }
+function quebra(t, maxW) { const out = []; for (const par of String(t).split("\n")) { let ln = ""; for (const w of par.split(" ")) { const tt = ln ? ln + " " + w : w; if (x.measureText(tt).width > maxW && ln) { out.push(ln); ln = w; } else ln = tt; } out.push(ln); } return out; }
+function escreve(t, px, py, maxW, lh, max = 99) { const ls = quebra(t, maxW).slice(0, max); ls.forEach((l, i) => x.fillText(l, px, py + i * lh)); return py + (ls.length - 1) * lh; }
+function cabe(t, peso, maxW, maxL, ini, min) { let s = ini; while (s > min) { x.font = F(peso, s); if (quebra(t, maxW).length <= maxL) break; s -= 3; } x.font = F(peso, s); return s; }
+function track(t, px, py, sp) { let cx = px; for (const ch of t) { x.fillText(ch, cx, py); cx += x.measureText(ch).width + sp; } }
+function claro(hex) { const n = parseInt(hex.slice(1), 16); return (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) > 160; }
+function capa(img, px, py, w, h, r) { x.save(); rr(px, py, w, h, r); x.clip(); const s = Math.max(w / img.width, h / img.height); x.drawImage(img, px + (w - img.width * s) / 2, py + (h - img.height * s) / 2, img.width * s, img.height * s); x.restore(); }
+function iniciais() { return MARCA.nome.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join("").toUpperCase(); }
+
+function fundo(cor) {
+  x.fillStyle = cor; x.fillRect(0, 0, W, H);
+  // textura sutil de papel
+  x.save(); x.globalAlpha = cor === PAPER ? .035 : .05; x.fillStyle = cor === PAPER ? "#000" : "#fff";
+  for (let i = 0; i < 2200; i++) x.fillRect((i * 7919) % W, (i * 104729) % H, 2, 2);
+  x.restore();
+}
+function selo(t, py, cor) { x.fillStyle = cor; x.fillRect(M, py - 9, 28, 2); x.font = F(500, 30); x.fillText(t, M + 44, py); }
+function botao(t, py, bg, fg) {
+  x.font = F(600, 34); const w = x.measureText(t + "   →").width + 76;
+  rr(M, py, w, 92, 10); x.fillStyle = bg; x.fill(); x.fillStyle = fg; x.fillText(t + "   →", M + 38, py + 58); return py + 92;
+}
+function rodape(tema) {
+  const y = formato === "story" ? H - 290 : H - 160; // story: logo acima da barra de resposta do Instagram
+  const fg = tema === "ink" || tema === "cor" ? PAPER : INK, sub = tema === "ink" ? "rgba(243,240,234,.55)" : tema === "cor" ? "rgba(255,255,255,.75)" : MUT;
+  x.fillStyle = tema === "papel" ? LINE : "rgba(255,255,255,.22)"; x.fillRect(M, y - 36, W - 2 * M, 2);
+  if (logoImg) capa(logoImg, M, y, 76, 76, 10);
+  else { rr(M + 1, y + 1, 74, 74, 10); x.lineWidth = 2.5; x.strokeStyle = fg; x.stroke(); x.fillStyle = fg; x.font = F(700, 28); x.textAlign = "center"; x.fillText(iniciais(), M + 38, y + 48); x.textAlign = "left"; }
+  x.fillStyle = fg; x.font = F(600, 32); x.fillText(MARCA.nome, M + 100, y + 34);
+  x.fillStyle = sub; x.font = F(400, 27); x.fillText(MARCA.insta ? "@" + MARCA.insta : "", M + 100, y + 70);
+  x.textAlign = "right"; x.fillStyle = fg; x.font = F(600, 30); x.fillText(MARCA.zap, W - M, y + 34);
+  x.fillStyle = sub; x.font = F(400, 25); x.fillText("WhatsApp", W - M, y + 70); x.textAlign = "left";
+}
+
+/* cada modelo: (dados, escala, topo) → devolve onde terminou. tema = cor do fundo */
+const R = {
+  dica: { tema: "papel", draw(d, S, t) {
+    x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
+    x.fillStyle = INK; const s = cabe(d.titulo, 700, W - 2 * M, 4, 124 * S, 60);
+    let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.02);
+    x.fillStyle = "#4A4740"; x.font = F(400, 40 * S); y = escreve(d.texto, M, y + 60 + 40 * S, W - 2 * M - 60, 56 * S, 6);
+    return botao(d.cta, y + 60, INK, PAPER);
+  } },
+  promo: { tema: "ink", draw(d, S, t) {
+    x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
+    x.fillStyle = PAPER; const s = cabe(d.servico, 700, W - 2 * M, 3, 112 * S, 56);
+    let y = escreve(d.servico, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.02);
+    x.fillStyle = "rgba(243,240,234,.55)"; x.font = F(400, 34 * S); x.fillText("por", M, y + 40 + 34 * S);
+    const ps = cabe(d.preco, 700, W - 2 * M, 1, 260 * S, 100); x.fillStyle = MARCA.cor; x.fillText(d.preco, M - 10, y + 40 + 34 * S + ps * .88);
+    y = y + 40 + 34 * S + ps * .88;
+    x.fillStyle = "rgba(243,240,234,.7)"; x.font = F(400, 34 * S); y = escreve(d.detalhe, M, y + 40 + 34 * S, W - 2 * M, 46 * S, 2);
+    return botao(d.cta, y + 50, PAPER, INK);
+  } },
+  antes: { tema: "papel", fixo: true, draw(d, S, t) {
+    x.fillStyle = INK; cabe(d.titulo, 700, W - 2 * M, 1, 96, 50); x.fillText(d.titulo, M - 4, t + 70);
+    x.fillStyle = MUT; x.font = F(400, 36); x.fillText(d.sub, M, t + 124);
+    const py = t + 170, base = formato === "story" ? H - 370 : H - 230, ph = base - py, pw = (W - 2 * M - 16) / 2;
+    [["fotoA", "Antes", M], ["fotoB", "Depois", M + pw + 16]].forEach(([k, rot, px]) => {
+      if (fotos[k]) capa(fotos[k], px, py, pw, ph, 6);
+      else { rr(px, py, pw, ph, 6); x.fillStyle = "#E4E0D7"; x.fill(); x.fillStyle = "#A19C92"; x.font = F(400, 28); x.textAlign = "center"; x.fillText("envie a foto", px + pw / 2, py + ph / 2); x.textAlign = "left"; }
+      x.font = F(600, 28); const tw = x.measureText(rot).width + 40;
+      rr(px + 20, py + 20, tw, 54, 6); x.fillStyle = rot === "Depois" ? MARCA.cor : INK; x.fill();
+      x.fillStyle = "#fff"; x.fillText(rot, px + 40, py + 56);
+    });
+    return base;
+  } },
+  depo: { tema: "papel", draw(d, S, t) {
+    x.fillStyle = MARCA.cor; x.font = F(700, 260); x.fillText("“", M - 14, t + 190);
+    x.fillStyle = INK; const s = cabe(d.texto, 500, W - 2 * M, 7, 64 * S, 34);
+    let y = escreve(d.texto, M, t + 250, W - 2 * M, s * 1.32);
+    x.fillStyle = MARCA.cor; x.font = F(400, 40); x.fillText("★★★★★", M, y + 90);
+    x.fillStyle = INK; x.font = F(600, 34); x.fillText(d.nome, M, y + 150);
+    x.fillStyle = MUT; x.font = F(400, 28); x.fillText(d.origem, M, y + 192);
+    return y + 192;
+  } },
+  aviso: { tema: "cor", draw(d, S, t) {
+    const fg = claro(MARCA.cor) ? INK : "#fff"; x.fillStyle = fg; selo(d.selo, t, fg);
+    const s = cabe(d.titulo, 700, W - 2 * M, 4, 128 * S, 60);
+    let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.02);
+    x.globalAlpha = .85; x.font = F(400, 42 * S); y = escreve(d.texto, M, y + 60 + 42 * S, W - 2 * M - 40, 58 * S, 5); x.globalAlpha = 1;
+    return y;
+  } },
+  lista: { tema: "papel", draw(d, S, t) {
+    x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
+    x.fillStyle = INK; const s = cabe(d.titulo, 700, W - 2 * M, 3, 100 * S, 52);
+    let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.04) + 50;
+    const itens = d.itens.split("\n").filter(Boolean).slice(0, 7), gap = (formato === "story" ? 110 : 92) * S;
+    x.fillStyle = LINE; x.fillRect(M, y, W - 2 * M, 2);
+    itens.forEach((it, i) => {
+      const iy = y + i * gap;
+      x.fillStyle = MARCA.cor; x.font = F(600, 30 * S); x.fillText(String(i + 1).padStart(2, "0"), M, iy + gap * .62);
+      x.fillStyle = INK; x.font = F(500, 40 * S); x.fillText(it, M + 90, iy + gap * .62);
+      x.fillStyle = LINE; x.fillRect(M, iy + gap, W - 2 * M, 2);
+    });
+    return botao(d.cta, y + itens.length * gap + 50, INK, PAPER);
+  } }
+};
+const COR_TEMA = { papel: () => PAPER, ink: () => INK, cor: () => MARCA.cor };
+
+function desenha(k, S, t) { const m = R[k]; fundo(COR_TEMA[m.tema]()); const b = m.draw(dados[k], S, t); return b; }
+function render(k = atual) {
+  H = cv.height; const m = R[k], st = formato === "story";
+  const topo = st ? 250 : 130, limite = st ? H - 370 : H - 230;
+  let S = 1, fim;
+  for (; S >= .55; S -= .05) { x.clearRect(0, 0, W, H); fim = desenha(k, S, topo); if (fim <= limite) break; }
+  if (st && !m.fixo) { // no story, centraliza o conteúdo no espaço livre
+    const sobra = limite - fim; if (sobra > 40) { x.clearRect(0, 0, W, H); desenha(k, S, topo + sobra * .45); }
+  }
+  rodape(m.tema);
+  if (previa) { // marca d'água diagonal
+    x.save(); x.translate(W / 2, H / 2); x.rotate(-24 * Math.PI / 180);
+    x.font = F(800, 64); x.textAlign = "center"; x.fillStyle = m.tema === "papel" ? "rgba(21,20,18,.07)" : "rgba(255,255,255,.09)";
+    for (let yy = -H; yy <= H; yy += 230) for (let xx = -W; xx <= W; xx += 520) x.fillText("PRÉVIA", xx + (yy / 230 % 2 ? 260 : 0), yy);
+    x.restore(); x.textAlign = "left";
+  }
+}
+function arquivo(k) { return `${MARCA.nome.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-")}_${k}_${formato}.png`; }
+function baixar(k) { const a = document.createElement("a"); a.download = arquivo(k); a.href = cv.toDataURL("image/png"); a.click(); }
+$("baixar").onclick = () => baixar(atual);
+$("todos").onclick = async () => { for (const k of Object.keys(MODELOS)) { render(k); baixar(k); await new Promise(r => setTimeout(r, 400)); } render(); };
+
+campos(); render();
+Promise.all([400, 500, 600, 700].map(p => document.fonts.load(F(p, 40)))).finally(() => render());
+</script>
+</body>
+</html>

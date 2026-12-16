@@ -1,0 +1,126 @@
+"""Gera as prévias (site + links + posts) e a página do lote a partir de lote.json.
+Uso: python3 gerar_lote.py lote.json saida/
+"""
+import json, re, sys, os, base64, asyncio, html, urllib.parse
+from pathlib import Path
+
+AQUI = Path(__file__).parent
+SITE = (AQUI / "site-oficina.html").read_text()
+LINKS = (AQUI / "links-oficina.html").read_text()
+POSTS = (AQUI / "posts-oficina.html").read_text()
+FONTES = os.environ.get("FONTES_CSS")  # opcional, só pra renderizar com a fonte certa offline
+
+def troca_config(tpl, cfg):
+    i = tpl.index("const CONFIG = {")
+    j = tpl.index("};", i) + 2
+    return tpl[:i] + "const CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";" + tpl[j:]
+
+def hr(t):
+    h, m = t.split(":"); return f"{int(h)}h" + ("" if m == "00" else m)
+
+def horario_txt(h):
+    dias = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"]
+    if all(h.get(d) == ["00:00", "24:00"] for d in dias):
+        return "Socorro 24 horas, todos os dias"
+    s = h.get("seg")
+    if not s: return "Chame no WhatsApp"
+    t = f"Segunda a sexta, {hr(s[0])} às {hr(s[-1])}"
+    if h.get("sab"): t += f". Sábado até {hr(h['sab'][-1])}"
+    return t
+
+async def gera_posts(oficinas, saida):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = await b.new_page()
+        if FONTES:
+            css = Path(FONTES).read_text()
+            await pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="text/css", body=css))
+        tmp = saida / "_posts.html"; tmp.write_text(POSTS)
+        await pg.goto(tmp.as_uri()); await pg.wait_for_timeout(1200)
+        for o in oficinas:
+            pasta = saida / o["slug"] / "posts"; pasta.mkdir(parents=True, exist_ok=True)
+            marca = {"nome": o["nome"], "zap": o["telefone"], "insta": o.get("instagram", ""), "cor": o["cor"]}
+            posts = [
+                ("dica", {}),
+                ("lista", {}),
+                ("aviso", {"selo": "Horário de atendimento", "titulo": o.get("avisoTitulo") or horario_txt(o["horarios"]),
+                           "texto": o.get("avisoTexto", "Chame no WhatsApp e receba seu orçamento sem compromisso.")}),
+            ]
+            for n, (k, extra) in enumerate(posts, 1):
+                d = await pg.evaluate("""([m, k, extra]) => { Object.assign(MARCA, m); Object.assign(dados[k], extra);
+                    previa = true; render(k); return cv.toDataURL('image/jpeg', .9); }""", [marca, k, extra])
+                (pasta / f"{n}.jpg").write_bytes(base64.b64decode(d.split(",")[1]))
+        tmp.unlink(); await b.close()
+
+def main():
+    lote = json.loads(Path(sys.argv[1]).read_text())
+    saida = Path(sys.argv[2]); saida.mkdir(parents=True, exist_ok=True)
+    base = lote["base"].rstrip("/")
+    for o in lote["oficinas"]:
+        pasta = saida / o["slug"]; (pasta / "links").mkdir(parents=True, exist_ok=True)
+        url = f"{base}/{o['slug']}/"
+        cfg = {
+            "previa": True, "nome": o["nome"], "titulo": o["titulo"], "slogan": o["slogan"], "cidade": lote["cidade"],
+            "cor": o["cor"], "logo": o.get("logo", ""), "fotoCapa": o.get("fotoCapa", ""),
+            "whatsapp": o["whatsapp"], "telefone": o["telefone"], "endereco": o["endereco"], "mapa": o["endereco"],
+            "instagram": o.get("instagram", ""), "desde": o.get("desde"), "nota": o.get("nota"), "avaliacoes": o.get("avaliacoes"),
+            "linkAvaliar": "", "mensagemWhats": "Olá! Vi o site de vocês e gostaria de um orçamento.",
+            "animacao": o.get("animacao", "oleo"), "horarios": o["horarios"], "servicos": o["servicos"],
+            "diferenciais": o["diferenciais"], "postsPrevia": ["posts/1.jpg", "posts/2.jpg", "posts/3.jpg"], "fotos": [],
+            "depoimentos": o.get("depoimentos", []), "faq": o.get("faq", []),
+            "creditos": {"texto": "Site por Leonardo Plinta", "url": "https://www.linkedin.com/in/leoplinta/"},
+        }
+        (pasta / "index.html").write_text(troca_config(SITE, cfg))
+        lcfg = {
+            "previa": True, "nome": o["nome"], "descricao": o["bio"], "cor": o["cor"], "logo": o.get("logo", ""), "capa": o.get("fotoCapa", ""),
+            "whatsapp": o["whatsapp"], "mensagemWhats": "Olá! Vim pelo Instagram e gostaria de um orçamento.",
+            "horarios": o["horarios"], "destaque": None,
+            "links": [
+                {"titulo": "Pedir orçamento no WhatsApp", "tipo": "whats"},
+                {"titulo": "Site", "sub": "Serviços, horários e endereço", "url": url},
+                {"titulo": "Como chegar", "sub": o["endereco"].split(" - ")[0], "url": "https://www.google.com/maps/dir/?api=1&destination=" + urllib.parse.quote(o["endereco"])},
+                {"titulo": "Ligar", "sub": o["telefone"], "url": "tel:+" + o["whatsapp"]},
+            ],
+            "instagram": o.get("instagram", ""), "creditos": {"texto": "Leonardo Plinta", "url": "https://www.linkedin.com/in/leoplinta/"},
+        }
+        (pasta / "links" / "index.html").write_text(troca_config(LINKS, lcfg))
+        o["_url"] = url
+        o["_msg"] = o["mensagem"].replace("{link}", url)
+    asyncio.run(gera_posts(lote["oficinas"], saida))
+
+    cards = []
+    for i, o in enumerate(lote["oficinas"], 1):
+        wa = f"https://wa.me/{o['whatsapp']}?text={urllib.parse.quote(o['_msg'])}"
+        cards.append(f"""<article data-id="{o['slug']}">
+  <div class="topo"><span class="n">{i:02d}</span><div><h2>{html.escape(o['nome'])}</h2><p class="end">{html.escape(o['endereco'])} · {html.escape(o['telefone'])}</p></div>
+  <label class="ok"><input type="checkbox"> enviado</label></div>
+  <p class="prob"><b>O que encontrei:</b> {html.escape(o['problema'])}</p>
+  {f'<p class="conf"><b>Conferir antes:</b> {html.escape(o["conferir"])}</p>' if o.get('conferir') else ''}
+  <details><summary>Ver mensagem</summary><pre>{html.escape(o['_msg'])}</pre></details>
+  <div class="acoes"><a class="b1" href="{html.escape(wa)}" target="_blank" rel="noopener">Abrir no WhatsApp</a><a class="b2" href="{o['_url']}" target="_blank" rel="noopener">Ver prévia</a><a class="b2" href="{o['_url']}links/" target="_blank" rel="noopener">Ver links</a></div>
+</article>""")
+    lote_html = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Lote · {html.escape(lote['cidade'])} · {lote['data']}</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>*{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:Archivo,system-ui,sans-serif;background:#F3F0EA;color:#151412;padding:28px 18px 60px}}
+main{{max-width:720px;margin:0 auto}}h1{{font-size:1.8rem;letter-spacing:-.03em}}.sub{{color:#76726A;margin:6px 0 26px}}
+article{{background:#fff;border:1px solid #D9D4CA;border-radius:8px;padding:20px;margin-bottom:14px;transition:opacity .3s}}article.feito{{opacity:.45}}
+.topo{{display:flex;gap:14px;align-items:flex-start}}.topo>div{{flex:1}}.n{{color:#76726A;font-size:.85rem;padding-top:4px}}h2{{font-size:1.2rem;letter-spacing:-.02em}}
+.end{{color:#76726A;font-size:.86rem;margin-top:2px}}.ok{{font-size:.85rem;color:#76726A;display:flex;gap:6px;align-items:center;white-space:nowrap}}
+.prob,.conf{{font-size:.95rem;margin-top:14px;line-height:1.5}}.conf{{color:#9A4A12}}details{{margin-top:12px}}summary{{cursor:pointer;font-size:.9rem;color:#3A3833}}
+pre{{white-space:pre-wrap;font-family:inherit;font-size:.92rem;background:#F3F0EA;border-radius:6px;padding:14px;margin-top:8px;line-height:1.5}}
+.acoes{{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}}.acoes a{{padding:11px 16px;border-radius:6px;font-weight:600;font-size:.9rem;text-decoration:none}}
+.b1{{background:#151412;color:#F3F0EA}}.b2{{border:1px solid #D9D4CA;color:#151412}}</style></head><body><main>
+<h1>Lote de {html.escape(lote['cidade'])}</h1><p class="sub">{lote['data']} · {len(lote['oficinas'])} oficinas · toque em "Abrir no WhatsApp", confira e envie.</p>
+{''.join(cards)}
+</main><script>
+document.querySelectorAll("article").forEach(a => {{ const id = "lote:" + a.dataset.id, c = a.querySelector("input");
+  try {{ c.checked = localStorage.getItem(id) === "1"; }} catch (e) {{}} a.classList.toggle("feito", c.checked);
+  c.onchange = () => {{ a.classList.toggle("feito", c.checked); try {{ localStorage.setItem(id, c.checked ? "1" : "0"); }} catch (e) {{}} }}; }});
+</script></body></html>"""
+    (saida / "lote.html").write_text(lote_html)
+    print("ok:", [o["slug"] for o in lote["oficinas"]])
+
+if __name__ == "__main__":
+    main()

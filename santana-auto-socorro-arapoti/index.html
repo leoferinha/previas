@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#151412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DO CLIENTE — troque só o que está aqui dentro
+   ============================================================ */
+const CONFIG = {
+  "previa": true,
+  "nome": "Santana Auto Socorro",
+  "titulo": "Socorro mecânico 24 horas em Arapoti.",
+  "slogan": "Carro parou? A gente vai até você, de dia ou de madrugada. Chame no WhatsApp.",
+  "cidade": "Arapoti - PR",
+  "cor": "#B8322A",
+  "logo": "",
+  "fotoCapa": "",
+  "whatsapp": "5543999827239",
+  "telefone": "(43) 99982-7239",
+  "endereco": "Av. Johannes Salomons, 62 - Arapoti - PR",
+  "mapa": "Av. Johannes Salomons, 62 - Arapoti - PR",
+  "instagram": "",
+  "desde": null,
+  "nota": 4.6,
+  "avaliacoes": 11,
+  "linkAvaliar": "",
+  "mensagemWhats": "Olá! Vi o site de vocês e gostaria de um orçamento.",
+  "animacao": "pneu",
+  "horarios": {
+    "dom": [
+      "00:00",
+      "24:00"
+    ],
+    "seg": [
+      "00:00",
+      "24:00"
+    ],
+    "ter": [
+      "00:00",
+      "24:00"
+    ],
+    "qua": [
+      "00:00",
+      "24:00"
+    ],
+    "qui": [
+      "00:00",
+      "24:00"
+    ],
+    "sex": [
+      "00:00",
+      "24:00"
+    ],
+    "sab": [
+      "00:00",
+      "24:00"
+    ]
+  },
+  "servicos": [
+    {
+      "titulo": "Socorro 24 horas",
+      "texto": "Atendimento onde o carro parou, a qualquer hora."
+    },
+    {
+      "titulo": "Pane elétrica e bateria",
+      "texto": "Carga e troca de bateria no local."
+    },
+    {
+      "titulo": "Mecânica geral",
+      "texto": "Reparo e manutenção na oficina."
+    },
+    {
+      "titulo": "Freios e suspensão",
+      "texto": "Diagnóstico e troca de peças."
+    },
+    {
+      "titulo": "Troca de óleo",
+      "texto": "Óleo e filtros na hora."
+    },
+    {
+      "titulo": "Revisão antes de viajar",
+      "texto": "Pra não ter surpresa na estrada."
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "24 horas, todos os dias",
+      "texto": "Inclusive fim de semana e feriado."
+    },
+    {
+      "titulo": "Vamos até você",
+      "texto": "Mande a localização pelo WhatsApp."
+    },
+    {
+      "titulo": "Nota 4,6 no Google",
+      "texto": "Avaliado por clientes de Arapoti."
+    }
+  ],
+  "postsPrevia": [
+    "posts/1.jpg",
+    "posts/2.jpg",
+    "posts/3.jpg"
+  ],
+  "fotos": [],
+  "depoimentos": [],
+  "faq": [],
+  "creditos": {
+    "texto": "Site por Leonardo Plinta",
+    "url": "https://www.linkedin.com/in/leoplinta/"
+  }
+};
+</script>
+<style>
+:root{
+  --c:#C8501E;
+  --paper:#F3F0EA; --paper2:#EAE6DE; --ink:#151412; --ink2:#3A3833; --mut:#76726A; --line:#D9D4CA;
+  --dark:#151412; --dark2:#1E1D1A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+.label{font-size:.82rem;color:var(--mut);display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:18px;height:1px;background:currentColor}
+
+/* header */
+header{position:absolute;inset:0 0 auto 0;z-index:10;color:#F3F0EA}
+header.fixo{position:fixed;background:rgba(243,240,234,.94);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);animation:desce .3s ease}
+@keyframes desce{from{transform:translateY(-100%)}}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;letter-spacing:-.01em}
+.logo{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.mono{width:38px;height:38px;border-radius:8px;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+.menu{display:flex;align-items:center;gap:32px;font-size:.93rem}
+.menu a{opacity:.75;transition:opacity .2s}
+.menu a:hover{opacity:1}
+.menu .tel{opacity:1;font-weight:600}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:6px;font-weight:600;font-size:.97rem;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-claro{background:#F3F0EA;color:var(--ink)}
+.btn-claro:hover{background:#fff}
+.btn-linha{border-color:rgba(243,240,234,.35);color:#F3F0EA}
+.btn-linha:hover{border-color:#F3F0EA}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--c)}
+.btn-ink-l{border-color:var(--line);color:var(--ink)}
+.btn-ink-l:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);background:var(--dark);color:#F3F0EA;display:flex;align-items:flex-end;overflow:hidden}
+.hero-foto{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 1.6s ease-out}
+.hero.ok .hero-foto{transform:scale(1)}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,20,18,.55) 0%,rgba(21,20,18,.35) 35%,rgba(21,20,18,.92) 100%)}
+.hero-grao{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:4px 4px}
+.hero-in{position:relative;z-index:2;padding:150px 0 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.aberto{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;color:rgba(243,240,234,.8);margin-bottom:26px}
+.aberto i{width:7px;height:7px;border-radius:50%;background:#8a857b}
+.aberto.on i{background:#5CC27A;animation:pulsa 2.2s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(92,194,122,.5)}70%{box-shadow:0 0 0 9px rgba(92,194,122,0)}100%{box-shadow:0 0 0 0 rgba(92,194,122,0)}}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.035em;max-width:13ch}
+.hero p{font-size:1.1rem;color:rgba(243,240,234,.72);max-width:46ch;margin:24px 0 34px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.hero-lado{display:flex;flex-direction:column;align-items:flex-end;gap:28px}
+.selos{display:flex;gap:36px;border-top:1px solid rgba(243,240,234,.18);padding-top:22px;width:100%;justify-content:flex-end}
+.selos div{text-align:right}
+.selos b{display:block;font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.selos small{font-size:.8rem;color:rgba(243,240,234,.55)}
+
+/* animação: gota de óleo */
+.anim{width:210px;height:322px;color:#F3F0EA}
+.anim .bico{fill:none;stroke:rgba(243,240,234,.6);stroke-width:2.2;stroke-linecap:round}
+.gota{fill:var(--c);transform-box:fill-box;transform-origin:50% 0;animation:cai 3.2s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes cai{
+  0%{transform:translateY(0) scale(.2,.2);opacity:0}
+  18%{transform:translateY(0) scale(1,1);opacity:1}
+  30%{transform:translateY(4px) scale(.9,1.15)}
+  62%{transform:translateY(150px) scale(.85,1.2);opacity:1}
+  64%,100%{transform:translateY(150px) scale(.85,1.2);opacity:0}
+}
+.poca{fill:var(--c);transform-box:fill-box;transform-origin:center;animation:poca 3.2s ease-out infinite;opacity:0}
+@keyframes poca{0%,62%{transform:scale(.2,.2);opacity:0}66%{opacity:.95;transform:scale(1,1)}100%{opacity:.9;transform:scale(1.15,1)}}
+.onda{fill:none;stroke:var(--c);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:onda 3.2s ease-out infinite;opacity:0}
+.onda.b{animation-delay:.18s}
+@keyframes onda{0%,62%{transform:scale(.3);opacity:0}66%{opacity:.8}100%{transform:scale(2.4);opacity:0}}
+/* animação: pneu */
+.pneu{animation:gira 6s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* faixa rolando */
+.faixa{background:var(--c);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:500;font-size:.95rem}
+.faixa-in{display:inline-flex;gap:48px;animation:rola 40s linear infinite;padding-left:48px}
+.faixa-in span{display:inline-flex;align-items:center;gap:48px}
+.faixa-in span::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* seções */
+section{padding:110px 0}
+.topo-sec{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;margin-bottom:56px;align-items:end}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+.topo-sec p{color:var(--mut);max-width:48ch;justify-self:end}
+
+/* serviços em lista */
+.lista{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:70px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:28px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.item:hover{background:var(--paper2);padding-left:18px;padding-right:18px}
+.item .n{font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.item h3{font-size:1.4rem;font-weight:600;letter-spacing:-.02em}
+.item p{color:var(--mut);font-size:.97rem}
+.item .seta{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s}
+.item:hover .seta{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seta svg{width:15px;height:15px}
+
+/* diferenciais (escuro) */
+.escuro{background:var(--dark);color:#F3F0EA}
+.escuro .label,.escuro .topo-sec p{color:rgba(243,240,234,.55)}
+.difs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(243,240,234,.15)}
+.dif{padding:34px 34px 10px 0}
+.dif + .dif{padding-left:34px;border-left:1px solid rgba(243,240,234,.15)}
+.dif small{color:var(--c);font-size:.85rem;font-weight:600}
+.dif h3{font-size:1.45rem;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
+.dif p{color:rgba(243,240,234,.6)}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:260px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gal img:first-child{grid-row:span 2}
+
+/* avaliações */
+.nota{display:flex;align-items:baseline;gap:14px}
+.nota b{font-size:4.2rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.estrelas{color:var(--c);letter-spacing:3px;font-size:1.1rem}
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.dep{padding:34px 34px 0 0}
+.dep + .dep{padding-left:34px;border-left:1px solid var(--line)}
+.dep p{font-size:1.18rem;line-height:1.5;letter-spacing:-.01em;color:var(--ink2)}
+.dep span{display:block;margin-top:22px;color:var(--mut);font-size:.9rem}
+
+/* contato */
+.contato{display:grid;grid-template-columns:1fr 1.25fr;gap:60px}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.hrs td:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.hrs tr.hoje td{font-weight:700;color:var(--ink)}
+.hrs tr.hoje td:first-child::after{content:"hoje";margin-left:10px;font-size:.72rem;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:2px 6px;vertical-align:2px}
+.dados{margin-top:34px;display:grid;gap:4px}
+.dados a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);transition:color .2s}
+.dados a span:first-child{color:var(--mut);font-size:.9rem}
+.dados a:hover{color:var(--c)}
+.mapa{border-radius:6px;overflow:hidden;min-height:460px;background:var(--paper2)}
+.mapa iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:1.15rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary i{width:14px;height:14px;position:relative;flex:none}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:var(--ink);transition:transform .25s}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:rotate(0)}
+details p{color:var(--mut);padding:0 0 24px;max-width:60ch}
+
+/* final */
+.final{background:var(--dark);color:#F3F0EA;padding:120px 0}
+.final .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.final h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:0}
+.final .acoes{justify-content:flex-end}
+footer{background:var(--dark);color:rgba(243,240,234,.45);font-size:.85rem;border-top:1px solid rgba(243,240,234,.1);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#F3F0EA}
+
+/* posts da prévia */
+.gal-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-posts img{width:100%;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+@media (max-width:700px){.gal-posts{grid-template-columns:1fr 1fr}}
+/* prévia */
+.previa-barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--c);color:#fff;font-size:.9rem;padding:12px 20px;display:flex;justify-content:center;gap:10px;align-items:center;text-align:center}
+.previa-barra b{font-weight:700}
+.previa-marca{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.previa-marca div{position:absolute;inset:-50%;transform:rotate(-24deg);display:flex;flex-wrap:wrap;gap:90px 120px;align-content:center;justify-content:center;font-weight:800;font-size:2.4rem;letter-spacing:.2em;color:rgba(128,120,110,.12)}
+body.previa{padding-bottom:46px}
+body.previa .flut{bottom:68px}
+/* whats flutuante */
+.flut{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:13px 18px 13px 14px;border-radius:40px;font-weight:600;font-size:.92rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transform:translateY(120px);transition:transform .4s ease}
+.flut.on{transform:none}
+.flut svg{width:22px;height:22px;color:#5CC27A}
+
+/* aparecer ao rolar */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .menu a:not(.tel){display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero-lado{flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px}
+  .selos{justify-content:flex-start;width:auto;flex:1}.selos div{text-align:left}
+  .anim{width:84px;height:129px}
+  .topo-sec,.contato,.final .wrap{grid-template-columns:1fr}
+  .topo-sec p{justify-self:start}
+  .item{grid-template-columns:40px 1fr 36px}
+  .item p{grid-column:2/3}
+  .item .seta{grid-row:1;grid-column:3}
+  .difs,.deps{grid-template-columns:1fr}
+  .dif,.dep{padding:28px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}
+  .dif{border-color:rgba(243,240,234,.15)}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .final .acoes{justify-content:flex-start}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .acoes .btn{flex:1 1 100%;justify-content:center}
+  .selos{gap:22px}.selos b{font-size:1.35rem}
+  .flut span{display:none}.flut{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.gota{opacity:1}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="menu"><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a class="tel" id="navTel"></a></nav>
+</div></header>
+
+<section class="hero" id="hero" style="padding:0">
+  <div class="hero-foto" id="foto"></div><div class="hero-grao"></div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="aberto" id="aberto"><i></i><span id="abertoTx"></span></div>
+      <h1 id="h1"></h1>
+      <p id="lead"></p>
+      <div class="acoes">
+        <a class="btn btn-claro" id="heroWa" target="_blank" rel="noopener"></a>
+        <a class="btn btn-linha" id="heroRota" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div class="hero-lado">
+      <div id="anim"></div>
+      <div class="selos" id="selos"></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="faixa-in" id="faixa"></div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Serviços</div><h2>O que a gente faz</h2></div><p>Toque em um serviço e peça o orçamento direto no WhatsApp. A resposta vem no mesmo dia.</p></div>
+  <div class="lista" id="lista"></div>
+</div></section>
+
+<section id="postsPrevia" hidden style="padding-top:0"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Instagram</div><h2>Posts que faríamos pra vocês</h2></div><p>Exemplos com a marca de vocês. No pacote completo, são 12 posts por mês e stories todos os dias, publicados automaticamente.</p></div>
+  <div class="gal-posts" id="galPosts"></div>
+</div></section>
+
+<section class="escuro"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Como trabalhamos</div><h2>Do jeito que você gostaria de ser atendido</h2></div></div>
+  <div class="difs" id="difs"></div>
+</div></section>
+
+<section id="galeria" hidden><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">A oficina</div><h2>Por dentro</h2></div></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="avaliacoes"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Avaliações</div><h2>Quem já trouxe o carro</h2></div><div class="nota" id="nota" style="justify-self:end"></div></div>
+  <div class="deps" id="deps"></div>
+  <div id="avaliar" style="margin-top:40px"></div>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Contato</div><h2>Horário e endereço</h2></div></div>
+  <div class="contato">
+    <div class="rv"><table class="hrs" id="hrs"></table><div class="dados" id="dados"></div></div>
+    <div class="mapa rv" id="mapa"></div>
+  </div>
+</div></section>
+
+<section id="secFaq" style="padding-top:0"><div class="wrap faq">
+  <div class="label rv">Dúvidas frequentes</div>
+  <div id="faqs" style="margin-top:20px"></div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <h2 class="rv" id="finalH"></h2>
+  <div class="acoes rv"><a class="btn btn-claro" id="finalWa" target="_blank" rel="noopener"></a><a class="btn btn-linha" id="finalTel"></a></div>
+</div></div>
+<footer><div class="wrap"><span id="copy"></span><a id="cred" target="_blank" rel="noopener"></a></div></footer>
+<a class="flut" id="flut" target="_blank" rel="noopener"></a>
+
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const SV = {
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>',
+  seta:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+const ANIM = {
+  oleo: `<svg class="anim" viewBox="0 0 150 230" aria-hidden="true">
+    <path class="bico" d="M45 2v14c0 6 4 10 10 10h20c4 0 6 3 6 6v6"/><path class="bico" d="M75 38h12"/>
+    <path class="gota" d="M81 40c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z"/>
+    <ellipse class="poca" cx="81" cy="206" rx="18" ry="3.5"/>
+    <ellipse class="onda" cx="81" cy="206" rx="16" ry="3"/><ellipse class="onda b" cx="81" cy="206" rx="16" ry="3"/>
+    <path d="M30 206h102" stroke="rgba(243,240,234,.18)" stroke-width="1"/></svg>`,
+  pneu: `<svg class="anim" viewBox="0 0 150 230" aria-hidden="true"><g class="pneu">
+    <circle cx="75" cy="115" r="62" fill="none" stroke="rgba(243,240,234,.75)" stroke-width="14" stroke-dasharray="6 5"/>
+    <circle cx="75" cy="115" r="46" fill="none" stroke="rgba(243,240,234,.25)" stroke-width="1.5"/>
+    <circle cx="75" cy="115" r="30" fill="none" stroke="var(--c)" stroke-width="2"/>
+    ${[0,72,144,216,288].map(a => `<line x1="75" y1="115" x2="${75 + 30 * Math.cos(a * Math.PI / 180)}" y2="${115 + 30 * Math.sin(a * Math.PI / 180)}" stroke="var(--c)" stroke-width="2"/>`).join("")}
+    <circle cx="75" cy="115" r="6" fill="var(--c)"/></g></svg>`
+};
+const wa = (msg = C.mensagemWhats) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+const digitos = C.telefone.replace(/\D/g, ""), tel = "tel:+" + (digitos.startsWith("55") ? digitos : "55" + digitos);
+const rota = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.mapa);
+const ini = C.nome.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+
+document.documentElement.style.setProperty("--c", C.cor);
+document.title = `${C.nome} · Oficina mecânica em ${C.cidade}`;
+document.querySelector('meta[name="description"]').content = `${C.nome}, oficina mecânica em ${C.cidade}. ${C.slogan}`;
+
+$("brand").innerHTML = (C.logo ? `<img class="logo" src="${esc(C.logo)}" alt="">` : `<span class="mono">${esc(ini)}</span>`) + esc(C.nome);
+$("navTel").href = tel; $("navTel").textContent = C.telefone;
+if (C.fotoCapa) $("foto").style.backgroundImage = `url("${C.fotoCapa}")`;
+requestAnimationFrame(() => $("hero").classList.add("ok"));
+$("h1").textContent = C.titulo;
+$("lead").textContent = C.slogan;
+$("heroWa").href = wa(); $("heroWa").innerHTML = SV.wa + "Pedir orçamento";
+$("heroRota").href = rota; $("heroRota").innerHTML = SV.pin + "Como chegar";
+$("anim").innerHTML = ANIM[C.animacao] || "";
+$("selos").innerHTML = (C.nota ? `<div><b>${String(C.nota).replace(".", ",")}</b><small>${C.avaliacoes} avaliações no Google</small></div>` : "") +
+  (C.desde ? `<div><b>Desde ${C.desde}</b><small>em ${esc(C.cidade.split(" - ")[0])}</small></div>` : "");
+
+// aberto agora — horário pode ser ["08:00","18:00"] ou com almoço ["07:30","11:30","13:00","18:00"]
+const D = ["dom","seg","ter","qua","qui","sex","sab"], N = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const agora = new Date(), hoje = agora.getDay(), min = agora.getHours() * 60 + agora.getMinutes();
+const m = s => { const [h, mm] = s.split(":").map(Number); return h * 60 + mm; };
+const pares = h => { const p = []; for (let i = 0; h && i < h.length; i += 2) p.push([h[i], h[i + 1]]); return p; };
+const fmtH = h => !h ? "Fechado" : (h[0] === "00:00" && h[1] === "24:00") ? "24 horas" : pares(h).map(([a, b]) => a + " – " + b).join("  ·  ");
+const hh = C.horarios[D[hoje]], atual = pares(hh).find(([a, b]) => min >= m(a) && min < m(b)), aberto = !!atual;
+let tx = "";
+if (aberto) tx = fmtH(hh) === "24 horas" ? "Aberto agora, 24 horas" : `Aberto agora, até ${atual[1]}`;
+else { const prox = pares(hh).find(([a]) => min < m(a));
+  if (prox) tx = `Fechado agora, abre hoje às ${prox[0]}`;
+  else for (let i = 1; i <= 7; i++) { const d = (hoje + i) % 7, h2 = C.horarios[D[d]]; if (h2) { tx = `Fechado agora, abre ${i === 1 ? "amanhã" : N[d].toLowerCase()} às ${h2[0]}`; break; } } }
+$("aberto").classList.toggle("on", aberto); $("abertoTx").textContent = tx;
+
+// faixa
+const itens = C.servicos.map(s => `<span>${esc(s.titulo)}</span>`).join("");
+$("faixa").innerHTML = itens + itens + itens + itens;
+
+$("lista").innerHTML = C.servicos.map((s, i) => `<a class="item rv" href="${wa(`Olá! Gostaria de um orçamento de ${s.titulo.toLowerCase()}.`)}" target="_blank" rel="noopener">
+  <span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p><span class="seta">${SV.seta}</span></a>`).join("");
+$("difs").innerHTML = C.diferenciais.map((d, i) => `<div class="dif rv"><small>${String(i + 1).padStart(2, "0")}</small><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("");
+if (C.fotos.length) { $("galeria").hidden = false; $("gal").innerHTML = C.fotos.slice(0, 5).map((f, i) => `<img class="rv" src="${esc(f)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); }
+$("nota").innerHTML = C.nota ? `<b>${String(C.nota).replace(".", ",")}</b><div><div class="estrelas">★★★★★</div><small style="color:var(--mut)">${C.avaliacoes} avaliações no Google</small></div>` : "";
+if (!C.depoimentos.length) $("deps").style.display = "none";
+if (!C.depoimentos.length && !C.nota) $("avaliacoes").hidden = true;
+$("deps").innerHTML = C.depoimentos.map(d => `<div class="dep rv"><p>${esc(d.texto)}</p><span>${esc(d.nome)} · Google</span></div>`).join("");
+if (C.linkAvaliar) $("avaliar").innerHTML = `<a class="btn btn-ink-l" href="${esc(C.linkAvaliar)}" target="_blank" rel="noopener">Já é cliente? Deixe sua avaliação</a>`;
+
+$("hrs").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d === hoje ? "hoje" : ""}"><td>${N[d]}</td><td>${fmtH(C.horarios[D[d]])}</td></tr>`).join("");
+$("dados").innerHTML = `<a href="${rota}" target="_blank" rel="noopener"><span>Endereço</span><span>${esc(C.endereco)}</span></a>
+  <a href="${tel}"><span>Telefone</span><span>${esc(C.telefone)}</span></a>
+  <a href="${wa()}" target="_blank" rel="noopener"><span>WhatsApp</span><span>Chamar agora →</span></a>` +
+  (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener"><span>Instagram</span><span>@${esc(C.instagram)}</span></a>` : "");
+$("mapa").innerHTML = `<iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapa)}&output=embed"></iframe>`;
+if (!C.faq.length) $("secFaq").hidden = true;
+$("faqs").innerHTML = C.faq.map(f => `<details class="rv"><summary>${esc(f.p)}<i></i></summary><p>${esc(f.r)}</p></details>`).join("");
+$("finalH").textContent = "Traz o carro. A gente explica tudo antes de mexer.";
+$("finalWa").href = wa(); $("finalWa").innerHTML = SV.wa + "Chamar no WhatsApp";
+$("finalTel").href = tel; $("finalTel").textContent = C.telefone;
+$("copy").textContent = `© ${new Date().getFullYear()} ${C.nome} · ${C.endereco}`;
+$("cred").href = C.creditos.url; $("cred").textContent = C.creditos.texto;
+$("flut").href = wa(); $("flut").innerHTML = SV.wa + "<span>Orçamento</span>";
+
+if (C.previa && C.postsPrevia.length) { $("postsPrevia").hidden = false; $("galPosts").innerHTML = C.postsPrevia.map((p, i) => `<img class="rv" src="${esc(p)}" alt="Post de exemplo ${i + 1}" loading="lazy">`).join(""); }
+
+// marca d'água de prévia
+if (C.previa) {
+  document.body.classList.add("previa");
+  const r = document.createElement("meta"); r.name = "robots"; r.content = "noindex,nofollow"; document.head.appendChild(r);
+  document.body.insertAdjacentHTML("beforeend", `<div class="previa-marca"><div>${"<span>PRÉVIA</span>".repeat(80)}</div></div>
+    <div class="previa-barra"><span><b>Prévia gratuita</b> feita para ${esc(C.nome)} por ${esc(C.creditos.texto.replace("Site por ", ""))}. Nada foi publicado em nome de vocês.</span></div>`);
+}
+
+// cabeçalho fixo e botão flutuante depois do topo
+const hd = $("hd"), fl = $("flut");
+const onScroll = () => { const passou = scrollY > innerHeight * .6; hd.classList.toggle("fixo", passou); fl.classList.toggle("on", passou); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// dados estruturados pro Google
+const ld = { "@context": "https://schema.org", "@type": "AutoRepair", name: C.nome, description: C.slogan, telephone: C.telefone,
+  address: { "@type": "PostalAddress", streetAddress: C.endereco }, url: location.href, image: C.fotoCapa || C.logo || undefined,
+  sameAs: C.instagram ? ["https://instagram.com/" + C.instagram] : undefined,
+  openingHoursSpecification: Object.entries(C.horarios).filter(([, v]) => v).map(([d, v]) => ({ "@type": "OpeningHoursSpecification",
+    dayOfWeek: { dom:"Sunday", seg:"Monday", ter:"Tuesday", qua:"Wednesday", qui:"Thursday", sex:"Friday", sab:"Saturday" }[d], opens: v[0], closes: v[v.length - 1] })) };
+const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+</script>
+</body>
+</html>
