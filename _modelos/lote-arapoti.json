@@ -97,7 +97,10 @@
           "texto": "Siga o intervalo do fabricante e ajuste ao tipo de uso: trabalho pesado e estrada de terra pedem troca mais cedo. Óleo vencido desgasta o motor e aumenta o consumo de diesel.",
           "cta": "Agende pelo WhatsApp"
         }
-      }
+      },
+      "nicho": "diesel",
+      "animacaoTitulo": "Manutenção diesel",
+      "animacaoTexto": "Agende pelo WhatsApp"
     },
     {
       "slug": "santana-auto-socorro-arapoti",
@@ -203,7 +206,10 @@
           "itens": "Pane mecânica na estrada\nBateria arriada sem partida\nPneu furado sem estepe\nDepois de um acidente\nCarro sem condição de rodar",
           "cta": "Guincho 24h? Chame a gente"
         }
-      }
+      },
+      "nicho": "guincho",
+      "animacaoTitulo": "Guincho 24 horas",
+      "animacaoTexto": "Chame com a sua localização"
     },
     {
       "slug": "oficina-do-natto-arapoti",

@@ -113,8 +113,18 @@ const CONFIG = {
   "postsPrevia": [
     "posts/1.jpg",
     "posts/2.jpg",
-    "posts/3.jpg"
+    "posts/3.jpg",
+    "posts/4.jpg",
+    "posts/5.jpg",
+    "posts/6.jpg"
   ],
+  "storiesPrevia": [
+    "stories/1.jpg",
+    "stories/2.jpg",
+    "stories/3.jpg"
+  ],
+  "animacaoTitulo": "Troca de óleo e filtros",
+  "animacaoTexto": "Agende pelo WhatsApp",
   "fotos": [],
   "depoimentos": [],
   "faq": [],
@@ -287,6 +297,75 @@ footer{background:var(--dark);color:rgba(243,240,234,.45);font-size:.85rem;borde
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:#F3F0EA}
 
+/* card da animação no topo */
+.anim-card{position:relative;display:block;width:300px;border-radius:24px;padding:16px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);overflow:hidden;color:#F3F0EA;transition:transform .3s,border-color .3s}
+.anim-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.anim-card::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:70%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),transparent);opacity:.55;pointer-events:none}
+.anim-card .anim{display:block;width:100%;height:230px;position:relative}
+.anim-tx{position:relative;margin-top:6px}
+.anim-tx b{display:block;font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+.anim-tx small{font-size:.85rem;color:rgba(243,240,234,.6)}
+.anim-seta{position:absolute;right:18px;bottom:20px;width:34px;height:34px;border-radius:50%;background:#F3F0EA;color:var(--ink);display:grid;place-items:center;font-weight:700;transition:transform .3s}
+.anim-card:hover .anim-seta{transform:translateX(3px)}
+/* seção instagram */
+.insta{background:var(--dark);color:#F3F0EA;position:relative;overflow:hidden}
+.insta::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),transparent);opacity:.6}
+.insta::after{content:"";position:absolute;width:700px;height:700px;left:-260px;bottom:-320px;background:radial-gradient(closest-side,rgba(214,41,118,.28),transparent)}
+.insta-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.insta .label{color:rgba(243,240,234,.55)}
+.insta h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.insta h2 em{font-style:normal;background:linear-gradient(90deg,#F9CE34,#EE2A7B,#6228D7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insta-txt>p{color:rgba(243,240,234,.65);margin:20px 0 26px;max-width:46ch;font-size:1.05rem}
+.insta-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.insta-lista li{padding:14px 16px;border:1px solid rgba(243,240,234,.14);border-radius:12px;font-size:.95rem;color:rgba(243,240,234,.8);background:rgba(255,255,255,.03)}
+.insta-lista b{color:#fff}
+.semana{display:flex;gap:8px;flex-wrap:wrap}
+.dia{flex:1;min-width:64px;padding:10px 8px;border-radius:12px;border:1px solid rgba(243,240,234,.14);text-align:center;font-size:.78rem;color:rgba(243,240,234,.55);position:relative;overflow:hidden}
+.dia b{display:block;color:#fff;font-size:.9rem;margin-bottom:2px}
+.dia i{display:block;width:20px;height:20px;margin:7px auto 0;border-radius:50%;border:1.5px solid rgba(243,240,234,.3);font-style:normal;font-size:.7rem;line-height:17px;color:transparent;animation:marca 7s infinite;animation-delay:var(--d)}
+@keyframes marca{0%,8%{background:transparent;border-color:rgba(243,240,234,.3);color:transparent}14%,88%{background:#2E9B55;border-color:#2E9B55;color:#fff}100%{background:transparent;border-color:rgba(243,240,234,.3);color:transparent}}
+.phone-wrap{position:relative;justify-self:center}
+.phone{width:310px;height:630px;border-radius:46px;background:#fff;border:10px solid #0b0b0b;box-shadow:0 0 0 2px #2a2a2a,0 50px 90px -30px rgba(0,0,0,.8);overflow:hidden;color:#111;position:relative;transform:rotate(-3deg)}
+.ph-bar{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:.72rem;font-weight:600}
+.ph-head{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.ph-av{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(#F9CE34,#EE2A7B,#6228D7,#F9CE34);animation:gira 4s linear infinite;flex:none}
+.ph-av>*{width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:contain;background:#fff;display:grid;place-items:center;font-weight:800;color:#fff;animation:gira 4s linear infinite reverse}
+.ph-head b{font-size:.92rem;display:block}
+.ph-head small{font-size:.74rem;color:#666}
+.ph-btn{margin-left:auto;background:#0095F6;color:#fff;font-size:.74rem;font-weight:700;padding:6px 12px;border-radius:8px}
+.ph-bio{padding:2px 16px 10px;font-size:.74rem;color:#333;line-height:1.35}
+.ph-st{display:flex;gap:12px;padding:6px 14px 12px;border-bottom:1px solid #eee}
+.st{text-align:center;font-size:.64rem;color:#333}
+.st .r{width:54px;height:54px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);margin-bottom:4px}
+.st img{width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:cover;object-position:top}
+.st.hoje .r{animation:pulsa2 1.8s infinite}
+@keyframes pulsa2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ph-grid div{aspect-ratio:4/5;overflow:hidden;position:relative;background:#eee}
+.ph-grid img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);animation:cai2 .7s forwards;animation-delay:var(--d)}
+@keyframes cai2{to{opacity:1;transform:none}}
+.ph-grid .novo::after{content:"NOVO";position:absolute;top:6px;left:6px;background:#EE2A7B;color:#fff;font-size:.55rem;font-weight:800;padding:2px 5px;border-radius:4px;animation:pulsa2 1.4s infinite}
+.toast{position:absolute;right:-28px;top:120px;background:#fff;color:#111;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);font-size:.82rem;animation:toast 6s infinite}
+.toast i{width:26px;height:26px;border-radius:50%;background:#2E9B55;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.toast small{display:block;color:#777;font-size:.72rem}
+@keyframes toast{0%,10%{opacity:0;transform:translateY(10px)}18%,80%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* avaliações estilo Google */
+.g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.g-top{display:flex;align-items:center;gap:12px}
+.g-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.g-top b{display:block;font-size:.95rem}
+.g-top small{color:var(--mut);font-size:.8rem}
+.g-top svg{margin-left:auto;width:22px;height:22px}
+.g-est{color:#FBBC04;letter-spacing:2px}
+.g-card p{color:var(--ink2);line-height:1.55}
+.g-vazio{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:center}
+.g-vazio svg{width:40px;height:40px;flex:none}
+.g-vazio p{color:var(--mut)}
+.g-vazio b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:4px}
+@media (max-width:920px){.insta-in{grid-template-columns:1fr}.toast{right:0}.g-cards{grid-template-columns:1fr}.insta-lista{grid-template-columns:1fr}}
+@media (max-width:420px){.phone{width:280px;height:580px}}
 /* posts da prévia */
 .gal-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .gal-posts img{width:100%;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
@@ -310,9 +389,12 @@ body.previa .flut{bottom:68px}
 @media (max-width:920px){
   .menu a:not(.tel){display:none}
   .hero-in{grid-template-columns:1fr}
-  .hero-lado{flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px}
-  .selos{justify-content:flex-start;width:auto;flex:1}.selos div{text-align:left}
-  .anim{width:96px;height:122px}
+  .hero-lado{align-items:stretch}
+  .selos{justify-content:flex-start}.selos div{text-align:left}
+  .anim-card{width:100%;display:flex;align-items:center;gap:14px;padding:10px 14px}
+  .anim-card .anim{width:80px;height:100px;flex:none}
+  .anim-tx{margin:0}
+  .anim-seta{position:static;margin-left:auto;flex:none}
   .topo-sec,.contato,.final .wrap{grid-template-columns:1fr}
   .topo-sec p{justify-self:start}
   .item{grid-template-columns:40px 1fr 36px}
@@ -352,7 +434,7 @@ body.previa .flut{bottom:68px}
       </div>
     </div>
     <div class="hero-lado">
-      <div id="anim"></div>
+      <a class="anim-card" id="animCard" target="_blank" rel="noopener"><div id="anim"></div><div class="anim-tx"><b id="animTit"></b><small id="animSub"></small></div><span class="anim-seta">→</span></a>
       <div class="selos" id="selos"></div>
     </div>
   </div>
@@ -365,9 +447,20 @@ body.previa .flut{bottom:68px}
   <div class="lista" id="lista"></div>
 </div></section>
 
-<section id="postsPrevia" hidden style="padding-top:0"><div class="wrap">
-  <div class="topo-sec rv"><div><div class="label">Instagram</div><h2>Posts que faríamos pra vocês</h2></div><p>Exemplos com a marca de vocês. No pacote completo, são 12 posts por mês e stories todos os dias, publicados automaticamente.</p></div>
-  <div class="gal-posts" id="galPosts"></div>
+<section id="postsPrevia" class="insta" hidden><div class="wrap insta-in">
+  <div class="insta-txt rv">
+    <div class="label">Pacote Instagram</div>
+    <h2>Seu Instagram postando <em>todo dia</em>. Sem vocês mexerem um dedo.</h2>
+    <p>A gente cria as artes com a logo e as cores de vocês e publica sozinho, no horário certo. Vocês só atendem os clientes que chegam.</p>
+    <ul class="insta-lista">
+      <li><b>12 posts</b> por mês no feed</li>
+      <li><b>Stories</b> todos os dias</li>
+      <li>Artes com a <b>marca de vocês</b></li>
+      <li>Publicação <b>automática</b>, vocês só aprovam</li>
+    </ul>
+    <div class="semana" id="semana"></div>
+  </div>
+  <div class="phone-wrap rv"><div class="phone" id="phone"></div><div class="toast" id="toast"></div></div>
 </div></section>
 
 <section class="escuro"><div class="wrap">
@@ -381,7 +474,7 @@ body.previa .flut{bottom:68px}
 </div></section>
 
 <section id="avaliacoes"><div class="wrap">
-  <div class="topo-sec rv"><div><div class="label">Avaliações</div><h2>Quem já trouxe o carro</h2></div><div class="nota" id="nota" style="justify-self:end"></div></div>
+  <div class="topo-sec rv"><div><div class="label">Avaliações</div><h2>O que dizem os clientes</h2></div><div class="nota" id="nota" style="justify-self:end"></div></div>
   <div class="deps" id="deps"></div>
   <div id="avaliar" style="margin-top:40px"></div>
 </div></section>
@@ -497,6 +590,9 @@ $("lead").textContent = C.slogan;
 $("heroWa").href = wa(); $("heroWa").innerHTML = SV.wa + "Pedir orçamento";
 $("heroRota").href = rota; $("heroRota").innerHTML = SV.pin + "Como chegar";
 $("anim").innerHTML = ANIM[C.animacao] || "";
+if (!ANIM[C.animacao]) $("animCard").style.display = "none";
+$("animCard").href = wa(`Olá! Gostaria de saber sobre ${C.animacaoTitulo.toLowerCase()}.`);
+$("animTit").textContent = C.animacaoTitulo; $("animSub").textContent = C.animacaoTexto;
 $("selos").innerHTML = (C.nota ? `<div><b>${String(C.nota).replace(".", ",")}</b><small>${C.avaliacoes} avaliações no Google</small></div>` : "") +
   (C.desde ? `<div><b>Desde ${C.desde}</b><small>em ${esc(C.cidade.split(" - ")[0])}</small></div>` : "");
 
@@ -523,9 +619,15 @@ $("lista").innerHTML = C.servicos.map((s, i) => `<a class="item rv" href="${wa(`
 $("difs").innerHTML = C.diferenciais.map((d, i) => `<div class="dif rv"><small>${String(i + 1).padStart(2, "0")}</small><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("");
 if (C.fotos.length) { $("galeria").hidden = false; $("gal").innerHTML = C.fotos.slice(0, 5).map((f, i) => `<img class="rv" src="${esc(f)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); }
 $("nota").innerHTML = C.nota ? `<b>${String(C.nota).replace(".", ",")}</b><div><div class="estrelas">★★★★★</div><small style="color:var(--mut)">${C.avaliacoes} avaliações no Google</small></div>` : "";
-if (!C.depoimentos.length) $("deps").style.display = "none";
-if (!C.depoimentos.length && !C.nota) $("avaliacoes").hidden = true;
-$("deps").innerHTML = C.depoimentos.map(d => `<div class="dep rv"><p>${esc(d.texto)}</p><span>${esc(d.nome)} · Google</span></div>`).join("");
+const GG = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const cores = ["#1A73E8", "#D93025", "#188038", "#E37400", "#9334E6"];
+if (C.depoimentos.length) {
+  $("deps").className = "g-cards";
+  $("deps").innerHTML = C.depoimentos.slice(0, 3).map((d, i) => `<div class="g-card rv"><div class="g-top"><span class="g-av" style="background:${cores[i % 5]}">${esc(d.nome[0])}</span><div><b>${esc(d.nome)}</b><small>${esc(d.quando || "Avaliação no Google")}</small></div>${GG}</div><div class="g-est">${"★".repeat(d.estrelas || 5)}</div><p>${esc(d.texto)}</p></div>`).join("");
+} else if (C.previa) {
+  $("deps").className = "";
+  $("deps").innerHTML = `<div class="g-vazio rv">${GG}<p><b>Aqui entram as avaliações dos clientes de vocês.</b>Puxamos as avaliações reais do Google e incentivamos quem foi bem atendido a avaliar, com QR code no balcão e link no WhatsApp.</p></div>`;
+} else { $("deps").style.display = "none"; if (!C.nota) $("avaliacoes").hidden = true; }
 if (C.linkAvaliar) $("avaliar").innerHTML = `<a class="btn btn-ink-l" href="${esc(C.linkAvaliar)}" target="_blank" rel="noopener">Já é cliente? Deixe sua avaliação</a>`;
 
 $("hrs").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d === hoje ? "hoje" : ""}"><td>${N[d]}</td><td>${fmtH(C.horarios[D[d]])}</td></tr>`).join("");
@@ -543,7 +645,20 @@ $("copy").textContent = `© ${new Date().getFullYear()} ${C.nome} · ${C.enderec
 $("cred").href = C.creditos.url; $("cred").textContent = C.creditos.texto;
 $("flut").href = wa(); $("flut").innerHTML = SV.wa + "<span>Orçamento</span>";
 
-if (C.previa && C.postsPrevia.length) { $("postsPrevia").hidden = false; $("galPosts").innerHTML = C.postsPrevia.map((p, i) => `<img class="rv" src="${esc(p)}" alt="Post de exemplo ${i + 1}" loading="lazy">`).join(""); }
+if (C.previa && C.postsPrevia.length) {
+  $("postsPrevia").hidden = false;
+  const handle = C.instagram || C.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+  const av = C.logo ? `<img src="${esc(C.logo)}" alt="">` : `<span style="background:var(--c)">${esc(ini)}</span>`;
+  const st = C.storiesPrevia.length ? C.storiesPrevia : C.postsPrevia;
+  const rot = ["Hoje", "Dica", "Horário", "Serviços"];
+  $("phone").innerHTML = `<div class="ph-bar"><span>9:41</span><span>▮▮▮ ●</span></div>
+    <div class="ph-head"><div class="ph-av">${av}</div><div><b>${esc(handle)}</b><small>${esc(C.nome)}</small></div><span class="ph-btn">Seguir</span></div>
+    <div class="ph-bio">${esc(C.slogan.split(".")[0])}.<br>📍 ${esc(C.cidade)} · 💬 Orçamento no WhatsApp</div>
+    <div class="ph-st">${rot.map((r, i) => `<div class="st ${i ? "" : "hoje"}"><div class="r"><img src="${esc(st[i % st.length])}" alt=""></div>${r}</div>`).join("")}</div>
+    <div class="ph-grid">${C.postsPrevia.slice(0, 9).map((p, i) => `<div class="${i ? "" : "novo"}"><img src="${esc(p)}" alt="" style="--d:${.2 + i * .18}s"></div>`).join("")}</div>`;
+  $("toast").innerHTML = `<i>✓</i><span><b>Story publicado</b><small>hoje, 9:00 · automático</small></span>`;
+  $("semana").innerHTML = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d, i) => `<div class="dia"><b>${d}</b>${i < 5 ? "post + story" : "story"}<i style="--d:${i * .7}s">✓</i></div>`).join("");
+}
 
 // marca d'água de prévia
 if (C.previa) {

@@ -15,6 +15,24 @@ def troca_config(tpl, cfg):
     j = tpl.index("};", i) + 2
     return tpl[:i] + "const CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";" + tpl[j:]
 
+PACOTES = {
+  "oficina": [
+    ("dica", {"selo": "Dica do mecânico", "titulo": "Luz da injeção acesa: e agora?", "texto": "Não ignore. Pode ser um sensor simples ou algo que vira prejuízo se esperar. Um diagnóstico com scanner mostra o que é.", "cta": "Agende o diagnóstico"}),
+    ("lista", {"selo": "Vai viajar?", "titulo": "Confira antes de pegar a estrada", "itens": "Óleo e água do radiador\nPneus e estepe\nFreios\nLuzes e setas\nPalhetas do limpador", "cta": "Revisão de viagem? Chame a gente"}),
+    ("dica", {"selo": "Você sabia?", "titulo": "Por que alinhar e balancear?", "texto": "Evita desgaste irregular dos pneus, deixa o carro firme na pista e economiza combustível. Faça a cada 10 mil km ou depois de cair num buraco forte.", "cta": "Agende pelo WhatsApp"}),
+  ],
+  "diesel": [
+    ("dica", {"selo": "Dica do mecânico", "titulo": "Trinca no chassi não espera", "texto": "Trinca em chassi, implemento ou tanque precisa de solda com o processo certo. Traga pra avaliar antes que vire quebra no meio do serviço.", "cta": "Mande uma foto no WhatsApp"}),
+    ("lista", {"selo": "Antes da safra", "titulo": "Revisão do caminhão em 5 pontos", "itens": "Freios e lonas\nEmbreagem\nSuspensão e molas\nArrefecimento\nFiltros e óleo", "cta": "Agende a revisão"}),
+    ("dica", {"selo": "Você sabia?", "titulo": "Máquina parada é prejuízo", "texto": "Manutenção preventiva custa menos que uma quebra no meio do serviço. Planeje as revisões fora do pico de trabalho.", "cta": "Fale com a gente"}),
+  ],
+  "guincho": [
+    ("dica", {"selo": "Dica rápida", "titulo": "Bateria arriou?", "texto": "Nem sempre precisa de guincho: às vezes uma carga resolve. Mande a sua localização e a gente orienta pelo WhatsApp.", "cta": "Chame no WhatsApp"}),
+    ("lista", {"selo": "Tenha no carro", "titulo": "Kit pra emergência na estrada", "itens": "Triângulo\nEstepe calibrado\nMacaco e chave de roda\nLanterna\nNúmero do guincho salvo", "cta": "Salve nosso número"}),
+    ("dica", {"selo": "Você sabia?", "titulo": "Moto também vai no guincho", "texto": "Levamos motos com o equipamento certo, sem riscar nem forçar a suspensão. De dia ou de madrugada.", "cta": "Chame o guincho"}),
+  ],
+}
+
 def hr(t):
     h, m = t.split(":"); return f"{int(h)}h" + ("" if m == "00" else m)
 
@@ -43,16 +61,19 @@ async def gera_posts(oficinas, saida):
             marca = {"nome": o["nome"], "zap": o["telefone"], "insta": o.get("instagram", ""), "cor": o["cor"]}
             await pg.evaluate("""async (src) => { if (!src) { logoImg = null; return; } const im = new Image(); im.src = src; await im.decode(); logoImg = im; }""",
                               ("data:image/png;base64," + base64.b64encode(Path(o["logoArquivo"]).read_bytes()).decode()) if o.get("logoArquivo") else "")
-            posts = [
-                ("dica", o.get("posts", {}).get("dica", {})),
-                ("lista", o.get("posts", {}).get("lista", {})),
-                ("aviso", {"selo": "Horário de atendimento", "titulo": o.get("avisoTitulo") or horario_txt(o["horarios"]),
-                           "texto": o.get("avisoTexto", "Chame no WhatsApp e receba seu orçamento sem compromisso.")}),
-            ]
-            for n, (k, extra) in enumerate(posts, 1):
-                d = await pg.evaluate("""([m, k, extra]) => { Object.assign(MARCA, m); window._def = window._def || JSON.parse(JSON.stringify(dados)); dados[k] = Object.assign({}, window._def[k], extra);
-                    previa = true; render(k); return cv.toDataURL('image/jpeg', .9); }""", [marca, k, extra])
-                (pasta / f"{n}.jpg").write_bytes(base64.b64decode(d.split(",")[1]))
+            aviso = ("aviso", {"selo": "Horário de atendimento", "titulo": o.get("avisoTitulo") or horario_txt(o["horarios"]),
+                     "texto": o.get("avisoTexto", "Chame no WhatsApp e receba seu orçamento sem compromisso.")})
+            extra = PACOTES.get(o.get("nicho", "oficina"), PACOTES["oficina"])
+            base = o.get("posts", {})
+            feed = [("dica", base.get("dica", {})), ("lista", base.get("lista", {})), aviso] + extra
+            stories = [("dica", base.get("dica", {})), aviso, ("lista", base.get("lista", {}))]
+            (pasta.parent / "stories").mkdir(exist_ok=True)
+            for fmt, lista, dest in (("feed", feed, pasta), ("story", stories, pasta.parent / "stories")):
+                for n, (k, ex) in enumerate(lista, 1):
+                    d = await pg.evaluate("""([m, k, extra, fmt]) => { Object.assign(MARCA, m); window._def = window._def || JSON.parse(JSON.stringify(dados));
+                        dados[k] = Object.assign({}, window._def[k], extra); formato = fmt; cv.height = fmt === "feed" ? 1350 : 1920;
+                        previa = true; render(k); return cv.toDataURL('image/jpeg', .88); }""", [marca, k, ex, fmt])
+                    (dest / f"{n}.jpg").write_bytes(base64.b64decode(d.split(",")[1]))
         tmp.unlink(); await b.close()
 
 def main():
@@ -72,7 +93,8 @@ def main():
             "instagram": o.get("instagram", ""), "desde": o.get("desde"), "nota": o.get("nota"), "avaliacoes": o.get("avaliacoes"),
             "linkAvaliar": "", "mensagemWhats": "Olá! Vi o site de vocês e gostaria de um orçamento.",
             "animacao": o.get("animacao", "oleo"), "horarios": o["horarios"], "servicos": o["servicos"],
-            "diferenciais": o["diferenciais"], "postsPrevia": ["posts/1.jpg", "posts/2.jpg", "posts/3.jpg"], "fotos": [],
+            "diferenciais": o["diferenciais"], "postsPrevia": [f"posts/{i}.jpg" for i in range(1, 7)], "storiesPrevia": [f"stories/{i}.jpg" for i in range(1, 4)],
+            "animacaoTitulo": o.get("animacaoTitulo", "Troca de óleo e filtros"), "animacaoTexto": o.get("animacaoTexto", "Agende pelo WhatsApp"), "fotos": [],
             "depoimentos": o.get("depoimentos", []), "faq": o.get("faq", []),
             "creditos": {"texto": "Site por Leonardo Plinta", "url": "https://www.linkedin.com/in/leoplinta/"},
         }
