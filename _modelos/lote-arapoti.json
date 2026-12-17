@@ -100,7 +100,9 @@
       },
       "nicho": "diesel",
       "animacaoTitulo": "Manutenção diesel",
-      "animacaoTexto": "Agende pelo WhatsApp"
+      "animacaoTexto": "Agende pelo WhatsApp",
+      "siteHoje": "Link do site no Google dá erro (página desativada)",
+      "categoria": "Mecânica diesel"
     },
     {
       "slug": "santana-auto-socorro-arapoti",
@@ -209,7 +211,9 @@
       },
       "nicho": "guincho",
       "animacaoTitulo": "Guincho 24 horas",
-      "animacaoTexto": "Chame com a sua localização"
+      "animacaoTexto": "Chame com a sua localização",
+      "siteHoje": "Sem site",
+      "categoria": "Guincho"
     },
     {
       "slug": "oficina-do-natto-arapoti",
@@ -292,7 +296,9 @@
       ],
       "problema": "Nota 5,0, mas só 3 avaliações, sem site e não achei Instagram. Perfil novo no Google, ainda dá pra construir do jeito certo.",
       "conferir": "Lista de serviços é genérica de oficina. Sem logo: usei as iniciais. Se ele mandar a logo, troco em 1 minuto. Existe uma \"Natto Pneus\" no Instagram, não confirmei se é a mesma.",
-      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Natto já tem nota 5 no Google, mas ainda sem site e não encontrei Instagram de vocês. É o momento certo pra construir isso, antes dos concorrentes.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário e WhatsApp: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Natto já tem nota 5 no Google, mas ainda sem site e não encontrei Instagram de vocês. É o momento certo pra construir isso, antes dos concorrentes.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário e WhatsApp: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?",
+      "siteHoje": "Sem site",
+      "categoria": "Oficina mecânica"
     },
     {
       "slug": "oficina-do-maxuxo-arapoti",
@@ -370,7 +376,9 @@
       ],
       "problema": "Perfil no Google com 1 avaliação, sem site e não achei Instagram. Horário bom (7h30 às 18h30) que ninguém vê.",
       "conferir": "Lista de serviços é genérica de oficina. O número começa com 9200, confira se é WhatsApp. Sem logo: usei as iniciais. Se ele mandar a logo, troco em 1 minuto.",
-      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Maxuxo abre às 7h30 e vai até 18h30, um horário ótimo pra quem trabalha, mas no Google ainda aparece sem site, sem Instagram que eu tenha encontrado e com só 1 avaliação.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Oficina do Maxuxo abre às 7h30 e vai até 18h30, um horário ótimo pra quem trabalha, mas no Google ainda aparece sem site, sem Instagram que eu tenha encontrado e com só 1 avaliação.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?",
+      "siteHoje": "Sem site",
+      "categoria": "Oficina mecânica"
     },
     {
       "slug": "mecanica-ferreira-arapoti",
@@ -461,7 +469,9 @@
       ],
       "problema": "Sem site e não achei Instagram. Nota 3,7 com 6 avaliações: uma ou duas avaliações boas de clientes satisfeitos já mudam a média. Gancho pro pacote Google.",
       "conferir": "Endereço sem número no Google. 'Orçamento antes' é suposição: confirme na conversa. Tom da mensagem: não fale da nota baixa de cara. Sem logo: usei as iniciais. Se ele mandar a logo, troco em 1 minuto.",
-      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Mecânica Ferreira aparece no Google sem site, sem Instagram que eu tenha encontrado e com poucas avaliações. Dá pra melhorar bastante isso com pouco trabalho, inclusive incentivando os clientes satisfeitos a avaliar.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Arapoti e vi que a Mecânica Ferreira aparece no Google sem site, sem Instagram que eu tenha encontrado e com poucas avaliações. Dá pra melhorar bastante isso com pouco trabalho, inclusive incentivando os clientes satisfeitos a avaliar.\n\nMontei uma prévia de como poderia ficar o site de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?",
+      "siteHoje": "Sem site",
+      "categoria": "Oficina mecânica"
     }
   ]
 }

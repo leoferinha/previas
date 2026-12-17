@@ -111,6 +111,15 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .dest small{font-size:.76rem;opacity:.8;font-weight:600}
 .dest b{display:block;font-size:1.05rem;margin-top:3px}
 .dest::after{content:"→";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.2rem}
+.mini{display:block;margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
+.mini-map{height:150px;position:relative;background:var(--paper2);overflow:hidden}
+.mini-map iframe{width:100%;height:230px;border:0;margin-top:-40px;pointer-events:none;filter:grayscale(.2)}
+.mini-tx{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.mini-tx small{display:block;font-size:.74rem;color:var(--mut)}
+.mini-tx b{display:block;font-size:.88rem;line-height:1.3}
+.mini-bts{margin-left:auto;display:flex;gap:6px;flex:none}
+.mini-bts em{font-style:normal;font-size:.78rem;font-weight:700;padding:8px 10px;border-radius:10px;background:var(--ink);color:#fff}
+.mini-bts em+em{background:#33CCFF;color:#04293A}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .t{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:112px}
 .t:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 45%,var(--line));box-shadow:0 14px 24px -18px rgba(0,0,0,.35)}
@@ -151,6 +160,7 @@ h1{font-size:1.75rem;font-weight:800;letter-spacing:-.035em;line-height:1.05}
     <p class="desc rv" id="desc"></p>
     <div class="chips rv" id="chips"></div>
     <a class="wa rv" id="wa" target="_blank" rel="noopener"></a>
+    <a class="mini rv" id="mini" target="_blank" rel="noopener"><div class="mini-map" id="miniMap"></div><div class="mini-tx"><span><small>Como chegar</small><b id="miniEnd"></b></span><span class="mini-bts"><em id="miniG">Maps</em><em id="miniW">Waze</em></span></div></a>
     <div id="dest"></div>
     <div class="grade" id="grade"></div>
     <div class="sec rv" id="secSvc"><h2>Serviços</h2><div class="svcs" id="svcs"></div></div>
@@ -201,9 +211,13 @@ $("tab").innerHTML = [1,2,3,4,5,6,0].map(x => `<tr class="${x === d ? "hoje" : "
 $("wa").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.mensagemWhats)}`;
 $("wa").innerHTML = `<span class="zi">${I.zap}</span><span><b>Chamar no WhatsApp</b><small>Orçamento sem compromisso</small></span><span class="s">→</span>`;
 if (C.destaque && C.destaque.url) $("dest").innerHTML = `<a class="dest rv" href="${esc(C.destaque.url)}" target="_blank" rel="noopener"><small>${esc(C.destaque.titulo)}</small><b>${esc(C.destaque.texto)}</b></a>`;
+$("mini").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.endereco);
+$("miniEnd").textContent = C.endereco.split(" - ").slice(0, 2).join(" - ");
+$("miniMap").innerHTML = `<iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=${encodeURIComponent(C.endereco)}&z=15&output=embed"></iframe>`;
+$("miniW").onclick = e => { e.preventDefault(); open("https://waze.com/ul?q=" + encodeURIComponent(C.endereco) + "&navigate=yes", "_blank"); };
 const tiles = [];
 if (C.site) tiles.push(["site", "Site", "Serviços e informações", C.site]);
-tiles.push(["mapa", "Como chegar", C.endereco.split(" - ")[0], "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.endereco)]);
+
 const dg = C.telefone.replace(/\D/g, "");
 tiles.push(["tel", "Ligar", C.telefone, "tel:+" + (dg.startsWith("55") ? dg : "55" + dg)]);
 if (C.instagram) tiles.push(["ig", "Instagram", "@" + C.instagram, "https://instagram.com/" + C.instagram]);
