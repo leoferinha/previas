@@ -216,7 +216,7 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-h
 
 /* serviços em carrossel */
 .carro{position:relative}
-.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 26px;scrollbar-width:none}
+.trilho{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 26px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .trilho::-webkit-scrollbar{display:none}
 .svc{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 .svc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.35)}
@@ -320,6 +320,48 @@ h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-h
 .mapa{border-radius:6px;overflow:hidden;min-height:460px;background:var(--paper2)}
 .mapa iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(1) contrast(1.05) brightness(1.02)}
 
+/* contato ao vivo */
+.ct{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto;gap:18px}
+.ct-status{grid-row:span 2;background:var(--dark);color:#F3F0EA;border-radius:26px;padding:34px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ct-status::before{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,var(--glow,rgba(92,194,122,.35)),transparent);transition:background .5s}
+.ct-status.fechado{--glow:color-mix(in srgb,var(--c) 40%,transparent)}
+.ct-agora{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.08);align-self:flex-start}
+.ct-dot{width:10px;height:10px;border-radius:50%;background:#5CC27A;animation:pulsa 2s infinite}
+.fechado .ct-dot{background:#E5484D;animation:none}
+.ct-grande{position:relative;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin:26px 0 10px}
+.ct-sub{position:relative;color:rgba(243,240,234,.65);font-size:1.02rem;max-width:34ch}
+.ct-wa{position:relative;margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:14px;background:#25D366;color:#fff;font-weight:700;font-size:1.05rem;transition:transform .2s,background .2s}
+.ct-wa:hover{transform:translateY(-2px);background:#1EBE5A}
+.ct-wa svg{width:22px;height:22px}
+.ct-rapido{position:relative;margin-top:auto;padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-rapido a{padding:14px;border-radius:12px;border:1px solid rgba(243,240,234,.14);font-size:.86rem;color:rgba(243,240,234,.6);transition:border-color .2s}
+.ct-rapido a b{display:block;color:#fff;font-size:.98rem;margin-top:2px}
+.ct-rapido a:hover{border-color:rgba(243,240,234,.4)}
+.ct-semana{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 26px 18px}
+.ct-sem-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ct-sem-top span{font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.br{display:grid;grid-template-columns:74px 1fr 140px;gap:12px;align-items:center;padding:6px 0;font-size:.9rem}
+.br .tr{position:relative;height:10px;border-radius:10px;background:var(--paper2);overflow:visible}
+.br .tr i{position:absolute;top:0;bottom:0;border-radius:10px;background:color-mix(in srgb,var(--c) 45%,#fff)}
+.br.hoje{font-weight:700}
+.br.hoje .tr i{background:var(--c)}
+.br .ag{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:2px}
+.br .ag::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.br span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;font-size:.82rem}
+.br.hoje span:last-child{color:var(--ink)}
+.ct-escala{display:grid;grid-template-columns:74px 1fr 140px;gap:12px;font-size:.7rem;color:var(--mut);margin-top:4px}
+.ct-escala>div{display:flex;justify-content:space-between}
+.ct-mapa{position:relative;border-radius:26px;overflow:hidden;min-height:300px;background:var(--paper2)}
+.ct-mapa .mapa{position:absolute;inset:0;border-radius:0;min-height:0}
+.ct-mapa .mapa iframe{min-height:0;height:100%}
+.ct-end{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.ct-end small{color:var(--mut);font-size:.75rem}
+.ct-end b{display:block;font-size:.92rem;line-height:1.3}
+.ct-rotas{margin-left:auto;display:flex;gap:6px;flex:none}
+.ct-rotas a{padding:10px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:600}
+.ct-rotas a+a{background:#33CCFF;color:#04293A}
+@media (max-width:920px){.ct{grid-template-columns:1fr}.ct-status{grid-row:auto}.ct-end{flex-direction:column;align-items:flex-start}.ct-rotas{margin-left:0}}
+@media (max-width:480px){.ct-rapido{grid-template-columns:1fr}.br,.ct-escala{grid-template-columns:58px 1fr 112px}.br{font-size:.82rem}.ct-escala{display:none}.ct-status{padding:26px}}
 /* faq */
 .faq{max-width:820px}
 details{border-bottom:1px solid var(--line)}
@@ -536,10 +578,19 @@ body.previa .flut{bottom:68px}
 </div></section>
 
 <section id="contato" style="padding-top:0"><div class="wrap">
-  <div class="topo-sec rv"><div><div class="label">Contato</div><h2>Horário e endereço</h2></div></div>
-  <div class="contato">
-    <div class="rv"><table class="hrs" id="hrs"></table><div class="dados" id="dados"></div></div>
-    <div class="mapa rv" id="mapa"></div>
+  <div class="topo-sec rv"><div><div class="label">Contato</div><h2>Venha até a gente</h2></div><p>Horário atualizado na hora e o caminho até a porta.</p></div>
+  <div class="ct">
+    <div class="ct-status rv" id="ctStatus">
+      <div class="ct-agora"><span class="ct-dot"></span><span id="ctEstado"></span></div>
+      <div class="ct-grande" id="ctGrande"></div>
+      <div class="ct-sub" id="ctSub"></div>
+      <a class="ct-wa" id="ctWa" target="_blank" rel="noopener"></a>
+      <div class="ct-rapido" id="ctRapido"></div>
+    </div>
+    <div class="ct-semana rv"><div class="ct-sem-top"><b>Horário da semana</b><span id="ctRelogio"></span></div><div id="ctBarras"></div><div class="ct-escala"><span></span><div><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><span></span></div></div>
+    <div class="ct-mapa rv"><div class="mapa" id="mapa"></div>
+      <div class="ct-end"><div><small>Endereço</small><b id="ctEnd"></b></div><div class="ct-rotas"><a id="rotaG" target="_blank" rel="noopener">Google Maps</a><a id="rotaW" target="_blank" rel="noopener">Waze</a></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -701,14 +752,24 @@ $("lista").innerHTML = C.servicos.map((s, i) => { const k = icone(s.titulo); ret
   <div class="svc-art"><span class="n">${String(i + 1).padStart(2, "0")}</span>${svgI(k, "big")}${svgI(k)}</div>
   <div class="svc-b"><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p>
   <a class="svc-wa" href="${wa(`Olá! Gostaria de um orçamento de ${s.titulo.toLowerCase()}.`)}" target="_blank" rel="noopener">${SV.wa}Pedir orçamento</a></div></article>`; }).join("");
-(() => { const t = $("lista"), bar = $("carroBar"); let auto;
+(() => { const t = $("lista"), bar = $("carroBar");
+  t.innerHTML += t.innerHTML; // duplica pra rodar sem fim
+  let pausa = false, volta = 0, pos = 0;
+  const meio = () => t.scrollWidth / 2;
   const passo = () => (t.querySelector(".svc")?.offsetWidth || 300) + 18;
-  const atual = () => { const max = t.scrollWidth - t.clientWidth; const vis = t.clientWidth / t.scrollWidth; bar.style.width = (vis * 100) + "%"; bar.style.marginLeft = (max ? (t.scrollLeft / max) * (100 - vis * 100) : 0) + "%"; };
-  const vai = d => { const max = t.scrollWidth - t.clientWidth; t.scrollLeft = d > 0 && t.scrollLeft >= max - 5 ? 0 : t.scrollLeft + d * passo(); };
-  $("cPrev").onclick = () => vai(-1); $("cNext").onclick = () => vai(1);
-  t.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual); setTimeout(atual, 50);
-  const liga = () => { clearInterval(auto); auto = setInterval(() => vai(1), 4200); };
-  t.addEventListener("pointerenter", () => clearInterval(auto)); t.addEventListener("pointerleave", liga); t.addEventListener("touchstart", () => clearInterval(auto), { passive: true }); liga(); })();
+  const barra = () => { const p = (pos % meio()) / meio(); const vis = Math.min(1, t.clientWidth / meio()); bar.style.width = (vis * 100) + "%"; bar.style.marginLeft = (p * (100 - vis * 100)) + "%"; };
+  const anda = d => { pausa = true; clearTimeout(volta); const alvo = pos + d * passo(); const ini = pos, t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3); pos = ini + (alvo - ini) * e; if (pos < 0) pos += meio(); t.scrollLeft = pos % meio(); barra(); if (k < 1) requestAnimationFrame(f); else volta = setTimeout(() => pausa = false, 2500); };
+    requestAnimationFrame(f); };
+  $("cPrev").onclick = () => anda(-1); $("cNext").onclick = () => anda(1);
+  let ult = performance.now();
+  const loop = now => { const dt = now - ult; ult = now; if (!pausa && !matchMedia("(prefers-reduced-motion: reduce)").matches) { pos += dt * .045; t.scrollLeft = pos % meio(); barra(); } requestAnimationFrame(loop); };
+  t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pausa = true; });
+  t.addEventListener("pointerleave", () => { pausa = false; });
+  t.addEventListener("touchstart", () => { pausa = true; clearTimeout(volta); }, { passive: true });
+  t.addEventListener("touchend", () => { pos = t.scrollLeft; volta = setTimeout(() => pausa = false, 2500); }, { passive: true });
+  t.addEventListener("scroll", () => { if (pausa) { pos = t.scrollLeft; barra(); } }, { passive: true });
+  requestAnimationFrame(loop); })();
 $("difs").innerHTML = C.diferenciais.map((d, i) => `<div class="dif rv"><small>${String(i + 1).padStart(2, "0")}</small><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("");
 if (C.fotos.length) { $("galeria").hidden = false; const f = C.fotos.map((u, i) => `<img src="${esc(u)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); $("gal").innerHTML = f + f; if (!C.previa) $("galTx").textContent = ""; }
 if (C.previa && !C.logo) { $("secLogo").hidden = false; $("lgA").textContent = ini; $("lgB").textContent = ini; $("lgC").textContent = ini; }
@@ -724,11 +785,35 @@ if (C.depoimentos.length) {
 } else { $("deps").style.display = "none"; if (!C.nota) $("avaliacoes").hidden = true; }
 if (C.linkAvaliar) $("avaliar").innerHTML = `<a class="btn btn-ink-l" href="${esc(C.linkAvaliar)}" target="_blank" rel="noopener">Já é cliente? Deixe sua avaliação</a>`;
 
-$("hrs").innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d === hoje ? "hoje" : ""}"><td>${N[d]}</td><td>${fmtH(C.horarios[D[d]])}</td></tr>`).join("");
-$("dados").innerHTML = `<a href="${rota}" target="_blank" rel="noopener"><span>Endereço</span><span>${esc(C.endereco)}</span></a>
-  <a href="${tel}"><span>Telefone</span><span>${esc(C.telefone)}</span></a>
-  <a href="${wa()}" target="_blank" rel="noopener"><span>WhatsApp</span><span>Chamar agora →</span></a>` +
-  (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener"><span>Instagram</span><span>@${esc(C.instagram)}</span></a>` : "");
+// contato ao vivo
+const SEM = [1,2,3,4,5,6,0];
+const fmtHr = t => { const [h, mm] = t.split(":"); return mm === "00" ? `${+h}h` : `${+h}h${mm}`; };
+const dur = mins => { const h = Math.floor(mins / 60), m2 = mins % 60; return h ? `${h}h${m2 ? String(m2).padStart(2, "0") : ""}` : `${m2} min`; };
+function vivo() {
+  const n2 = new Date(), dd = n2.getDay(), mm = n2.getHours() * 60 + n2.getMinutes(), h = C.horarios[D[dd]];
+  const vinte4 = h && h[0] === "00:00" && h[1] === "24:00";
+  const at = pares(h).find(([a, b]) => mm >= m(a) && mm < m(b));
+  let estado, grande, sub, wa_t, prox = null;
+  if (!at) { const p = pares(h).find(([a]) => mm < m(a)); if (p) prox = { dia: 0, h: p[0] };
+    else for (let i = 1; i <= 7; i++) { const h2 = C.horarios[D[(dd + i) % 7]]; if (h2) { prox = { dia: i, d: (dd + i) % 7, h: h2[0] }; break; } } }
+  if (vinte4) { estado = "Aberto agora"; grande = "24 horas"; sub = "Atendimento a qualquer hora, todos os dias. Chame agora."; wa_t = "Chamar agora no WhatsApp"; }
+  else if (at) { const falta = m(at[1]) - mm; estado = "Aberto agora"; grande = `Fecha em ${dur(falta)}`; sub = `Hoje até ${fmtHr(at[1])}. Chame agora e garanta seu horário.`; wa_t = "Chamar agora no WhatsApp"; }
+  else { estado = "Fechado agora"; const q = prox ? (prox.dia === 0 ? "hoje" : prox.dia === 1 ? "amanhã" : N[prox.d].toLowerCase()) : "";
+    grande = prox ? `Abre ${q} às ${fmtHr(prox.h)}` : "Consulte"; sub = "Deixe sua mensagem agora: respondemos assim que abrirmos."; wa_t = "Deixar mensagem no WhatsApp"; }
+  $("ctStatus").classList.toggle("fechado", !at && !vinte4);
+  $("ctEstado").textContent = estado; $("ctGrande").textContent = grande; $("ctSub").textContent = sub;
+  $("ctWa").innerHTML = SV.wa + wa_t;
+  $("ctRelogio").textContent = "Agora: " + n2.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  $("ctBarras").innerHTML = SEM.map(x => { const hx = C.horarios[D[x]];
+    const segs = pares(hx).map(([a, b]) => `<i style="left:${m(a) / 14.4}%;width:${(m(b) - m(a)) / 14.4}%"></i>`).join("");
+    const ag = x === dd ? `<b class="ag" style="left:${mm / 14.4}%"></b>` : "";
+    return `<div class="br ${x === dd ? "hoje" : ""}"><span>${N[x].slice(0, 3)}${x === dd ? " · hoje" : ""}</span><div class="tr">${segs}${ag}</div><span>${hx ? (hx[0] === "00:00" && hx[1] === "24:00" ? "24 horas" : pares(hx).map(([a, b]) => fmtHr(a) + "–" + fmtHr(b)).join(" · ")) : "Fechado"}</span></div>`; }).join("");
+}
+$("ctWa").href = wa();
+vivo(); setInterval(vivo, 30000);
+$("ctRapido").innerHTML = `<a href="${tel}">Ligar<b>${esc(C.telefone)}</b></a>` + (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">Instagram<b>@${esc(C.instagram)}</b></a>` : `<a href="${rota}" target="_blank" rel="noopener">Endereço<b>Como chegar</b></a>`);
+$("ctEnd").textContent = C.endereco;
+$("rotaG").href = rota; $("rotaW").href = "https://waze.com/ul?q=" + encodeURIComponent(C.mapa) + "&navigate=yes";
 $("mapa").innerHTML = `<iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapa)}&output=embed"></iframe>`;
 if (!C.faq.length) $("secFaq").hidden = true;
 $("faqs").innerHTML = C.faq.map(f => `<details class="rv"><summary>${esc(f.p)}<i></i></summary><p>${esc(f.r)}</p></details>`).join("");
