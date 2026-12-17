@@ -1,0 +1,495 @@
+{
+  "cidade": "Sengés - PR",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-senges.html",
+  "oficinas": [
+    {
+      "slug": "tucos-car-senges",
+      "nome": "Tuco's Car",
+      "cor": "#C62828",
+      "instagram": "tucos_carmecanicaautomotiva",
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/tucos_logo.png",
+      "titulo": "Diagnóstico em minutos, serviço com transparência.",
+      "slogan": "Mecânica automotiva em Sengés: suspensão, motor, câmbio e freios. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica automotiva em Sengés.\nSuspensão, motor, câmbio e freios.",
+      "whatsapp": "5543998444772",
+      "telefone": "(43) 99844-4772",
+      "endereco": "Av. Gov. Bento Munhoz, 325 - COHAB, Sengés - PR",
+      "nota": 5.0,
+      "avaliacoes": 100,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Diagnóstico",
+          "texto": "Problema encontrado rápido, explicado com clareza."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor e câmbio",
+          "texto": "Reparo e manutenção."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "100 avaliações, nota 5",
+          "texto": "Todo cliente que avaliou deu 5 estrelas."
+        },
+        {
+          "titulo": "Diagnóstico rápido",
+          "texto": "Cliente conta que acharam o problema em menos de 15 minutos."
+        },
+        {
+          "titulo": "Transparência",
+          "texto": "Explicação do que precisa ser feito antes de fazer."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Cibele",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento, profissionais altamente qualificados, o problema foi diagnosticado em menos de 15 minutos. Muito bom mesmo, recomendo!"
+        },
+        {
+          "nome": "Juscelei Lima",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento rápido, eficiente, com excelente explicação do que deveria ser feito, serviço realizado com qualidade, com um ótimo preço."
+        },
+        {
+          "nome": "Jones Oliveira",
+          "quando": "Avaliação no Google",
+          "texto": "Agradeço à equipe da Oficina Mecânica Tuco's Car pelo excelente atendimento e profissionalismo."
+        }
+      ],
+      "hojeExtra": [
+        "Endereço no Google começa com 'da Rocha Neto' antes da avenida"
+      ],
+      "problema": "100 avaliações, todas 5 estrelas (as mais recentes de 2 semanas atrás). Instagram com 1.523 seguidores e logo. Mas não tem site, e o Google não leva pro Instagram.",
+      "conferir": "Dono: Fábio Vieira (do Instagram). O endereço no Google começa com 'da Rocha Neto -'; no site usei só a avenida.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi que a Tuco's Car tem 100 avaliações no Google, todas 5 estrelas, e um Instagram com mais de 1.500 seguidores. Isso é raro! Só faltou um site pra juntar tudo: hoje o Google não tem site nem link pro Instagram de vocês.\n\nMontei uma prévia de como poderia ficar, com a logo da Tuco's Car: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "auto-eletrica-machado-senges",
+      "nome": "Auto Elétrica e Mecânica Machado",
+      "cor": "#E0A800",
+      "animacao": "pneu",
+      "animacaoTitulo": "Auto elétrica 24 horas",
+      "animacaoTexto": "Chame no WhatsApp",
+      "categoria": "Auto elétrica",
+      "titulo": "O melhor eletricista da região, 24 horas.",
+      "slogan": "Auto elétrica e mecânica em Sengés, com atendimento 24 horas. Chame no WhatsApp.",
+      "bio": "Auto elétrica e mecânica em Sengés.\nAtendimento 24 horas.",
+      "whatsapp": "5543999303724",
+      "telefone": "(43) 99930-3724",
+      "endereco": "Área Industrial, Box 3 - Sengés - PR",
+      "nota": 4.2,
+      "avaliacoes": 10,
+      "horarios": {
+        "seg": [
+          "00:00",
+          "24:00"
+        ],
+        "ter": [
+          "00:00",
+          "24:00"
+        ],
+        "qua": [
+          "00:00",
+          "24:00"
+        ],
+        "qui": [
+          "00:00",
+          "24:00"
+        ],
+        "sex": [
+          "00:00",
+          "24:00"
+        ],
+        "sab": [
+          "00:00",
+          "24:00"
+        ],
+        "dom": [
+          "00:00",
+          "24:00"
+        ]
+      },
+      "servicos": [
+        {
+          "titulo": "Elétrica automotiva",
+          "texto": "Diagnóstico e reparo de toda a parte elétrica."
+        },
+        {
+          "titulo": "Bateria e partida",
+          "texto": "Carro não liga? A gente resolve."
+        },
+        {
+          "titulo": "Alternador e motor de arranque",
+          "texto": "Reparo e troca."
+        },
+        {
+          "titulo": "Iluminação",
+          "texto": "Faróis, lanternas e setas."
+        },
+        {
+          "titulo": "Injeção eletrônica",
+          "texto": "Diagnóstico com scanner."
+        },
+        {
+          "titulo": "Mecânica geral",
+          "texto": "Manutenção e reparo."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "24 horas",
+          "texto": "Todos os dias, a qualquer hora."
+        },
+        {
+          "titulo": "Especialista em elétrica",
+          "texto": "Clientes chamam de o melhor eletricista da região."
+        },
+        {
+          "titulo": "Elétrica e mecânica",
+          "texto": "Tudo no mesmo lugar."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "HornetSad Hornet",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente profissional. O melhor eletricista da região. Recomendo."
+        },
+        {
+          "nome": "Geovanney Ferreira",
+          "quando": "Avaliação no Google",
+          "texto": "Mão de obra especializada, oficina top de linha."
+        },
+        {
+          "nome": "Davi Bueno Camargo Hernandes",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente profissional, muito educado, prestativo e pró-ativo!"
+        }
+      ],
+      "hojeExtra": [
+        "Endereço no Google vago: 'barra área industrial - box 3'"
+      ],
+      "problema": "Atende 24 horas e tem cliente chamando de 'o melhor eletricista da região', mas a nota é 4,2 com 10 avaliações, o endereço é vago e não tem site.",
+      "conferir": "Nota 4,2 escondida no site. Endereço vago: confirme. O 24h é o que está no Google.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi no Google que a Auto Elétrica Machado atende 24 horas e tem cliente dizendo que é o melhor eletricista da região. Mas o endereço aparece só como 'área industrial, box 3' e não tem site, o que atrapalha quem precisa de vocês de madrugada.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "jp-mecanica-senges",
+      "nome": "JP Mecânica",
+      "cor": "#2F4858",
+      "nicho": "diesel",
+      "categoria": "Oficina de caminhões",
+      "animacaoTitulo": "Mecânica de caminhões",
+      "titulo": "Mecânica de caminhões em Sengés.",
+      "slogan": "Oficina de caminhões com ótimo trabalho e atendimento de amigo. Orçamento pelo WhatsApp.",
+      "bio": "Oficina de caminhões em Sengés.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5543991633802",
+      "telefone": "(43) 99163-3802",
+      "endereco": "R. Washington Kappke - Sengés - PR",
+      "nota": 4.6,
+      "avaliacoes": 14,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Manutenção de caminhões",
+          "texto": "Revisão e reparo de caminhões."
+        },
+        {
+          "titulo": "Freios a ar",
+          "texto": "Lonas, tambores e válvulas."
+        },
+        {
+          "titulo": "Suspensão de caminhão",
+          "texto": "Molas, buchas e amortecedores."
+        },
+        {
+          "titulo": "Motor diesel",
+          "texto": "Diagnóstico e reparo."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        },
+        {
+          "titulo": "Revisão preventiva",
+          "texto": "Evite parar no meio da viagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Especialista em caminhão",
+          "texto": "Oficina pensada pra veículo pesado."
+        },
+        {
+          "titulo": "Atendimento de amigo",
+          "texto": "Galera gente fina, segundo os clientes."
+        },
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes do serviço."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Lucas Wolff",
+          "quando": "Avaliação no Google",
+          "texto": "Galera gente fina e um ótimo trabalho."
+        },
+        {
+          "nome": "Luiz Colturato",
+          "quando": "Avaliação no Google",
+          "texto": "Muito bem atendido."
+        }
+      ],
+      "hojeExtra": [
+        "Endereço no Google sem número"
+      ],
+      "problema": "Oficina de caminhões com nota 4,6 (14 avaliações), mas as avaliações têm 6 anos, o endereço não tem número e não tem site.",
+      "conferir": "Avaliações antigas (6 anos): confirme se o negócio segue igual. Serviços são suposição pelo tipo de negócio.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina de caminhão em Sengés e a JP Mecânica aparece, mas as avaliações mais recentes são de 6 anos atrás e o endereço não tem número. Quem está na estrada e procura pelo celular acha que nem está mais funcionando.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "kappke-auto-center-senges",
+      "nome": "Kappke Auto Center",
+      "cor": "#1F5D99",
+      "titulo": "Auto center no centro de Sengés.",
+      "slogan": "Manutenção completa pro seu carro. Orçamento pelo WhatsApp.",
+      "bio": "Auto center no centro de Sengés.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5543996649949",
+      "telefone": "(43) 99664-9949",
+      "endereco": "R. Washington Kapke, 226 - Centro, Sengés - PR",
+      "nota": 5.0,
+      "avaliacoes": 2,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "problema": "Nota 5,0 mas só 2 avaliações, sem texto, sem fotos, sem site e sem Instagram encontrado. WhatsApp validado (com foto).",
+      "conferir": "Sem avaliações com texto: o site mostra o quadro 'aqui entram as avaliações'. Serviços genéricos.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Sengés e a Kappke Auto Center aparece com nota 5, mas só com 2 avaliações, sem fotos e sem site. Pra quem não conhece, fica difícil escolher vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "marquinhos-mecanico-senges",
+      "nome": "Marquinhos Mecânico",
+      "cor": "#0E7C66",
+      "titulo": "Socorro na viagem e mecânica de confiança.",
+      "slogan": "Mecânica para carros em Sengés, de segunda a sábado. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica para carros em Sengés.\nSegunda a sábado, 9h às 17h.",
+      "whatsapp": "5543996688003",
+      "telefone": "(43) 99668-8003",
+      "endereco": "Rua João Antunes, 60 - Sengés - PR",
+      "nota": 5.0,
+      "avaliacoes": 1,
+      "horarios": {
+        "seg": [
+          "09:00",
+          "17:00"
+        ],
+        "ter": [
+          "09:00",
+          "17:00"
+        ],
+        "qua": [
+          "09:00",
+          "17:00"
+        ],
+        "qui": [
+          "09:00",
+          "17:00"
+        ],
+        "sex": [
+          "09:00",
+          "17:00"
+        ],
+        "sab": [
+          "09:00",
+          "17:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Dayse Queiroz",
+          "quando": "Avaliação no Google",
+          "texto": "Um excelente profissional, consertou nosso Celta que deu defeito no meio da viagem."
+        }
+      ],
+      "problema": "Nota 5,0 com 1 avaliação (consertou um carro que quebrou no meio da viagem). Sem site e sem Instagram encontrado.",
+      "conferir": "Serviços genéricos. Também atende sábado das 9h às 17h.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi no Google uma avaliação contando que o Marquinhos consertou um carro que quebrou no meio da viagem. É esse tipo de história que faz o cliente escolher, mas hoje o perfil tem só essa avaliação e nenhum site.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

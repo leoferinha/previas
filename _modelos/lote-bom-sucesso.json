@@ -1,0 +1,396 @@
+{
+  "cidade": "Bom Sucesso de Itararé - SP",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-bom-sucesso.html",
+  "oficinas": [
+    {
+      "slug": "we-manutencao-bom-sucesso",
+      "nome": "WE Manutenção",
+      "cor": "#2E5E8C",
+      "titulo": "Manutenção do seu carro, aqui em Bom Sucesso.",
+      "slogan": "Oficina mecânica na Vila CDHU. Orçamento pelo WhatsApp, sem precisar ir até Itararé.",
+      "bio": "Oficina mecânica em Bom Sucesso de Itararé.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515998584811",
+      "telefone": "(15) 99858-4811",
+      "endereco": "R. Gregório Brizola, 1011 - Vila CDHU, Bom Sucesso de Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 1,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "14:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Aqui na cidade",
+          "texto": "Sem precisar levar o carro até Itararé."
+        },
+        {
+          "titulo": "Sábado até 14h",
+          "texto": "Mais tempo pra quem trabalha a semana toda."
+        },
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes do serviço."
+        }
+      ],
+      "problema": "Oficina nova no Google: 1 avaliação, sem fotos, sem site e sem Instagram encontrado. WhatsApp validado.",
+      "conferir": "Lista de serviços é genérica. Cidade pequena: o argumento é 'não precisa ir até Itararé'.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Bom Sucesso de Itararé e a WE Manutenção apareceu, mas o perfil ainda está bem no começo: 1 avaliação, sem fotos e sem site. Quem é da cidade e procura no celular acaba indo pra Itararé.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "natanael-motos-bom-sucesso",
+      "nome": "Natanael Motos",
+      "cor": "#B3261E",
+      "nicho": "moto",
+      "animacao": "pneu",
+      "animacaoTitulo": "Oficina de motos",
+      "animacaoTexto": "Atende à noite, chame no WhatsApp",
+      "categoria": "Oficina de motos",
+      "titulo": "Sua moto em dia, mesmo depois do expediente.",
+      "slogan": "Oficina de motos em Bom Sucesso de Itararé, aberta à noite. Orçamento pelo WhatsApp.",
+      "bio": "Oficina de motos em Bom Sucesso de Itararé.\nAtendimento à noite.",
+      "whatsapp": "5515997319546",
+      "telefone": "(15) 99731-9546",
+      "endereco": "R. Gregório Brizola, 451 - Vila CDHU, Bom Sucesso de Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 1,
+      "horarios": {
+        "seg": [
+          "17:30",
+          "22:30"
+        ],
+        "ter": [
+          "17:30",
+          "22:30"
+        ],
+        "qua": [
+          "17:30",
+          "22:30"
+        ],
+        "qui": [
+          "17:30",
+          "22:30"
+        ],
+        "sex": [
+          "17:30",
+          "22:30"
+        ],
+        "sab": [
+          "15:30",
+          "22:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão de moto",
+          "texto": "Check-up completo pra rodar tranquilo."
+        },
+        {
+          "titulo": "Troca de óleo",
+          "texto": "Óleo e filtro certos pra sua moto."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, lonas e regulagem."
+        },
+        {
+          "titulo": "Relação",
+          "texto": "Corrente, coroa e pinhão."
+        },
+        {
+          "titulo": "Elétrica da moto",
+          "texto": "Bateria, partida e iluminação."
+        },
+        {
+          "titulo": "Peças",
+          "texto": "Peças pra sua moto, com orçamento antes."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Aberto à noite",
+          "texto": "Das 17h30 às 22h30, depois do trabalho."
+        },
+        {
+          "titulo": "Sábado à tarde",
+          "texto": "Das 15h30 às 22h."
+        },
+        {
+          "titulo": "Especialista em moto",
+          "texto": "Oficina dedicada a motos."
+        }
+      ],
+      "posts": {
+        "dica": {
+          "titulo": "Quando trocar o óleo da moto?",
+          "texto": "Siga o manual, mas em geral a cada 1.000 a 3.000 km. Óleo vencido esquenta o motor e gasta mais combustível.",
+          "cta": "Agende pelo WhatsApp"
+        },
+        "lista": {
+          "selo": "Fique atento",
+          "titulo": "5 sinais de que a moto pede revisão",
+          "itens": "Barulho na corrente\nFreio esponjoso\nMarcha raspando\nFumaça no escapamento\nLuz do painel acesa",
+          "cta": "Revisão? Chame a gente"
+        }
+      },
+      "problema": "Oficina de motos que abre à noite (17h30 às 22h30), um diferencial que ninguém vê: 1 avaliação, sem fotos, sem site.",
+      "conferir": "No Google tem também a 'LN Moto & Peças' com o mesmo telefone. Pode ser o mesmo dono: pergunte.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi no Google que a Natanael Motos atende à noite, até 22h30. Pra quem trabalha o dia todo, isso é ouro. Mas o perfil tem só 1 avaliação e nenhum site, e quase ninguém fica sabendo desse horário.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "sv-campos-bom-sucesso",
+      "nome": "SV Campos",
+      "cor": "#3D4A57",
+      "nicho": "pneu",
+      "animacao": "pneu",
+      "animacaoTitulo": "Borracharia",
+      "animacaoTexto": "De segunda a sábado, 7h às 18h",
+      "categoria": "Borracharia",
+      "titulo": "Pneu furou? A gente resolve.",
+      "slogan": "Borracharia em Bom Sucesso de Itararé, de segunda a sábado. Chame no WhatsApp.",
+      "bio": "Borracharia em Bom Sucesso de Itararé.\nSegunda a sábado, 7h às 18h.",
+      "whatsapp": "5515997741308",
+      "telefone": "(15) 99774-1308",
+      "endereco": "R. Salustiano Rodrigues dos Santos, 160 - CDHU, Bom Sucesso de Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 1,
+      "horarios": {
+        "seg": [
+          "07:00",
+          "18:00"
+        ],
+        "ter": [
+          "07:00",
+          "18:00"
+        ],
+        "qua": [
+          "07:00",
+          "18:00"
+        ],
+        "qui": [
+          "07:00",
+          "18:00"
+        ],
+        "sex": [
+          "07:00",
+          "18:00"
+        ],
+        "sab": [
+          "07:00",
+          "18:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Conserto de pneu",
+          "texto": "Furou? Remendo rápido e seguro."
+        },
+        {
+          "titulo": "Troca de pneu",
+          "texto": "Montagem e desmontagem."
+        },
+        {
+          "titulo": "Calibragem",
+          "texto": "Pressão certa, pneu durando mais."
+        },
+        {
+          "titulo": "Balanceamento",
+          "texto": "Fim da vibração no volante."
+        },
+        {
+          "titulo": "Câmara de ar",
+          "texto": "Pra moto, bike e carroça."
+        },
+        {
+          "titulo": "Pneu de moto",
+          "texto": "Conserto e troca."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Abre às 7h",
+          "texto": "Resolva antes de ir trabalhar."
+        },
+        {
+          "titulo": "Sábado o dia todo",
+          "texto": "Até as 18h."
+        },
+        {
+          "titulo": "Rapidez",
+          "texto": "Pneu furado não pode esperar."
+        }
+      ],
+      "posts": {
+        "dica": {
+          "titulo": "Pneu furou na estrada?",
+          "texto": "Pare em local seguro, ligue o pisca-alerta e use o estepe. Não rode com o pneu vazio: estraga a roda.",
+          "cta": "Traga aqui pra consertar"
+        },
+        "lista": {
+          "selo": "Fique atento",
+          "titulo": "Hora de trocar o pneu",
+          "itens": "Sulco abaixo de 1,6 mm\nBolha na lateral\nRachaduras\nDesgaste irregular\nMais de 5 anos de uso",
+          "cta": "Dúvida? Chame a gente"
+        }
+      },
+      "problema": "Borracharia com 1 avaliação no Google, sem fotos e sem site. WhatsApp validado.",
+      "conferir": "O nome 'SV Campos' não diz que é borracharia: no site deixei claro. Serviços são suposição pelo tipo de negócio.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei borracharia em Bom Sucesso de Itararé e a SV Campos aparece, mas só com o nome, sem fotos e sem site. Quem está com pneu furado e procura no celular nem percebe que é uma borracharia.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "auto-pecas-bom-sucesso",
+      "nome": "Auto Peças Bom Sucesso",
+      "cor": "#1F6E43",
+      "categoria": "Auto peças",
+      "animacaoTitulo": "Óleo, filtros e peças",
+      "animacaoTexto": "Consulte pelo WhatsApp",
+      "titulo": "Peças e acessórios com atendimento nota 10.",
+      "slogan": "Auto peças em Bom Sucesso de Itararé, com bons preços e atendimento de primeira. Consulte pelo WhatsApp.",
+      "bio": "Auto peças e acessórios em Bom Sucesso de Itararé.\nConsulte pelo WhatsApp.",
+      "whatsapp": "551535331213",
+      "telefone": "(15) 3533-1213",
+      "endereco": "Av. Cel. Macedo, 111 - Vila CDHU, Bom Sucesso de Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 16,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "16:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Peças automotivas",
+          "texto": "Peças pro seu carro, com preço bom."
+        },
+        {
+          "titulo": "Óleo e filtros",
+          "texto": "Óleo certo pro seu motor."
+        },
+        {
+          "titulo": "Acessórios",
+          "texto": "Tudo pra deixar o carro do seu jeito."
+        },
+        {
+          "titulo": "Peças de freio",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Elétrica",
+          "texto": "Lâmpadas, baterias e fusíveis."
+        },
+        {
+          "titulo": "Consulta pelo WhatsApp",
+          "texto": "Mande o modelo do carro e a gente vê se tem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Nota 5 no Google",
+          "texto": "16 avaliações, todas elogiando."
+        },
+        {
+          "titulo": "Sábado até 16h",
+          "texto": "Mais tempo pra quem trabalha."
+        },
+        {
+          "titulo": "Atendimento de primeira",
+          "texto": "Um comércio que dá gosto de entrar."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Paulo Duarte",
+          "quando": "Avaliação no Google",
+          "texto": "Galera de primeira. Um comércio que dá gosto de entrar."
+        },
+        {
+          "nome": "João de Freitas",
+          "quando": "Avaliação no Google",
+          "texto": "Ótimo atendimento. Bons preços em peças. Pessoal simpático."
+        },
+        {
+          "nome": "Rodrigo Almeida",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento e serviço de qualidade, pessoas super educadas e profissionais qualificados. Nota 10."
+        }
+      ],
+      "problema": "Nota 5,0 com 16 avaliações ('um comércio que dá gosto de entrar'), sem site e sem Instagram. O WhatsApp é no fixo (3533-1213), conta comercial.",
+      "conferir": "É loja de peças, não oficina: os textos do site foram adaptados, mas o fim da página ainda fala 'traz o carro'.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei auto peças em Bom Sucesso de Itararé e vi que vocês têm nota 5 com 16 avaliações, cliente dizendo que é um comércio que dá gosto de entrar. Mas não tem site nem Instagram, e quem procura peça pelo celular acaba comprando fora.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

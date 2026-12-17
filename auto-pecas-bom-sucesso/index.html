@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#151412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* ============================================================
+   CONFIGURAÇÃO DO CLIENTE — troque só o que está aqui dentro
+   ============================================================ */
+const CONFIG = {
+  "previa": true,
+  "nome": "Auto Peças Bom Sucesso",
+  "titulo": "Peças e acessórios com atendimento nota 10.",
+  "slogan": "Auto peças em Bom Sucesso de Itararé, com bons preços e atendimento de primeira. Consulte pelo WhatsApp.",
+  "cidade": "Bom Sucesso de Itararé - SP",
+  "cor": "#1F6E43",
+  "logo": "",
+  "fotoCapa": "",
+  "whatsapp": "551535331213",
+  "telefone": "(15) 3533-1213",
+  "endereco": "Av. Cel. Macedo, 111 - Vila CDHU, Bom Sucesso de Itararé - SP",
+  "mapa": "Av. Cel. Macedo, 111 - Vila CDHU, Bom Sucesso de Itararé - SP",
+  "instagram": "",
+  "desde": null,
+  "nota": 5.0,
+  "avaliacoes": 16,
+  "linkAvaliar": "",
+  "mensagemWhats": "Olá! Vi o site de vocês e gostaria de um orçamento.",
+  "animacao": "oleo",
+  "horarios": {
+    "seg": [
+      "08:00",
+      "18:00"
+    ],
+    "ter": [
+      "08:00",
+      "18:00"
+    ],
+    "qua": [
+      "08:00",
+      "18:00"
+    ],
+    "qui": [
+      "08:00",
+      "18:00"
+    ],
+    "sex": [
+      "08:00",
+      "18:00"
+    ],
+    "sab": [
+      "08:00",
+      "16:00"
+    ],
+    "dom": null
+  },
+  "servicos": [
+    {
+      "titulo": "Peças automotivas",
+      "texto": "Peças pro seu carro, com preço bom."
+    },
+    {
+      "titulo": "Óleo e filtros",
+      "texto": "Óleo certo pro seu motor."
+    },
+    {
+      "titulo": "Acessórios",
+      "texto": "Tudo pra deixar o carro do seu jeito."
+    },
+    {
+      "titulo": "Peças de freio",
+      "texto": "Pastilhas, discos e fluido."
+    },
+    {
+      "titulo": "Elétrica",
+      "texto": "Lâmpadas, baterias e fusíveis."
+    },
+    {
+      "titulo": "Consulta pelo WhatsApp",
+      "texto": "Mande o modelo do carro e a gente vê se tem."
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "Nota 5 no Google",
+      "texto": "16 avaliações, todas elogiando."
+    },
+    {
+      "titulo": "Sábado até 16h",
+      "texto": "Mais tempo pra quem trabalha."
+    },
+    {
+      "titulo": "Atendimento de primeira",
+      "texto": "Um comércio que dá gosto de entrar."
+    }
+  ],
+  "siteHoje": "Sem site",
+  "hojeExtra": [],
+  "categoria": "Auto peças",
+  "postsPrevia": [
+    "posts/1.jpg",
+    "posts/2.jpg",
+    "posts/3.jpg",
+    "posts/4.jpg",
+    "posts/5.jpg",
+    "posts/6.jpg"
+  ],
+  "storiesPrevia": [
+    "stories/1.jpg",
+    "stories/2.jpg",
+    "stories/3.jpg"
+  ],
+  "animacaoTitulo": "Óleo, filtros e peças",
+  "animacaoTexto": "Consulte pelo WhatsApp",
+  "fotos": [],
+  "depoimentos": [
+    {
+      "nome": "Paulo Duarte",
+      "quando": "Avaliação no Google",
+      "texto": "Galera de primeira. Um comércio que dá gosto de entrar."
+    },
+    {
+      "nome": "João de Freitas",
+      "quando": "Avaliação no Google",
+      "texto": "Ótimo atendimento. Bons preços em peças. Pessoal simpático."
+    },
+    {
+      "nome": "Rodrigo Almeida",
+      "quando": "Avaliação no Google",
+      "texto": "Atendimento e serviço de qualidade, pessoas super educadas e profissionais qualificados. Nota 10."
+    }
+  ],
+  "faq": [],
+  "creditos": {
+    "texto": "Site por Leonardo Plinta",
+    "url": "https://www.linkedin.com/in/leoplinta/"
+  }
+};
+</script>
+<style>
+:root{
+  --c:#C8501E;
+  --paper:#F3F0EA; --paper2:#EAE6DE; --ink:#151412; --ink2:#3A3833; --mut:#76726A; --line:#D9D4CA;
+  --dark:#151412; --dark2:#1E1D1A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,90vw);margin:0 auto}
+.label{font-size:.82rem;color:var(--mut);display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:18px;height:1px;background:currentColor}
+
+/* header */
+header{position:absolute;inset:0 0 auto 0;z-index:10;color:#F3F0EA}
+header.fixo{position:fixed;background:rgba(243,240,234,.94);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);animation:desce .3s ease}
+@keyframes desce{from{transform:translateY(-100%)}}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;letter-spacing:-.01em}
+.logo{height:40px;width:auto;max-width:170px;border-radius:6px;object-fit:contain}
+.mono{width:38px;height:38px;border-radius:8px;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:.9rem;letter-spacing:.02em}
+.menu{display:flex;align-items:center;gap:32px;font-size:.93rem}
+.menu a{opacity:.75;transition:opacity .2s}
+.menu a:hover{opacity:1}
+.menu .tel{opacity:1;font-weight:600}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:6px;font-weight:600;font-size:.97rem;transition:background .2s,color .2s,border-color .2s;border:1.5px solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-claro{background:#F3F0EA;color:var(--ink)}
+.btn-claro:hover{background:#fff}
+.btn-linha{border-color:rgba(243,240,234,.35);color:#F3F0EA}
+.btn-linha:hover{border-color:#F3F0EA}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--c)}
+.btn-ink-l{border-color:var(--line);color:var(--ink)}
+.btn-ink-l:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);background:var(--dark);color:#F3F0EA;display:flex;align-items:flex-end;overflow:hidden}
+.hero-foto{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 1.6s ease-out}
+.hero.ok .hero-foto{transform:scale(1)}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,20,18,.55) 0%,rgba(21,20,18,.35) 35%,rgba(21,20,18,.92) 100%)}
+.hero-grao{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:4px 4px}
+.hero-in{position:relative;z-index:2;padding:150px 0 64px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end}
+.aberto{display:inline-flex;align-items:center;gap:9px;font-size:.88rem;color:rgba(243,240,234,.8);margin-bottom:26px}
+.aberto i{width:7px;height:7px;border-radius:50%;background:#8a857b}
+.aberto.on i{background:#5CC27A;animation:pulsa 2.2s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(92,194,122,.5)}70%{box-shadow:0 0 0 9px rgba(92,194,122,0)}100%{box-shadow:0 0 0 0 rgba(92,194,122,0)}}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:700;line-height:1.02;letter-spacing:-.035em;max-width:13ch}
+.hero p{font-size:1.1rem;color:rgba(243,240,234,.72);max-width:46ch;margin:24px 0 34px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.hero-lado{display:flex;flex-direction:column;align-items:flex-end;gap:28px}
+.selos{display:flex;gap:36px;border-top:1px solid rgba(243,240,234,.18);padding-top:22px;width:100%;justify-content:flex-end}
+.selos div{text-align:right}
+.selos b{display:block;font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.selos small{font-size:.8rem;color:rgba(243,240,234,.55)}
+
+/* animação: gota de óleo */
+.anim{width:236px;height:300px;color:#F3F0EA;overflow:visible}
+.anim .bico{fill:none;stroke:rgba(243,240,234,.6);stroke-width:2.2;stroke-linecap:round}
+.gota{fill:var(--c);transform-box:fill-box;transform-origin:50% 0;animation:cai 3.2s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes cai{
+  0%{transform:translateY(0) scale(.2,.2);opacity:0}
+  18%{transform:translateY(0) scale(1,1);opacity:1}
+  30%{transform:translateY(4px) scale(.9,1.15)}
+  62%{transform:translateY(150px) scale(.85,1.2);opacity:1}
+  64%,100%{transform:translateY(150px) scale(.85,1.2);opacity:0}
+}
+.poca{fill:var(--c);transform-box:fill-box;transform-origin:center;animation:poca 3.2s ease-out infinite;opacity:0}
+@keyframes poca{0%,62%{transform:scale(.2,.2);opacity:0}66%{opacity:.95;transform:scale(1,1)}100%{opacity:.9;transform:scale(1.15,1)}}
+.onda{fill:none;stroke:var(--c);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:onda 3.2s ease-out infinite;opacity:0}
+.onda.b{animation-delay:.18s}
+@keyframes onda{0%,62%{transform:scale(.3);opacity:0}66%{opacity:.8}100%{transform:scale(2.4);opacity:0}}
+/* animação: pneu */
+.pneu{animation:gira 6s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* faixa rolando */
+.faixa{background:var(--c);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:500;font-size:.95rem}
+.faixa-in{display:inline-flex;gap:48px;animation:rola 40s linear infinite;padding-left:48px}
+.faixa-in span{display:inline-flex;align-items:center;gap:48px}
+.faixa-in span::after{content:"";width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* seções */
+section{padding:110px 0}
+.topo-sec{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;margin-bottom:56px;align-items:end}
+h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
+.topo-sec p{color:var(--mut);max-width:48ch;justify-self:end}
+
+/* serviços em carrossel */
+.carro{position:relative}
+.trilho{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 26px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.trilho::-webkit-scrollbar{display:none}
+.svc{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.35)}
+.svc-art{height:170px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));display:grid;place-items:center;color:#fff}
+.svc-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:14px 14px;mask-image:linear-gradient(120deg,#000,transparent 75%)}
+.svc-art svg{width:74px;height:74px;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-art svg{transform:scale(1.12) rotate(-6deg)}
+.svc-art .big{position:absolute;right:-26px;bottom:-30px;width:150px;height:150px;opacity:.14}
+.svc-art .n{position:absolute;left:18px;top:14px;font-size:.8rem;font-weight:600;opacity:.75}
+.svc-b{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-b h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.svc-b p{color:var(--mut);font-size:.94rem;flex:1}
+.svc-wa{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-weight:600;font-size:.92rem;transition:background .2s}
+.svc-wa:hover{background:#1EBE5A}
+.svc-wa svg{width:18px;height:18px}
+.carro-ctl{display:flex;align-items:center;gap:10px}
+.carro-bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.carro-bar i{display:block;height:100%;width:20%;background:var(--ink);border-radius:3px;transition:width .3s,margin-left .3s}
+.carro-b{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;transition:background .2s,color .2s}
+.carro-b:hover{background:var(--ink);color:#fff}
+/* galeria em rolo */
+.gal-sec{padding-bottom:110px}
+.gal-rolo{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gal-in{display:flex;gap:16px;width:max-content;animation:rola 50s linear infinite}
+.gal-rolo:hover .gal-in{animation-play-state:paused}
+.gal-in img{height:300px;width:auto;border-radius:16px;object-fit:cover}
+/* logo */
+.logo-sec{padding:0 0 110px}
+.logo-box{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px}
+.logo-box p{color:var(--mut);max-width:56ch;margin-top:14px}
+.logo-demo{position:relative;width:220px;height:170px}
+.logo-demo span{position:absolute;display:grid;place-items:center;font-weight:800;border-radius:22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.lg-a{width:120px;height:120px;left:0;top:0;background:var(--c);color:#fff;font-size:2.6rem;animation:flut 5s ease-in-out infinite}
+.lg-b{width:90px;height:90px;left:110px;top:70px;background:var(--ink);color:#fff;font-size:1.8rem;border-radius:50%!important;animation:flut 5s ease-in-out infinite .8s}
+.lg-c{width:80px;height:80px;left:140px;top:-6px;background:var(--paper2);color:var(--c);font-size:1.5rem;border:2px dashed var(--c);animation:flut 5s ease-in-out infinite 1.6s}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.insta-obs{margin-top:18px;font-size:.88rem;color:rgba(243,240,234,.55)}
+/* boas-vindas e aviso */
+.boas[hidden]{display:none!important}
+.boas{position:fixed;inset:0;z-index:60;background:rgba(21,20,18,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;animation:fade .4s ease}
+.boas-box{background:var(--paper);border-radius:26px;padding:34px 30px 26px;max-width:440px;text-align:center;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);animation:sobe .5s cubic-bezier(.2,.7,.2,1)}
+.boas-mono{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:1.8rem;overflow:hidden}
+.boas-mono img{width:100%;height:100%;object-fit:contain;background:#fff}
+.boas small{font-size:.78rem;font-weight:600;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.boas h2{font-size:1.7rem;margin:8px 0 12px;line-height:1.1}
+.boas p{color:var(--mut);font-size:.96rem;line-height:1.55}
+.boas button{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.boas button:hover{background:var(--c)}
+.boas span{display:block;margin-top:14px;font-size:.78rem;color:var(--mut)}
+@keyframes fade{from{opacity:0}}@keyframes sobe{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.previa-aviso{display:block!important;margin-top:16px;padding-top:16px;border-top:1px solid rgba(243,240,234,.1);font-size:.8rem;line-height:1.6;color:rgba(243,240,234,.5)}
+.previa-aviso[hidden]{display:none!important}
+@media (max-width:720px){.svc{flex-basis:78%}.logo-box{grid-template-columns:1fr;padding:30px 24px}.logo-demo{margin:0 auto}.gal-in img{height:200px}}
+/* serviços em lista (antigo) */
+.lista{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:70px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:28px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.item:hover{background:var(--paper2);padding-left:18px;padding-right:18px}
+.item .n{font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.item h3{font-size:1.4rem;font-weight:600;letter-spacing:-.02em}
+.item p{color:var(--mut);font-size:.97rem}
+.item .seta{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s}
+.item:hover .seta{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seta svg{width:15px;height:15px}
+
+/* diferenciais (escuro) */
+.escuro{background:var(--dark);color:#F3F0EA}
+.escuro .label,.escuro .topo-sec p{color:rgba(243,240,234,.55)}
+.difs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(243,240,234,.15)}
+.dif{padding:34px 34px 10px 0}
+.dif + .dif{padding-left:34px;border-left:1px solid rgba(243,240,234,.15)}
+.dif small{color:var(--c);font-size:.85rem;font-weight:600}
+.dif h3{font-size:1.45rem;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
+.dif p{color:rgba(243,240,234,.6)}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:260px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.gal img:first-child{grid-row:span 2}
+
+/* avaliações */
+.nota{display:flex;align-items:baseline;gap:14px}
+.nota b{font-size:4.2rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.estrelas{color:var(--c);letter-spacing:3px;font-size:1.1rem}
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.dep{padding:34px 34px 0 0}
+.dep + .dep{padding-left:34px;border-left:1px solid var(--line)}
+.dep p{font-size:1.18rem;line-height:1.5;letter-spacing:-.01em;color:var(--ink2)}
+.dep span{display:block;margin-top:22px;color:var(--mut);font-size:.9rem}
+
+/* contato */
+.contato{display:grid;grid-template-columns:1fr 1.25fr;gap:60px}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:13px 0;border-bottom:1px solid var(--line);font-size:1rem}
+.hrs td:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.hrs tr.hoje td{font-weight:700;color:var(--ink)}
+.hrs tr.hoje td:first-child::after{content:"hoje";margin-left:10px;font-size:.72rem;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:2px 6px;vertical-align:2px}
+.dados{margin-top:34px;display:grid;gap:4px}
+.dados a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);transition:color .2s}
+.dados a span:first-child{color:var(--mut);font-size:.9rem}
+.dados a:hover{color:var(--c)}
+.mapa{border-radius:6px;overflow:hidden;min-height:460px;background:var(--paper2)}
+.mapa iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+
+/* contato ao vivo */
+.ct{display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto;gap:18px}
+.ct-status{grid-row:span 2;background:var(--dark);color:#F3F0EA;border-radius:26px;padding:34px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.ct-status::before{content:"";position:absolute;width:520px;height:520px;right:-200px;top:-220px;border-radius:50%;background:radial-gradient(closest-side,var(--glow,rgba(92,194,122,.35)),transparent);transition:background .5s}
+.ct-status.fechado{--glow:color-mix(in srgb,var(--c) 40%,transparent)}
+.ct-agora{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.08);align-self:flex-start}
+.ct-dot{width:10px;height:10px;border-radius:50%;background:#5CC27A;animation:pulsa 2s infinite}
+.fechado .ct-dot{background:#E5484D;animation:none}
+.ct-grande{position:relative;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin:26px 0 10px}
+.ct-sub{position:relative;color:rgba(243,240,234,.65);font-size:1.02rem;max-width:34ch}
+.ct-wa{position:relative;margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border-radius:14px;background:#25D366;color:#fff;font-weight:700;font-size:1.05rem;transition:transform .2s,background .2s}
+.ct-wa:hover{transform:translateY(-2px);background:#1EBE5A}
+.ct-wa svg{width:22px;height:22px}
+.ct-rapido{position:relative;margin-top:auto;padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-rapido a{padding:14px;border-radius:12px;border:1px solid rgba(243,240,234,.14);font-size:.86rem;color:rgba(243,240,234,.6);transition:border-color .2s}
+.ct-rapido a b{display:block;color:#fff;font-size:.98rem;margin-top:2px}
+.ct-rapido a:hover{border-color:rgba(243,240,234,.4)}
+.ct-semana{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 26px 18px}
+.ct-sem-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.ct-sem-top span{font-size:.85rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.br{display:grid;grid-template-columns:74px 1fr 140px;gap:12px;align-items:center;padding:6px 0;font-size:.9rem}
+.br .tr{position:relative;height:10px;border-radius:10px;background:var(--paper2);overflow:visible}
+.br .tr i{position:absolute;top:0;bottom:0;border-radius:10px;background:color-mix(in srgb,var(--c) 45%,#fff)}
+.br.hoje{font-weight:700}
+.br.hoje .tr i{background:var(--c)}
+.br .ag{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);border-radius:2px}
+.br .ag::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.br span:last-child{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;font-size:.82rem}
+.br.hoje span:last-child{color:var(--ink)}
+.ct-escala{display:grid;grid-template-columns:74px 1fr 140px;gap:12px;font-size:.7rem;color:var(--mut);margin-top:4px}
+.ct-escala>div{display:flex;justify-content:space-between}
+.ct-mapa{position:relative;border-radius:26px;overflow:hidden;min-height:300px;background:var(--paper2)}
+.ct-mapa .mapa{position:absolute;inset:0;border-radius:0;min-height:0}
+.ct-mapa .mapa iframe{min-height:0;height:100%}
+.ct-end{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.ct-end small{color:var(--mut);font-size:.75rem}
+.ct-end b{display:block;font-size:.92rem;line-height:1.3}
+.ct-rotas{margin-left:auto;display:flex;gap:6px;flex:none}
+.ct-rotas a{padding:10px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:600}
+.ct-rotas a+a{background:#33CCFF;color:#04293A}
+@media (max-width:920px){.ct{grid-template-columns:1fr}.ct-status{grid-row:auto}.ct-end{flex-direction:column;align-items:flex-start}.ct-rotas{margin-left:0}}
+@media (max-width:480px){.ct-rapido{grid-template-columns:1fr}.br,.ct-escala{grid-template-columns:58px 1fr 112px}.br{font-size:.82rem}.ct-escala{display:none}.ct-status{padding:26px}}
+/* proposta */
+.prop{background:var(--paper);border-top:1px solid var(--line)}
+.gmock{display:grid;grid-template-columns:1.1fr .9fr;background:#fff;border:1px solid #dadce0;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(0,0,0,.4);font-family:Arial,Helvetica,sans-serif;color:#202124}
+.g-esq{padding:22px 26px}
+.g-busca{display:flex;align-items:center;gap:12px;border:1px solid #dfe1e5;border-radius:30px;padding:12px 18px;box-shadow:0 1px 6px rgba(32,33,36,.18);font-size:.98rem;margin-bottom:22px}
+.g-busca svg{width:18px;height:18px;flex:none}
+.g-busca span{flex:1}.g-busca .cur{display:inline-block;width:1px;height:18px;background:#202124;margin-left:2px;vertical-align:-3px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.g-nome{font-size:1.6rem;color:#202124;margin-bottom:4px}
+.g-linha{font-size:.88rem;color:#70757a;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.g-linha .e{color:#E7711B;letter-spacing:1px}
+.g-aberto{color:#188038;font-weight:700}.g-fech{color:#D93025;font-weight:700}
+.g-bts{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.g-bt{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;color:#1a73e8;min-width:62px}
+.g-bt i{width:42px;height:42px;border-radius:50%;border:1px solid #dadce0;display:grid;place-items:center;font-style:normal;background:#fff}
+.g-bt i svg{width:18px;height:18px}
+.g-bt.pri i{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.g-info{border-top:1px solid #ebebeb;padding-top:14px;display:grid;gap:10px;font-size:.88rem}
+.g-info div{display:flex;gap:12px;align-items:flex-start}
+.g-info svg{width:18px;height:18px;flex:none;color:#70757a;margin-top:1px}
+.g-info a{color:#1a0dab}
+.g-dir{position:relative;background:#f1f3f4;display:grid;grid-template-rows:1fr auto;min-height:420px}
+.g-fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.g-fotos div{background:#ddd center/cover no-repeat;position:relative}
+.g-fotos div:first-child{grid-row:span 2}
+.g-fotos .mais{display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem}
+.g-fotos .mais::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.g-fotos .mais span{position:relative}
+.g-selo{position:absolute;left:16px;top:16px;background:#fff;border-radius:20px;padding:7px 12px;font-size:.78rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.2);display:flex;gap:6px;align-items:center}
+.g-selo b{color:#188038}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs-col{border-radius:24px;padding:30px}
+.vs-col h3{font-size:1.15rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.vs-col ul{list-style:none;display:grid;gap:12px}
+.vs-col li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;line-height:1.45}
+.vs-col li i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:.75rem;font-weight:800;margin-top:-1px}
+.vs-hoje{background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.vs-hoje li i{background:#FCE8E6;color:#D93025}
+.vs-com{background:var(--dark);color:#F3F0EA;position:relative;overflow:hidden}
+.vs-com::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-160px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 45%,transparent),transparent)}
+.vs-com li{position:relative}
+.vs-com li i{background:#2E9B55;color:#fff}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.passo{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;position:relative}
+.passo .num{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:18px}
+.passo h3{font-size:1.2rem;margin-bottom:8px}
+.passo p{color:var(--mut);font-size:.95rem}
+.autor{margin-top:18px;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 24px}
+.autor .av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.autor p{color:var(--mut);font-size:.92rem}
+.autor b{color:var(--ink);display:block;font-size:1rem}
+.autor a{margin-left:auto;padding:12px 16px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:.88rem;white-space:nowrap}
+.autor a:hover{border-color:var(--ink)}
+.insta-porque{margin-top:22px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(243,240,234,.14);font-size:.94rem;line-height:1.55;color:rgba(243,240,234,.72)}
+.insta-porque b{color:#fff;display:block;margin-bottom:4px}
+@media (max-width:920px){.gmock{grid-template-columns:1fr}.g-dir{min-height:260px;order:-1}.vs,.passos{grid-template-columns:1fr}.autor{flex-wrap:wrap}.autor a{margin-left:0}}
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:1.15rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary i{width:14px;height:14px;position:relative;flex:none}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:1.5px;background:var(--ink);transition:transform .25s}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:rotate(0)}
+details p{color:var(--mut);padding:0 0 24px;max-width:60ch}
+
+/* final */
+.final{background:var(--dark);color:#F3F0EA;padding:120px 0}
+.final .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.final h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:0}
+.final .acoes{justify-content:flex-end}
+footer{background:var(--dark);color:rgba(243,240,234,.45);font-size:.85rem;border-top:1px solid rgba(243,240,234,.1);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#F3F0EA}
+
+.hero-logo{width:112px;height:112px;border-radius:26px;background:#fff;padding:6px;margin-bottom:26px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);overflow:hidden}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:20px}
+.hero-logo.largo{width:auto;height:96px;max-width:300px}
+@media (max-width:560px){.hero-logo{width:84px;height:84px;border-radius:20px}.hero-logo.largo{height:72px}}
+/* card da animação no topo */
+.anim-card{position:relative;display:block;width:300px;border-radius:24px;padding:16px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);overflow:hidden;color:#F3F0EA;transition:transform .3s,border-color .3s}
+.anim-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.anim-card::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:70%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),transparent);opacity:.55;pointer-events:none}
+.anim-card .anim{display:block;width:100%;height:230px;position:relative}
+.anim-tx{position:relative;margin-top:6px}
+.anim-tx b{display:block;font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+.anim-tx small{font-size:.85rem;color:rgba(243,240,234,.6)}
+.anim-seta{position:absolute;right:18px;bottom:20px;width:34px;height:34px;border-radius:50%;background:#F3F0EA;color:var(--ink);display:grid;place-items:center;font-weight:700;transition:transform .3s}
+.anim-card:hover .anim-seta{transform:translateX(3px)}
+/* seção instagram */
+.insta{background:var(--dark);color:#F3F0EA;position:relative;overflow:hidden}
+.insta::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),transparent);opacity:.6}
+.insta::after{content:"";position:absolute;width:700px;height:700px;left:-260px;bottom:-320px;background:radial-gradient(closest-side,rgba(214,41,118,.28),transparent)}
+.insta-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.insta .label{color:rgba(243,240,234,.55)}
+.insta h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.insta h2 em{font-style:normal;background:linear-gradient(90deg,#F9CE34,#EE2A7B,#6228D7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.insta-txt>p{color:rgba(243,240,234,.65);margin:20px 0 26px;max-width:46ch;font-size:1.05rem}
+.insta-lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px}
+.insta-lista li{padding:14px 16px;border:1px solid rgba(243,240,234,.14);border-radius:12px;font-size:.95rem;color:rgba(243,240,234,.8);background:rgba(255,255,255,.03)}
+.insta-lista b{color:#fff}
+.semana{display:flex;gap:8px;flex-wrap:wrap}
+.dia{flex:1;min-width:64px;padding:10px 8px;border-radius:12px;border:1px solid rgba(243,240,234,.14);text-align:center;font-size:.78rem;color:rgba(243,240,234,.55);position:relative;overflow:hidden}
+.dia b{display:block;color:#fff;font-size:.9rem;margin-bottom:2px}
+.dia i{display:block;width:20px;height:20px;margin:7px auto 0;border-radius:50%;border:1.5px solid rgba(243,240,234,.3);font-style:normal;font-size:.7rem;line-height:17px;color:transparent;animation:marca 7s infinite;animation-delay:var(--d)}
+@keyframes marca{0%,8%{background:transparent;border-color:rgba(243,240,234,.3);color:transparent}14%,88%{background:#2E9B55;border-color:#2E9B55;color:#fff}100%{background:transparent;border-color:rgba(243,240,234,.3);color:transparent}}
+.phone-wrap{position:relative;justify-self:center}
+.phone{width:310px;height:630px;border-radius:46px;background:#fff;border:10px solid #0b0b0b;box-shadow:0 0 0 2px #2a2a2a,0 50px 90px -30px rgba(0,0,0,.8);overflow:hidden;color:#111;position:relative;transform:rotate(-3deg)}
+.ph-bar{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:.72rem;font-weight:600}
+.ph-head{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.ph-av{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(#F9CE34,#EE2A7B,#6228D7,#F9CE34);animation:gira 4s linear infinite;flex:none}
+.ph-av>*{width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:contain;background:#fff;display:grid;place-items:center;font-weight:800;color:#fff;animation:gira 4s linear infinite reverse}
+.ph-head b{font-size:.92rem;display:block}
+.ph-head small{font-size:.74rem;color:#666}
+.ph-btn{margin-left:auto;background:#0095F6;color:#fff;font-size:.74rem;font-weight:700;padding:6px 12px;border-radius:8px}
+.ph-bio{padding:2px 16px 10px;font-size:.74rem;color:#333;line-height:1.35}
+.ph-st{display:flex;gap:12px;padding:6px 14px 12px;border-bottom:1px solid #eee}
+.st{text-align:center;font-size:.64rem;color:#333}
+.st .r{width:54px;height:54px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#F9CE34,#EE2A7B,#6228D7);margin-bottom:4px}
+.st img{width:100%;height:100%;border-radius:50%;border:2px solid #fff;object-fit:cover;object-position:top}
+.st.hoje .r{animation:pulsa2 1.8s infinite}
+@keyframes pulsa2{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ph-grid div{aspect-ratio:4/5;overflow:hidden;position:relative;background:#eee}
+.ph-grid img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);animation:cai2 .7s forwards;animation-delay:var(--d)}
+@keyframes cai2{to{opacity:1;transform:none}}
+.ph-grid .novo::after{content:"NOVO";position:absolute;top:6px;left:6px;background:#EE2A7B;color:#fff;font-size:.55rem;font-weight:800;padding:2px 5px;border-radius:4px;animation:pulsa2 1.4s infinite}
+.toast{position:absolute;right:-28px;top:120px;background:#fff;color:#111;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);font-size:.82rem;animation:toast 6s infinite}
+.toast i{width:26px;height:26px;border-radius:50%;background:#2E9B55;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.toast small{display:block;color:#777;font-size:.72rem}
+@keyframes toast{0%,10%{opacity:0;transform:translateY(10px)}18%,80%{opacity:1;transform:none}90%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+/* avaliações estilo Google */
+.g-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.g-top{display:flex;align-items:center;gap:12px}
+.g-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.g-top b{display:block;font-size:.95rem}
+.g-top small{color:var(--mut);font-size:.8rem}
+.g-top svg{margin-left:auto;width:22px;height:22px}
+.g-est{color:#FBBC04;letter-spacing:2px}
+.g-card p{color:var(--ink2);line-height:1.55}
+.g-vazio{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:center}
+.g-vazio svg{width:40px;height:40px;flex:none}
+.g-vazio p{color:var(--mut)}
+.g-vazio b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:4px}
+@media (max-width:920px){.insta-in{grid-template-columns:1fr}.toast{right:0}.g-cards{grid-template-columns:1fr}.insta-lista{grid-template-columns:1fr}}
+@media (max-width:420px){.phone{width:280px;height:580px}}
+/* posts da prévia */
+.gal-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gal-posts img{width:100%;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.4)}
+@media (max-width:700px){.gal-posts{grid-template-columns:1fr 1fr}}
+/* prévia */
+.previa-barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--c);color:#fff;font-size:.9rem;padding:12px 20px;display:flex;justify-content:center;gap:10px;align-items:center;text-align:center}
+.previa-barra b{font-weight:700}
+.previa-marca{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.previa-marca div{position:absolute;inset:-50%;transform:rotate(-24deg);display:flex;flex-wrap:wrap;gap:90px 120px;align-content:center;justify-content:center;font-weight:800;font-size:2.4rem;letter-spacing:.2em;color:rgba(128,120,110,.12)}
+body.previa{padding-bottom:46px}
+body.previa .flut{bottom:68px}
+/* whats flutuante */
+.flut{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:13px 18px 13px 14px;border-radius:40px;font-weight:600;font-size:.92rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transform:translateY(120px);transition:transform .4s ease}
+.flut.on{transform:none}
+.flut svg{width:22px;height:22px;color:#5CC27A}
+
+/* aparecer ao rolar */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .menu a:not(.tel){display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero-lado{align-items:stretch}
+  .selos{justify-content:flex-start}.selos div{text-align:left}
+  .anim-card{width:100%;display:flex;align-items:center;gap:14px;padding:10px 14px}
+  .anim-card .anim{width:80px;height:100px;flex:none}
+  .anim-tx{margin:0}
+  .anim-seta{position:static;margin-left:auto;flex:none}
+  .topo-sec,.contato,.final .wrap{grid-template-columns:1fr}
+  .topo-sec p{justify-self:start}
+  .item{grid-template-columns:40px 1fr 36px}
+  .item p{grid-column:2/3}
+  .item .seta{grid-row:1;grid-column:3}
+  .difs,.deps{grid-template-columns:1fr}
+  .dif,.dep{padding:28px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}
+  .dif{border-color:rgba(243,240,234,.15)}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .final .acoes{justify-content:flex-start}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .acoes .btn{flex:1 1 100%;justify-content:center}
+  .selos{gap:22px}.selos b{font-size:1.35rem}
+  .flut span{display:none}.flut{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.gota{opacity:1}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+  <a class="brand" href="#" id="brand"></a>
+  <nav class="menu"><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a><a class="tel" id="navTel"></a></nav>
+</div></header>
+
+<section class="hero" id="hero" style="padding:0">
+  <div class="hero-foto" id="foto"></div><div class="hero-grao"></div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="hero-logo" id="heroLogo" hidden></div>
+      <div class="aberto" id="aberto"><i></i><span id="abertoTx"></span></div>
+      <h1 id="h1"></h1>
+      <p id="lead"></p>
+      <div class="acoes">
+        <a class="btn btn-claro" id="heroWa" target="_blank" rel="noopener"></a>
+        <a class="btn btn-linha" id="heroRota" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div class="hero-lado">
+      <a class="anim-card" id="animCard" target="_blank" rel="noopener"><div id="anim"></div><div class="anim-tx"><b id="animTit"></b><small id="animSub"></small></div><span class="anim-seta">→</span></a>
+      <div class="selos" id="selos"></div>
+    </div>
+  </div>
+</section>
+
+<div class="faixa"><div class="faixa-in" id="faixa"></div></div>
+
+<section id="servicos"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Serviços</div><h2>O que a gente faz</h2></div><p>Toque em um serviço e peça o orçamento direto no WhatsApp. A resposta vem no mesmo dia.</p></div>
+  <div class="carro rv">
+    <div class="trilho" id="lista"></div>
+    <div class="carro-ctl"><div class="carro-bar"><i id="carroBar"></i></div><button class="carro-b" id="cPrev" aria-label="Anterior">←</button><button class="carro-b" id="cNext" aria-label="Próximo">→</button></div>
+  </div>
+</div></section>
+
+<section id="galeria" class="gal-sec" hidden>
+  <div class="wrap"><div class="topo-sec rv"><div><div class="label">A oficina</div><h2>Por dentro</h2></div><p id="galTx">Fotos do Google de vocês.</p></div></div>
+  <div class="gal-rolo"><div class="gal-in" id="gal"></div></div>
+</section>
+
+<section id="secLogo" class="logo-sec" hidden><div class="wrap">
+  <div class="logo-box rv">
+    <div class="logo-demo"><span class="lg-a" id="lgA"></span><span class="lg-b" id="lgB"></span><span class="lg-c" id="lgC"></span></div>
+    <div><div class="label">Identidade visual</div><h2>Ainda não têm logo? A gente cria.</h2>
+    <p>Não encontramos a logo de vocês. Criamos uma com a cara da oficina, pronta pro site, pro Instagram, pro uniforme e pra fachada. Por enquanto, usamos as iniciais.</p></div>
+  </div>
+</div></section>
+
+<section id="postsPrevia" class="insta" hidden><div class="wrap insta-in">
+  <div class="insta-txt rv">
+    <div class="label">Pacote Instagram</div>
+    <h2>Seu Instagram <em>sempre arrumado</em>. A gente cuida.</h2>
+    <p>Todo dia de manhã tem story novo, e duas vezes por semana um post caprichado com a cara da oficina. Vocês aprovam e seguem atendendo os clientes.</p>
+    <ul class="insta-lista">
+      <li><b>Story todo dia</b> de manhã</li>
+      <li><b>2 posts por semana</b>, 8 por mês</li>
+      <li>Perfil <b>sempre arrumado</b>: bio, destaques e link</li>
+      <li>Artes com a <b>logo e as cores</b> de vocês</li>
+    </ul>
+    <div class="semana" id="semana"></div>
+    <div class="insta-porque"><b>Por que isso importa?</b> Antes de ir, o cliente pesquisa. Uma oficina com Instagram ativo, link pro site e Google completo passa a imagem de negócio cuidado e de confiança, e o Google dá mais destaque a perfis completos, atualizados e bem avaliados.</div>
+    <p class="insta-obs">A quantidade de posts é ajustável: montamos o pacote do tamanho da oficina.</p>
+  </div>
+  <div class="phone-wrap rv"><div class="phone" id="phone"></div><div class="toast" id="toast"></div></div>
+</div></section>
+
+<section id="proposta" class="prop" hidden><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">No Google</div><h2>É assim que o cliente vai encontrar vocês</h2></div><p>O perfil do Google é a primeira coisa que aparece quando alguém procura uma oficina na cidade. A gente deixa ele completo: fotos, horário, serviços, site e WhatsApp.</p></div>
+  <div class="gmock rv" id="gmock"></div>
+
+  <div class="topo-sec rv" style="margin-top:110px"><div><div class="label">O que muda</div><h2>Hoje × Com a gente</h2></div><p>Olhamos o que aparece de vocês na internet hoje. É isso que cada cliente vê antes de decidir pra onde levar o carro.</p></div>
+  <div class="vs rv" id="vs"></div>
+
+  <div class="topo-sec rv" style="margin-top:110px"><div><div class="label">Como funciona</div><h2>Simples pra vocês</h2></div></div>
+  <div class="passos" id="passos"></div>
+  <div class="autor rv" id="autor"></div>
+</div></section>
+
+<section class="escuro"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Como trabalhamos</div><h2>Do jeito que você gostaria de ser atendido</h2></div></div>
+  <div class="difs" id="difs"></div>
+</div></section>
+
+
+<section id="avaliacoes"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Avaliações</div><h2>O que dizem os clientes</h2></div><div class="nota" id="nota" style="justify-self:end"></div></div>
+  <div class="deps" id="deps"></div>
+  <div id="avaliar" style="margin-top:40px"></div>
+</div></section>
+
+<section id="contato" style="padding-top:0"><div class="wrap">
+  <div class="topo-sec rv"><div><div class="label">Contato</div><h2>Venha até a gente</h2></div><p>Horário atualizado na hora e o caminho até a porta.</p></div>
+  <div class="ct">
+    <div class="ct-status rv" id="ctStatus">
+      <div class="ct-agora"><span class="ct-dot"></span><span id="ctEstado"></span></div>
+      <div class="ct-grande" id="ctGrande"></div>
+      <div class="ct-sub" id="ctSub"></div>
+      <a class="ct-wa" id="ctWa" target="_blank" rel="noopener"></a>
+      <div class="ct-rapido" id="ctRapido"></div>
+    </div>
+    <div class="ct-semana rv"><div class="ct-sem-top"><b>Horário da semana</b><span id="ctRelogio"></span></div><div id="ctBarras"></div><div class="ct-escala"><span></span><div><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><span></span></div></div>
+    <div class="ct-mapa rv"><div class="mapa" id="mapa"></div>
+      <div class="ct-end"><div><small>Endereço</small><b id="ctEnd"></b></div><div class="ct-rotas"><a id="rotaG" target="_blank" rel="noopener">Google Maps</a><a id="rotaW" target="_blank" rel="noopener">Waze</a></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="secFaq" style="padding-top:0"><div class="wrap faq">
+  <div class="label rv">Dúvidas frequentes</div>
+  <div id="faqs" style="margin-top:20px"></div>
+</div></section>
+
+<div class="final"><div class="wrap">
+  <h2 class="rv" id="finalH"></h2>
+  <div class="acoes rv"><a class="btn btn-claro" id="finalWa" target="_blank" rel="noopener"></a><a class="btn btn-linha" id="finalTel"></a></div>
+</div></div>
+<footer><div class="wrap"><span id="copy"></span><a id="cred" target="_blank" rel="noopener"></a></div><div class="wrap previa-aviso" id="previaAviso" hidden></div></footer>
+<div class="boas" id="boas" hidden><div class="boas-box"><div class="boas-mono" id="boasLogo"></div><small>Demonstração</small><h2 id="boasH"></h2><p id="boasP"></p><button id="boasOk">Ver a demonstração →</button><span id="boasRod"></span></div></div>
+<a class="flut" id="flut" target="_blank" rel="noopener"></a>
+
+<script>
+const C = CONFIG, $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const SV = {
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>',
+  seta:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12 12 4M5 4h7v7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+const ANIM = {
+  oleo: `<svg class="anim" viewBox="0 0 260 330" aria-hidden="true">
+    <defs>
+      <linearGradient id="oleoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C04A"/><stop offset="1" stop-color="#C98512"/></linearGradient>
+      <linearGradient id="somb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    </defs>
+    <line x1="18" y1="302" x2="242" y2="302" stroke="rgba(243,240,234,.16)" stroke-width="1"/>
+    <!-- poça -->
+    <ellipse cx="72" cy="302" rx="0" ry="0" fill="url(#oleoG)" opacity=".95">
+      <animate attributeName="rx" dur="5s" repeatCount="indefinite" values="0;0;36;38;38" keyTimes="0;.3;.72;.9;1"/>
+      <animate attributeName="ry" dur="5s" repeatCount="indefinite" values="0;0;6;6.5;6.5" keyTimes="0;.3;.72;.9;1"/>
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values=".95;.95;.95;0;0" keyTimes="0;.3;.86;.98;1"/>
+    </ellipse>
+    <ellipse cx="66" cy="300" rx="0" ry="1.6" fill="#fff" opacity=".35">
+      <animate attributeName="rx" dur="5s" repeatCount="indefinite" values="0;0;14;14;0" keyTimes="0;.34;.72;.86;.98"/>
+    </ellipse>
+    <!-- respingos e ondas durante o despejo -->
+    <g opacity="0">
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.29;.31;.7;.73;1"/>
+      <ellipse cx="72" cy="302" rx="10" ry="2" fill="none" stroke="#F5C04A" stroke-width="1.4">
+        <animate attributeName="rx" dur=".9s" repeatCount="indefinite" values="6;30"/><animate attributeName="ry" dur=".9s" repeatCount="indefinite" values="1.2;5"/>
+        <animate attributeName="opacity" dur=".9s" repeatCount="indefinite" values=".9;0"/>
+      </ellipse>
+      <circle cx="64" cy="298" r="2.2" fill="#F5C04A"><animate attributeName="cy" dur=".55s" repeatCount="indefinite" values="298;286;298"/><animate attributeName="cx" dur=".55s" repeatCount="indefinite" values="68;58;54"/></circle>
+      <circle cx="80" cy="298" r="1.8" fill="#F5C04A"><animate attributeName="cy" dur=".7s" begin=".2s" repeatCount="indefinite" values="298;288;298"/><animate attributeName="cx" dur=".7s" begin=".2s" repeatCount="indefinite" values="76;86;90"/></circle>
+    </g>
+    <!-- fio de óleo -->
+    <path d="M80 156 C 76 196, 72 246, 72 300" fill="none" stroke="url(#oleoG)" stroke-width="7" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160">
+      <animate attributeName="stroke-dashoffset" dur="5s" repeatCount="indefinite" values="160;160;0;0;-160;-160" keyTimes="0;.21;.3;.7;.78;1"/>
+      <animate attributeName="stroke-width" dur=".6s" repeatCount="indefinite" values="7;5.6;7"/>
+    </path>
+    <!-- última gota -->
+    <circle cx="79" cy="158" r="0" fill="#E9A92A">
+      <animate attributeName="r" dur="5s" repeatCount="indefinite" values="0;0;4;4;0;0" keyTimes="0;.79;.82;.88;.9;1"/>
+      <animate attributeName="cy" dur="5s" repeatCount="indefinite" values="158;158;160;298;298" keyTimes="0;.82;.84;.9;1" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;.5 0 1 1;0 0 1 1"/>
+    </circle>
+    <!-- galão -->
+    <g transform="translate(78 152)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="5s" repeatCount="indefinite"
+          values="-48;-48;-118;-118;-48;-48" keyTimes="0;.06;.22;.72;.88;1" calcMode="spline"
+          keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.6 0 .3 1;0 0 1 1"/>
+        <path d="M34 42 V27 Q34 17 44 17 H58 Q68 17 68 27 V44" fill="none" style="stroke:var(--c)" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M-8 24 V29 Q-8 36 -16 41 Q-24 46 -24 56 V152 Q-24 166 -10 166 H60 Q74 166 74 152 V56 Q74 42 60 42 H26 Q14 42 8 31 V24 Z" style="fill:var(--c)"/>
+        <path d="M-8 24 V29 Q-8 36 -16 41 Q-24 46 -24 56 V152 Q-24 166 -10 166 H60 Q74 166 74 152 V56 Q74 42 60 42 H26 Q14 42 8 31 V24 Z" fill="url(#somb)"/>
+        <rect x="-10" y="11" width="20" height="15" rx="2" fill="#E9E4DA"/>
+        <rect x="-12" y="0" width="24" height="13" rx="3" fill="#24221E"/>
+        <rect x="-12" y="4" width="24" height="2" fill="#3a3732"/>
+        <rect x="-12" y="78" width="74" height="64" rx="7" fill="#F6F3EE"/>
+        <text x="25" y="104" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#151412" letter-spacing=".5">ÓLEO</text>
+        <rect x="2" y="111" width="46" height="1.5" fill="#151412" opacity=".2"/>
+        <text x="25" y="127" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="11" style="fill:var(--c)">5W-30 · 1L</text>
+        <rect x="63" y="58" width="4" height="96" rx="2" fill="#000" opacity=".18"/>
+        <rect x="63" y="96" width="4" height="58" rx="2" fill="#F5C04A" opacity=".85"/>
+        <path d="M-17 60 V140" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`,
+  pneu: `<svg class="anim" viewBox="0 0 150 230" aria-hidden="true"><g class="pneu">
+    <circle cx="75" cy="115" r="62" fill="none" stroke="rgba(243,240,234,.75)" stroke-width="14" stroke-dasharray="6 5"/>
+    <circle cx="75" cy="115" r="46" fill="none" stroke="rgba(243,240,234,.25)" stroke-width="1.5"/>
+    <circle cx="75" cy="115" r="30" fill="none" stroke="var(--c)" stroke-width="2"/>
+    ${[0,72,144,216,288].map(a => `<line x1="75" y1="115" x2="${75 + 30 * Math.cos(a * Math.PI / 180)}" y2="${115 + 30 * Math.sin(a * Math.PI / 180)}" stroke="var(--c)" stroke-width="2"/>`).join("")}
+    <circle cx="75" cy="115" r="6" fill="var(--c)"/></g></svg>`
+};
+const wa = (msg = C.mensagemWhats) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+const digitos = C.telefone.replace(/\D/g, ""), tel = "tel:+" + (digitos.startsWith("55") ? digitos : "55" + digitos);
+const rota = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.mapa);
+const ini = (nome => { const g = /^(oficina|mec[aâ]nica|auto|center|centro|do|da|de|dos|das|e|socorro)$/i; const w = nome.replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter(x => x && !g.test(x)); return (w.length ? w : nome.split(/\s+/)).slice(0, 2).map(x => x[0]).join("").toUpperCase(); })(C.nome);
+
+document.documentElement.style.setProperty("--c", C.cor);
+document.title = `${C.nome} · Oficina mecânica em ${C.cidade}`;
+document.querySelector('meta[name="description"]').content = `${C.nome}, oficina mecânica em ${C.cidade}. ${C.slogan}`;
+
+$("brand").innerHTML = (C.logo ? `<img class="logo" src="${esc(C.logo)}" alt="">` : `<span class="mono">${esc(ini)}</span>`) + esc(C.nome);
+$("navTel").href = tel; $("navTel").textContent = C.telefone;
+if (C.fotoCapa) $("foto").style.backgroundImage = `url("${C.fotoCapa}")`;
+requestAnimationFrame(() => $("hero").classList.add("ok"));
+$("h1").textContent = C.titulo;
+if (C.logo) { const li = new Image(); li.onload = () => { const hl = $("heroLogo"); hl.hidden = false; if (li.naturalWidth / li.naturalHeight > 1.4) hl.classList.add("largo"); hl.innerHTML = `<img src="${esc(C.logo)}" alt="${esc(C.nome)}">`; }; li.src = C.logo; }
+$("lead").textContent = C.slogan;
+$("heroWa").href = wa(); $("heroWa").innerHTML = SV.wa + "Pedir orçamento";
+$("heroRota").href = rota; $("heroRota").innerHTML = SV.pin + "Como chegar";
+$("anim").innerHTML = ANIM[C.animacao] || "";
+if (!ANIM[C.animacao]) $("animCard").style.display = "none";
+$("animCard").href = wa(`Olá! Gostaria de saber sobre ${C.animacaoTitulo.toLowerCase()}.`);
+$("animTit").textContent = C.animacaoTitulo; $("animSub").textContent = C.animacaoTexto;
+$("selos").innerHTML = (C.nota ? `<div><b>${String(C.nota).replace(".", ",")}</b><small>${C.avaliacoes} avaliações no Google</small></div>` : "") +
+  (C.desde ? `<div><b>Desde ${C.desde}</b><small>em ${esc(C.cidade.split(" - ")[0])}</small></div>` : "");
+
+// aberto agora — horário pode ser ["08:00","18:00"] ou com almoço ["07:30","11:30","13:00","18:00"]
+const D = ["dom","seg","ter","qua","qui","sex","sab"], N = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const agora = new Date(), hoje = agora.getDay(), min = agora.getHours() * 60 + agora.getMinutes();
+const m = s => { const [h, mm] = s.split(":").map(Number); return h * 60 + mm; };
+const pares = h => { const p = []; for (let i = 0; h && i < h.length; i += 2) p.push([h[i], h[i + 1]]); return p; };
+const fmtH = h => !h ? "Fechado" : (h[0] === "00:00" && h[1] === "24:00") ? "24 horas" : pares(h).map(([a, b]) => a + " – " + b).join("  ·  ");
+const hh = C.horarios[D[hoje]], atual = pares(hh).find(([a, b]) => min >= m(a) && min < m(b)), aberto = !!atual;
+let tx = "";
+if (aberto) tx = fmtH(hh) === "24 horas" ? "Aberto agora, 24 horas" : `Aberto agora, até ${atual[1]}`;
+else { const prox = pares(hh).find(([a]) => min < m(a));
+  if (prox) tx = `Fechado agora, abre hoje às ${prox[0]}`;
+  else for (let i = 1; i <= 7; i++) { const d = (hoje + i) % 7, h2 = C.horarios[D[d]]; if (h2) { tx = `Fechado agora, abre ${i === 1 ? "amanhã" : N[d].toLowerCase()} às ${h2[0]}`; break; } } }
+$("aberto").classList.toggle("on", aberto); $("abertoTx").textContent = tx;
+
+// faixa
+const itens = C.servicos.map(s => `<span>${esc(s.titulo)}</span>`).join("");
+$("faixa").innerHTML = itens + itens + itens + itens;
+
+const IC = {
+  oleo:'<path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  freio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1"/>',
+  suspensao:'<path d="M12 2v3M12 19v3M7 5h10M7 19h10M8 7.5l8 2-8 2 8 2-8 2 8 2"/>',
+  motor:'<path d="M3 10h2V8h3V6h7v2h2l2 2h2v6h-2l-2 2H9l-3-2H3z"/><path d="M1 11v4M10 6V4h3v2"/>',
+  eletrica:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  ar:'<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  pneu:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+  revisao:'<path d="M9 3h6v3H9z"/><path d="M16 4.5h2a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2"/><path d="m9 13 2 2 4-4"/>',
+  scanner:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12l2-3 2 2 3-4 3 5M8 20h8M12 16v4"/>',
+  solda:'<path d="M3 21l7-7M10 14l3-3 4 4-3 3z"/><path d="M15 9l2-2M17 5l2-2M19 9h2M13 3V1M20 4l1.5-1.5"/>',
+  guincho:'<path d="M2 17V9h8v8M10 12h5l3 3v2H10"/><circle cx="6" cy="17.5" r="2"/><circle cx="15" cy="17.5" r="2"/><path d="M10 9 17 4l4 1v4"/><path d="M21 9a1.5 1.5 0 1 1-3 0"/>',
+  caminhao:'<path d="M1 16V5h12v11M13 9h5l4 4v3h-9"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  embreagem:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M14.2 13.2l5.6 3.3M9.8 13.2l-5.6 3.3"/>',
+  moto:'<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-7h5l5 7M9 9l-1-3H5M14 9l2-3h3"/>',
+  trator:'<circle cx="7" cy="16" r="5"/><circle cx="19" cy="18" r="3"/><path d="M7 11V5h7l2 6h5v4M14 5v6"/>',
+  estrada:'<path d="M6 21 10 3M18 21 14 3M12 6v2M12 11v2M12 16v3"/>',
+  chave:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'
+};
+const icone = t => { const x = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const r = [[/oleo|filtro|lubrif/, "oleo"], [/freio|pastilha/, "freio"], [/suspens|amortec/, "suspensao"], [/eletr|bateria|pane/, "eletrica"], [/ar.?cond|ar-cond/, "ar"],
+    [/pneu|alinh|balanc|borrach/, "pneu"], [/revis|check|preventiv/, "revisao"], [/injec|scanner|diagn/, "scanner"], [/solda/, "solda"], [/reboque|guincho|socorro/, "guincho"],
+    [/caminh|pesad|diesel|onibus|utilit|medio/, "caminhao"], [/embreag/, "embreagem"], [/moto/, "moto"], [/agric|trator|maquin|florest|terraplan/, "trator"],
+    [/viag|estrada|nacional/, "estrada"], [/motor|arrefec|radiador/, "motor"]];
+  for (const [re, k] of r) if (re.test(x)) return k; return "chave"; };
+const svgI = (k, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+$("lista").innerHTML = C.servicos.map((s, i) => { const k = icone(s.titulo); return `<article class="svc">
+  <div class="svc-art"><span class="n">${String(i + 1).padStart(2, "0")}</span>${svgI(k, "big")}${svgI(k)}</div>
+  <div class="svc-b"><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p>
+  <a class="svc-wa" href="${wa(`Olá! Gostaria de um orçamento de ${s.titulo.toLowerCase()}.`)}" target="_blank" rel="noopener">${SV.wa}Pedir orçamento</a></div></article>`; }).join("");
+(() => { const t = $("lista"), bar = $("carroBar");
+  t.innerHTML += t.innerHTML; // duplica pra rodar sem fim
+  let pausa = false, volta = 0, pos = 0;
+  const meio = () => t.scrollWidth / 2;
+  const passo = () => (t.querySelector(".svc")?.offsetWidth || 300) + 18;
+  const barra = () => { const p = (pos % meio()) / meio(); const vis = Math.min(1, t.clientWidth / meio()); bar.style.width = (vis * 100) + "%"; bar.style.marginLeft = (p * (100 - vis * 100)) + "%"; };
+  const anda = d => { pausa = true; clearTimeout(volta); const alvo = pos + d * passo(); const ini = pos, t0 = performance.now();
+    const f = now => { const k = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3); pos = ini + (alvo - ini) * e; if (pos < 0) pos += meio(); t.scrollLeft = pos % meio(); barra(); if (k < 1) requestAnimationFrame(f); else volta = setTimeout(() => pausa = false, 2500); };
+    requestAnimationFrame(f); };
+  $("cPrev").onclick = () => anda(-1); $("cNext").onclick = () => anda(1);
+  let ult = performance.now();
+  const loop = now => { const dt = now - ult; ult = now; if (!pausa && !matchMedia("(prefers-reduced-motion: reduce)").matches) { pos += dt * .045; t.scrollLeft = pos % meio(); barra(); } requestAnimationFrame(loop); };
+  t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pausa = true; });
+  t.addEventListener("pointerleave", () => { pausa = false; });
+  t.addEventListener("touchstart", () => { pausa = true; clearTimeout(volta); }, { passive: true });
+  t.addEventListener("touchend", () => { pos = t.scrollLeft; volta = setTimeout(() => pausa = false, 2500); }, { passive: true });
+  t.addEventListener("scroll", () => { if (pausa) { pos = t.scrollLeft; barra(); } }, { passive: true });
+  requestAnimationFrame(loop); })();
+$("difs").innerHTML = C.diferenciais.map((d, i) => `<div class="dif rv"><small>${String(i + 1).padStart(2, "0")}</small><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("");
+if (C.fotos.length) { $("galeria").hidden = false; const f = C.fotos.map((u, i) => `<img src="${esc(u)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); $("gal").innerHTML = f + f; if (!C.previa) $("galTx").textContent = ""; }
+if (C.previa && !C.logo) { $("secLogo").hidden = false; $("lgA").textContent = ini; $("lgB").textContent = ini; $("lgC").textContent = ini; }
+$("nota").innerHTML = C.nota ? `<b>${String(C.nota).replace(".", ",")}</b><div><div class="estrelas">★★★★★</div><small style="color:var(--mut)">${C.avaliacoes} avaliações no Google</small></div>` : "";
+const GG = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const cores = ["#1A73E8", "#D93025", "#188038", "#E37400", "#9334E6"];
+if (C.depoimentos.length) {
+  $("deps").className = "g-cards";
+  $("deps").innerHTML = C.depoimentos.slice(0, 3).map((d, i) => `<div class="g-card rv"><div class="g-top"><span class="g-av" style="background:${cores[i % 5]}">${esc(d.nome[0])}</span><div><b>${esc(d.nome)}</b><small>${esc(d.quando || "Avaliação no Google")}</small></div>${GG}</div><div class="g-est">${"★".repeat(d.estrelas || 5)}</div><p>${esc(d.texto)}</p></div>`).join("");
+} else if (C.previa) {
+  $("deps").className = "";
+  $("deps").innerHTML = `<div class="g-vazio rv">${GG}<p><b>Aqui entram as avaliações dos clientes de vocês.</b>Puxamos as avaliações reais do Google e incentivamos quem foi bem atendido a avaliar, com QR code no balcão e link no WhatsApp.</p></div>`;
+} else { $("deps").style.display = "none"; if (!C.nota) $("avaliacoes").hidden = true; }
+if (C.linkAvaliar) $("avaliar").innerHTML = `<a class="btn btn-ink-l" href="${esc(C.linkAvaliar)}" target="_blank" rel="noopener">Já é cliente? Deixe sua avaliação</a>`;
+
+// contato ao vivo
+const SEM = [1,2,3,4,5,6,0];
+const fmtHr = t => { const [h, mm] = t.split(":"); return mm === "00" ? `${+h}h` : `${+h}h${mm}`; };
+const dur = mins => { const h = Math.floor(mins / 60), m2 = mins % 60; return h ? `${h}h${m2 ? String(m2).padStart(2, "0") : ""}` : `${m2} min`; };
+function vivo() {
+  const n2 = new Date(), dd = n2.getDay(), mm = n2.getHours() * 60 + n2.getMinutes(), h = C.horarios[D[dd]];
+  const vinte4 = h && h[0] === "00:00" && h[1] === "24:00";
+  const at = pares(h).find(([a, b]) => mm >= m(a) && mm < m(b));
+  let estado, grande, sub, wa_t, prox = null;
+  if (!at) { const p = pares(h).find(([a]) => mm < m(a)); if (p) prox = { dia: 0, h: p[0] };
+    else for (let i = 1; i <= 7; i++) { const h2 = C.horarios[D[(dd + i) % 7]]; if (h2) { prox = { dia: i, d: (dd + i) % 7, h: h2[0] }; break; } } }
+  if (vinte4) { estado = "Aberto agora"; grande = "24 horas"; sub = "Atendimento a qualquer hora, todos os dias. Chame agora."; wa_t = "Chamar agora no WhatsApp"; }
+  else if (at) { const falta = m(at[1]) - mm; estado = "Aberto agora"; grande = `Fecha em ${dur(falta)}`; sub = `Hoje até ${fmtHr(at[1])}. Chame agora e garanta seu horário.`; wa_t = "Chamar agora no WhatsApp"; }
+  else { estado = "Fechado agora"; const q = prox ? (prox.dia === 0 ? "hoje" : prox.dia === 1 ? "amanhã" : N[prox.d].toLowerCase()) : "";
+    grande = prox ? `Abre ${q} às ${fmtHr(prox.h)}` : "Consulte"; sub = "Deixe sua mensagem agora: respondemos assim que abrirmos."; wa_t = "Deixar mensagem no WhatsApp"; }
+  $("ctStatus").classList.toggle("fechado", !at && !vinte4);
+  $("ctEstado").textContent = estado; $("ctGrande").textContent = grande; $("ctSub").textContent = sub;
+  $("ctWa").innerHTML = SV.wa + wa_t;
+  $("ctRelogio").textContent = "Agora: " + n2.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  $("ctBarras").innerHTML = SEM.map(x => { const hx = C.horarios[D[x]];
+    const segs = pares(hx).map(([a, b]) => `<i style="left:${m(a) / 14.4}%;width:${(m(b) - m(a)) / 14.4}%"></i>`).join("");
+    const ag = x === dd ? `<b class="ag" style="left:${mm / 14.4}%"></b>` : "";
+    return `<div class="br ${x === dd ? "hoje" : ""}"><span>${N[x].slice(0, 3)}${x === dd ? " · hoje" : ""}</span><div class="tr">${segs}${ag}</div><span>${hx ? (hx[0] === "00:00" && hx[1] === "24:00" ? "24 horas" : pares(hx).map(([a, b]) => fmtHr(a) + "–" + fmtHr(b)).join(" · ")) : "Fechado"}</span></div>`; }).join("");
+}
+$("ctWa").href = wa();
+vivo(); setInterval(vivo, 30000);
+$("ctRapido").innerHTML = `<a href="${tel}">Ligar<b>${esc(C.telefone)}</b></a>` + (C.instagram ? `<a href="https://instagram.com/${esc(C.instagram)}" target="_blank" rel="noopener">Instagram<b>@${esc(C.instagram)}</b></a>` : `<a href="${rota}" target="_blank" rel="noopener">Endereço<b>Como chegar</b></a>`);
+$("ctEnd").textContent = C.endereco;
+$("rotaG").href = rota; $("rotaW").href = "https://waze.com/ul?q=" + encodeURIComponent(C.mapa) + "&navigate=yes";
+$("mapa").innerHTML = `<iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(C.mapa)}&output=embed"></iframe>`;
+if (!C.faq.length) $("secFaq").hidden = true;
+$("faqs").innerHTML = C.faq.map(f => `<details class="rv"><summary>${esc(f.p)}<i></i></summary><p>${esc(f.r)}</p></details>`).join("");
+$("finalH").textContent = "Traz o carro. A gente explica tudo antes de mexer.";
+$("finalWa").href = wa(); $("finalWa").innerHTML = SV.wa + "Chamar no WhatsApp";
+$("finalTel").href = tel; $("finalTel").textContent = C.telefone;
+$("copy").textContent = `© ${new Date().getFullYear()} ${C.nome} · ${C.endereco}`;
+$("cred").href = C.creditos.url; $("cred").textContent = C.creditos.texto;
+$("flut").href = wa(); $("flut").innerHTML = SV.wa + "<span>Orçamento</span>";
+
+if (C.previa && C.postsPrevia.length) {
+  $("postsPrevia").hidden = false;
+  const handle = C.instagram || C.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
+  const av = C.logo ? `<img src="${esc(C.logo)}" alt="">` : `<span style="background:var(--c)">${esc(ini)}</span>`;
+  const st = C.storiesPrevia.length ? C.storiesPrevia : C.postsPrevia;
+  const rot = ["Hoje", "Dica", "Horário", "Serviços"];
+  $("phone").innerHTML = `<div class="ph-bar"><span>9:41</span><span>▮▮▮ ●</span></div>
+    <div class="ph-head"><div class="ph-av">${av}</div><div><b>${esc(handle)}</b><small>${esc(C.nome)}</small></div><span class="ph-btn">Seguir</span></div>
+    <div class="ph-bio">${esc(C.slogan.split(".")[0])}.<br>📍 ${esc(C.cidade)} · 💬 Orçamento no WhatsApp</div>
+    <div class="ph-st">${rot.map((r, i) => `<div class="st ${i ? "" : "hoje"}"><div class="r"><img src="${esc(st[i % st.length])}" alt=""></div>${r}</div>`).join("")}</div>
+    <div class="ph-grid">${C.postsPrevia.slice(0, 9).map((p, i) => `<div class="${i ? "" : "novo"}"><img src="${esc(p)}" alt="" style="--d:${.2 + i * .18}s"></div>`).join("")}</div>`;
+  $("toast").innerHTML = `<i>✓</i><span><b>Story de hoje no ar</b><small>8:00 · bom dia, ${esc(C.cidade.split(" - ")[0])}!</small></span>`;
+  $("semana").innerHTML = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d, i) => `<div class="dia"><b>${d}</b>${i === 1 || i === 3 ? "post + story" : "story"}<i style="--d:${i * .7}s">✓</i></div>`).join("");
+}
+
+if (C.previa) {
+  $("proposta").hidden = false;
+  const cid = C.cidade.split(" - ")[0];
+  const ico = { site:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    rota:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>',
+    tel:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.6a1 1 0 0 1-.2 1z"/></svg>',
+    pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>',
+    rel:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5v5.3l4.5 2.7-.8 1.2-5.2-3.2V7z"/></svg>' };
+  const est = C.nota ? `${String(C.nota).replace(".", ",")} <span class="e">${"★".repeat(Math.round(C.nota))}</span> (${C.avaliacoes})` : "";
+  const fotosG = [C.fotoCapa, ...(C.fotos || []), ...C.postsPrevia].filter(Boolean);
+  const totalF = (C.fotos || []).length + (C.fotoCapa ? 1 : 0);
+  $("gmock").innerHTML = `<div class="g-esq">
+    <div class="g-busca"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>${esc((C.categoria || "Oficina mecânica").toLowerCase())} em ${esc(cid)}<i class="cur"></i></span></div>
+    <div class="g-nome">${esc(C.nome)}</div>
+    <div class="g-linha">${est ? est + " · " : ""}${esc(C.categoria)} · ${esc(cid)}</div>
+    <div class="g-linha" style="margin-top:4px">${aberto ? '<span class="g-aberto">Aberto</span>' : '<span class="g-fech">Fechado</span>'} · ${esc(tx.replace(/^(Aberto agora|Fechado agora), ?/, ""))}</div>
+    <div class="g-bts"><span class="g-bt pri"><i>${ico.rota}</i>Rotas</span><span class="g-bt"><i>${ico.site}</i>Site</span><span class="g-bt"><i>${ico.tel}</i>Ligar</span><span class="g-bt"><i style="color:#25D366">${SV.wa}</i>WhatsApp</span></div>
+    <div class="g-info"><div>${ico.pin}<span>${esc(C.endereco)}</span></div><div>${ico.rel}<span>${esc(fmtH(C.horarios[D[hoje]]))} hoje</span></div><div>${ico.site}<a>${esc(location.host + location.pathname.replace(/index\.html$/, ""))}</a></div><div>${ico.tel}<span>${esc(C.telefone)}</span></div></div>
+  </div>
+  <div class="g-dir"><div class="g-fotos">${fotosG.slice(0, 3).map((f, i) => `<div style="background-image:url('${esc(f)}')" class="${i === 2 ? "mais" : ""}">${i === 2 ? "<span>+ fotos</span>" : ""}</div>`).join("")}</div>
+    <div class="g-selo">✓ <b>Perfil completo</b> · fotos, horário e site</div></div>`;
+  const hojeL = [
+    ...(C.hojeExtra || []).map(esc),
+    esc(C.siteHoje || "Sem site"),
+    C.logo ? "Logo existe, mas não aparece num site" : "Sem logo",
+    C.instagram ? "Instagram sem ligação com o Google e o site" : "Não encontramos Instagram",
+    ...(!C.nota ? ["Quase nenhuma avaliação no Google"] : (C.nota < 4.5 || C.avaliacoes < 10) ? [`Só ${C.avaliacoes} avaliaç${C.avaliacoes === 1 ? "ão" : "ões"} no Google`] : []),
+    totalF ? "Poucas fotos no perfil do Google" : "Perfil do Google sem fotos próprias"];
+  const comL = ["Site profissional, com WhatsApp em cada serviço", C.logo ? "Logo de vocês em tudo: site, Insta e posts" : "Logo criada pra oficina", "Instagram cuidado: story todo dia de manhã e 2 posts por semana",
+    "QR code no balcão pra cliente satisfeito avaliar", "Perfil do Google completo: fotos, horário, serviços e site"];
+  $("vs").innerHTML = `<div class="vs-col vs-hoje"><h3>Hoje</h3><ul>${hojeL.map(l => `<li><i>✕</i><span>${l}</span></li>`).join("")}</ul></div>
+    <div class="vs-col vs-com"><h3>Com a gente</h3><ul>${comL.map(l => `<li><i>✓</i><span>${l}</span></li>`).join("")}</ul></div>`;
+  const ps = [["Vocês aprovam", "Olham esta prévia, pedem os ajustes que quiserem e dão o ok. Sem fidelidade longa."],
+    ["A gente coloca no ar", "Arrumamos o Google, publicamos o site e deixamos o Instagram em ordem, em poucos dias."],
+    ["Cuidamos todo mês", "Story de manhã, posts toda semana e site sempre atualizado. Mudou horário ou serviço? É só avisar no WhatsApp."]];
+  $("passos").innerHTML = ps.map(([t, p], i) => `<div class="passo rv"><div class="num">${i + 1}</div><h3>${t}</h3><p>${p}</p></div>`).join("");
+  C.autor = C.autor || { nome: "Leonardo Plinta", papel: "Sites e Instagram para oficinas", link: "https://www.linkedin.com/in/leoplinta/" };
+  $("autor").innerHTML = `<div class="av">${esc(C.autor.nome.split(" ").map(w => w[0]).slice(0, 2).join(""))}</div><p><b>Feito por ${esc(C.autor.nome)}</b>${esc(C.autor.papel)}. Gostou? É só responder a mensagem que vocês receberam no WhatsApp.</p><a href="${esc(C.autor.link)}" target="_blank" rel="noopener">Quem sou eu →</a>`;
+}
+
+// marca d'água de prévia
+if (C.previa) {
+  document.body.classList.add("previa");
+  const r = document.createElement("meta"); r.name = "robots"; r.content = "noindex,nofollow"; document.head.appendChild(r);
+  document.body.insertAdjacentHTML("beforeend", `<div class="previa-marca"><div>${"<span>PRÉVIA</span>".repeat(80)}</div></div>
+    <div class="previa-barra"><span><b>Prévia gratuita</b> feita para ${esc(C.nome)} por ${esc(C.creditos.texto.replace("Site por ", ""))}. Nada foi publicado em nome de vocês.</span></div>`);
+}
+
+if (C.previa) {
+  const av = $("previaAviso"); av.hidden = false;
+  av.innerHTML = `Esta é uma demonstração feita por ${esc(C.creditos.texto.replace("Site por ", ""))}, usando apenas informações públicas ${C.instagram ? "do Google e do Instagram" : "do Google"} de ${esc(C.nome)}. Nada foi publicado em nome de vocês. Se não seguirmos juntos, esta página e os dados usados são apagados em até 30 dias, ou na hora, se pedirem.`;
+  let visto = false; try { visto = sessionStorage.getItem("boas") === "1"; } catch (e) {}
+  if (!visto) {
+    $("boas").hidden = false;
+    $("boasLogo").innerHTML = C.logo ? `<img src="${esc(C.logo)}" alt="">` : esc(ini);
+    $("boasH").textContent = `Bem-vindos à demonstração do novo site da ${C.nome}`;
+    $("boasP").textContent = "Montamos esta prévia com as informações públicas de vocês, pra mostrar como ficaria o site, a página de links do Instagram e as postagens. Fique à vontade pra navegar: os botões de WhatsApp já levam pro número de vocês.";
+    $("boasRod").textContent = "Prévia gratuita, sem compromisso.";
+    $("boasOk").onclick = () => { $("boas").hidden = true; try { sessionStorage.setItem("boas", "1"); } catch (e) {} };
+  }
+}
+
+// cabeçalho fixo e botão flutuante depois do topo
+const hd = $("hd"), fl = $("flut");
+const onScroll = () => { const passou = scrollY > innerHeight * .6; hd.classList.toggle("fixo", passou); fl.classList.toggle("on", passou); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// dados estruturados pro Google
+const ld = { "@context": "https://schema.org", "@type": "AutoRepair", name: C.nome, description: C.slogan, telephone: C.telefone,
+  address: { "@type": "PostalAddress", streetAddress: C.endereco }, url: location.href, image: C.fotoCapa || C.logo || undefined,
+  sameAs: C.instagram ? ["https://instagram.com/" + C.instagram] : undefined,
+  openingHoursSpecification: Object.entries(C.horarios).filter(([, v]) => v).map(([d, v]) => ({ "@type": "OpeningHoursSpecification",
+    dayOfWeek: { dom:"Sunday", seg:"Monday", ter:"Tuesday", qua:"Wednesday", qui:"Thursday", sex:"Friday", sab:"Saturday" }[d], opens: v[0], closes: v[v.length - 1] })) };
+const s = document.createElement("script"); s.type = "application/ld+json"; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+</script>
+</body>
+</html>

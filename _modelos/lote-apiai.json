@@ -1,0 +1,504 @@
+{
+  "cidade": "Apiaí - SP",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-apiai.html",
+  "oficinas": [
+    {
+      "slug": "innova-mecanica-apiai",
+      "nome": "Innova Mecânica",
+      "cor": "#6A2C91",
+      "titulo": "Serviço de primeira, com qualidade e confiança.",
+      "slogan": "Oficina mecânica no Jardim Araucária, em Apiaí. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica em Apiaí.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515998286602",
+      "telefone": "(15) 99828-6602",
+      "endereco": "R. Cap. Ciríaco Barbosa de Campos, 215 - Jardim Araucária, Apiaí - SP",
+      "nota": 5.0,
+      "avaliacoes": 2,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Paulo Vinicius Souza Araujo Pereira",
+          "quando": "Avaliação no Google",
+          "texto": "Ótimo atendimento, serviço de primeira, profissionais altamente qualificados."
+        },
+        {
+          "nome": "Fabio Junior",
+          "quando": "Avaliação no Google",
+          "texto": "Muito top, serviço de qualidade e confiança."
+        }
+      ],
+      "problema": "Nota 5,0 com 2 avaliações, sem site e sem Instagram encontrado. WhatsApp: conta comercial.",
+      "conferir": "Serviços genéricos.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Apiaí e vi que a Innova tem nota 5, com cliente falando em serviço de primeira. Mas são só 2 avaliações e não tem site nem Instagram, então quem procura não conhece vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "sa-autocenter-apiai",
+      "nome": "S.A Autocenter",
+      "cor": "#B5451B",
+      "titulo": "Seu carro bem cuidado, no Jardim Santo Antônio.",
+      "slogan": "Auto center em Apiaí, de segunda a sábado. Orçamento pelo WhatsApp.",
+      "bio": "Auto center em Apiaí.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515997545085",
+      "telefone": "(15) 99754-5085",
+      "endereco": "Tv. Miguel Costa, 47 - Jardim Santo Antônio, Apiaí - SP",
+      "nota": 5.0,
+      "avaliacoes": 4,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "13:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "problema": "Nota 5,0 com 4 avaliações sem texto, sem fotos, sem site e sem Instagram encontrado. WhatsApp validado.",
+      "conferir": "Sem avaliações com texto. Serviços genéricos.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Apiaí e a S.A Autocenter aparece com nota 5, mas sem fotos, sem site e quase sem avaliações. Quem procura pelo celular não consegue ver o trabalho de vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "lemec-garagem-88-apiai",
+      "nome": "Lemec Garagem 88",
+      "cor": "#1C6E8C",
+      "animacaoTitulo": "Injeção eletrônica",
+      "titulo": "Diagnóstico preciso, direto ao problema.",
+      "slogan": "Mecânica e injeção eletrônica em Apiaí. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica e injeção eletrônica em Apiaí.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515997420469",
+      "telefone": "(15) 99742-0469",
+      "endereco": "Rua Pedro Ribas dos Santos, 88 - Jardim Paraíso, Apiaí - SP",
+      "nota": 4.8,
+      "avaliacoes": 13,
+      "horarios": {
+        "seg": [
+          "08:30",
+          "11:30",
+          "13:00",
+          "17:30"
+        ],
+        "ter": [
+          "08:30",
+          "17:30"
+        ],
+        "qua": [
+          "08:30",
+          "12:00",
+          "13:00",
+          "17:30"
+        ],
+        "qui": [
+          "08:30",
+          "12:00",
+          "13:00",
+          "17:30"
+        ],
+        "sex": [
+          "08:30",
+          "12:00",
+          "13:00",
+          "17:30"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Injeção eletrônica",
+          "texto": "Diagnóstico e reparo do sistema de injeção."
+        },
+        {
+          "titulo": "Diagnóstico",
+          "texto": "Vai direto ao problema, sem chute."
+        },
+        {
+          "titulo": "Revisão",
+          "texto": "Faça aqui a sua revisão."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Injeção eletrônica",
+          "texto": "Especialidade da casa."
+        },
+        {
+          "titulo": "Direto ao problema",
+          "texto": "Diagnóstico preciso."
+        },
+        {
+          "titulo": "Recomendada",
+          "texto": "Até outra oficina recomenda no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Rei-Tech Reparação Técnica Automotiva",
+          "quando": "Avaliação no Google",
+          "texto": "Profissional altamente capacitado, realiza diagnósticos e vai direto ao problema. Recomendo."
+        },
+        {
+          "nome": "Anderson Basso",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente profissional, recomendo."
+        },
+        {
+          "nome": "Alcides Dias",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento muito bom."
+        }
+      ],
+      "siteHoje": "Site antigo do Webnode, com enquete onde 106 pessoas votaram que não acharam o que procuravam",
+      "problema": "O Google leva pra um site antigo do Webnode. Tem uma enquete 'Você achou o que procurava?' em que 106 de 221 votaram 'Não'. Nota 4,8 com 13 avaliações.",
+      "conferir": "No site antigo aparece também um Facebook 'Lemec Auto Mecânica leves'. O nome no Google é 'Lemec Oficina (GARAGEM 88)'.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Abri o site da Lemec que aparece no Google e reparei numa coisa: tem uma enquete 'Você achou o que procurava?' e 106 pessoas votaram que não. O site está bem desatualizado, e quem chega por ele vai embora sem chamar vocês.\n\nMontei uma prévia de como poderia ficar um site novo: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "lider-sul-apiai",
+      "nome": "Líder Sul Auto Center",
+      "cor": "#C62828",
+      "nicho": "guincho",
+      "animacao": "pneu",
+      "animacaoTitulo": "Guincho 24 horas",
+      "animacaoTexto": "Chame com a sua localização",
+      "instagram": "lider_sul_",
+      "categoria": "Guincho e auto center",
+      "titulo": "Guincho 24 horas e centro automotivo em Apiaí.",
+      "slogan": "Leves, pesados, utilitários e equipamentos agrícolas. Atendemos particulares e seguradoras.",
+      "bio": "Guincho 24 horas e auto center em Apiaí.\nParticulares e seguradoras.",
+      "whatsapp": "5515996054973",
+      "telefone": "(15) 99605-4973",
+      "endereco": "Av. Nelson Dias Batista - Centro, Apiaí - SP",
+      "nota": 5.0,
+      "avaliacoes": 11,
+      "horarios": {
+        "seg": [
+          "00:00",
+          "24:00"
+        ],
+        "ter": [
+          "00:00",
+          "24:00"
+        ],
+        "qua": [
+          "00:00",
+          "24:00"
+        ],
+        "qui": [
+          "00:00",
+          "24:00"
+        ],
+        "sex": [
+          "00:00",
+          "24:00"
+        ],
+        "sab": [
+          "00:00",
+          "24:00"
+        ],
+        "dom": [
+          "00:00",
+          "24:00"
+        ]
+      },
+      "servicos": [
+        {
+          "titulo": "Guincho 24 horas",
+          "texto": "Atendimento a qualquer hora."
+        },
+        {
+          "titulo": "Veículos leves",
+          "texto": "Carros e utilitários."
+        },
+        {
+          "titulo": "Veículos pesados",
+          "texto": "Caminhões e ônibus."
+        },
+        {
+          "titulo": "Equipamentos agrícolas",
+          "texto": "Remoção de máquinas e implementos."
+        },
+        {
+          "titulo": "Seguradoras",
+          "texto": "Atendemos particulares e seguradoras."
+        },
+        {
+          "titulo": "Mecânica",
+          "texto": "Manutenção no nosso centro automotivo."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "24 horas",
+          "texto": "Todos os dias, inclusive feriados."
+        },
+        {
+          "titulo": "Parcela no cartão",
+          "texto": "Facilidade na hora do aperto."
+        },
+        {
+          "titulo": "Particular e seguradora",
+          "texto": "Atendemos os dois."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Carlos Afonso de Souza",
+          "quando": "Avaliação no Google",
+          "texto": "Melhor opção da região! Precisou de guincho ou de manutenção no carro, a Líder Sul resolve com muita rapidez. O atendimento é nota 10 e os profissionais transmitem muita segurança no que fazem."
+        }
+      ],
+      "siteHoje": "O site no Google é um link encurtado (bit.ly), não um site",
+      "problema": "Guincho 24h com nota 5,0 (11 avaliações) e Instagram com 336 posts. O 'site' no Google é um link encurtado do bit.ly; não consegui confirmar se funciona.",
+      "conferir": "Contato no panfleto do Insta: Paulinho. O 'parcela no cartão' veio do panfleto do Instagram.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi que a Líder Sul tem nota 5 no Google e cliente dizendo que é a melhor opção da região pra guincho. Mas o link de site no Google é só um link encurtado, e quem está com o carro parado precisa ver na hora o telefone, a região que vocês atendem e que é 24 horas.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "alcolea-apiai",
+      "nome": "Auto Elétrica e Mecânica Alcolea",
+      "cor": "#E07B00",
+      "categoria": "Auto elétrica e mecânica",
+      "animacao": "pneu",
+      "animacaoTitulo": "Elétrica e mecânica",
+      "animacaoTexto": "Orçamento pelo WhatsApp",
+      "titulo": "Elétrica e mecânica com atendimento rápido.",
+      "slogan": "Auto elétrica e mecânica em Apiaí, com funcionários atenciosos e preço bom. Orçamento pelo WhatsApp.",
+      "bio": "Auto elétrica e mecânica em Apiaí.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515997866950",
+      "telefone": "(15) 99786-6950",
+      "endereco": "R. Cândido Dias Batista, 93 - Jardim Brasília, Apiaí - SP",
+      "nota": 4.8,
+      "avaliacoes": 52,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "12:00",
+          "13:30",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "12:00",
+          "13:30",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "12:00",
+          "13:30",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "12:00",
+          "13:30",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "12:00",
+          "13:30",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Elétrica automotiva",
+          "texto": "Diagnóstico e reparo da parte elétrica."
+        },
+        {
+          "titulo": "Bateria e partida",
+          "texto": "Carro não liga? A gente resolve."
+        },
+        {
+          "titulo": "Alternador",
+          "texto": "Reparo e troca."
+        },
+        {
+          "titulo": "Mecânica geral",
+          "texto": "Manutenção e reparo."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Revisão",
+          "texto": "Check-up completo."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "52 avaliações",
+          "texto": "Nota 4,8 no Google."
+        },
+        {
+          "titulo": "Elétrica e mecânica",
+          "texto": "Tudo no mesmo lugar."
+        },
+        {
+          "titulo": "Atendimento rápido",
+          "texto": "Funcionários atenciosos e competentes."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Simone Martendal Bezerra",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento. Funcionários atenciosos e muito competentes. Super recomendo."
+        },
+        {
+          "nome": "Ueliton Maciel",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento, preços ótimos."
+        },
+        {
+          "nome": "Alcides Camargo",
+          "quando": "Avaliação no Google",
+          "texto": "Ótimo atendimento e profissionais competentes, e atendimento rápido. Recomendo."
+        }
+      ],
+      "problema": "Nota 4,8 com 52 avaliações, sem site e sem Instagram encontrado. WhatsApp: conta comercial com foto.",
+      "conferir": "Serviços elétricos são suposição pelo nome.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina em Apiaí e vi que a Alcolea tem 52 avaliações e nota 4,8, com cliente elogiando o atendimento rápido. Mas não tem site nem Instagram, e quem procura no celular acaba vendo só o nome e o telefone.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

@@ -34,6 +34,14 @@ PACOTES = {
     "mito": {"afirmacao": "Diesel parado no tanque não estraga.", "resposta": "Mito", "texto": "Com o tempo o diesel acumula água e borra, que entopem filtros e bicos. Drenar e trocar filtros evita dor de cabeça."},
     "extra": {"selo": "Dica do mecânico", "icone": "solda", "titulo": "Trinca no chassi não espera", "texto": "Trinca em chassi, implemento ou tanque precisa de solda com o processo certo. Traga pra avaliar antes que vire quebra no meio do serviço.", "cta": "Mande uma foto no WhatsApp"},
   },
+  "moto": {
+    "mito": {"afirmacao": "Corrente de moto não precisa de lubrificação.", "resposta": "Mito", "texto": "Corrente seca gasta coroa e pinhão muito mais rápido. Limpar e lubrificar a cada 500 km sai bem mais barato que trocar a relação."},
+    "extra": {"selo": "Dica do mecânico", "icone": "moto", "titulo": "Freio da moto chiando?", "texto": "Pode ser pastilha no fim ou disco empenado. Não espere: freio de moto é a sua segurança.", "cta": "Agende a revisão"},
+  },
+  "pneu": {
+    "mito": {"afirmacao": "Pneu careca só faz diferença na chuva.", "resposta": "Mito", "texto": "Pneu gasto aumenta a distância de frenagem também no seco e esquenta mais. O limite legal é 1,6 mm de sulco."},
+    "extra": {"selo": "Dica rápida", "icone": "pneu", "titulo": "Calibre os pneus a cada 15 dias", "texto": "Pneu murcho gasta mais combustível e desgasta as laterais. Calibre sempre com o pneu frio.", "cta": "Passe aqui pra calibrar"},
+  },
   "guincho": {
     "mito": {"afirmacao": "Dá pra rebocar qualquer carro com corda.", "resposta": "Mito", "texto": "Carros automáticos e com tração integral podem danificar o câmbio se rebocados do jeito errado. O seguro é a plataforma."},
     "extra": {"selo": "Dica rápida", "icone": "eletrica", "titulo": "Bateria arriou?", "texto": "Nem sempre precisa de guincho: às vezes uma carga resolve. Mande a sua localização e a gente orienta pelo WhatsApp.", "cta": "Chame no WhatsApp"},
