@@ -227,7 +227,63 @@ section{padding:110px 0}
 h2{font-size:clamp(2rem,4vw,3.1rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-top:16px}
 .topo-sec p{color:var(--mut);max-width:48ch;justify-self:end}
 
-/* serviços em lista */
+/* serviços em carrossel */
+.carro{position:relative}
+.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 26px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.svc{flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.35)}
+.svc-art{height:170px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));display:grid;place-items:center;color:#fff}
+.svc-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.2px);background-size:14px 14px;mask-image:linear-gradient(120deg,#000,transparent 75%)}
+.svc-art svg{width:74px;height:74px;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .svc-art svg{transform:scale(1.12) rotate(-6deg)}
+.svc-art .big{position:absolute;right:-26px;bottom:-30px;width:150px;height:150px;opacity:.14}
+.svc-art .n{position:absolute;left:18px;top:14px;font-size:.8rem;font-weight:600;opacity:.75}
+.svc-b{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.svc-b h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.svc-b p{color:var(--mut);font-size:.94rem;flex:1}
+.svc-wa{margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#25D366;color:#fff;font-weight:600;font-size:.92rem;transition:background .2s}
+.svc-wa:hover{background:#1EBE5A}
+.svc-wa svg{width:18px;height:18px}
+.carro-ctl{display:flex;align-items:center;gap:10px}
+.carro-bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.carro-bar i{display:block;height:100%;width:20%;background:var(--ink);border-radius:3px;transition:width .3s,margin-left .3s}
+.carro-b{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem;transition:background .2s,color .2s}
+.carro-b:hover{background:var(--ink);color:#fff}
+/* galeria em rolo */
+.gal-sec{padding-bottom:110px}
+.gal-rolo{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gal-in{display:flex;gap:16px;width:max-content;animation:rola 50s linear infinite}
+.gal-rolo:hover .gal-in{animation-play-state:paused}
+.gal-in img{height:300px;width:auto;border-radius:16px;object-fit:cover}
+/* logo */
+.logo-sec{padding:0 0 110px}
+.logo-box{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px}
+.logo-box p{color:var(--mut);max-width:56ch;margin-top:14px}
+.logo-demo{position:relative;width:220px;height:170px}
+.logo-demo span{position:absolute;display:grid;place-items:center;font-weight:800;border-radius:22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.lg-a{width:120px;height:120px;left:0;top:0;background:var(--c);color:#fff;font-size:2.6rem;animation:flut 5s ease-in-out infinite}
+.lg-b{width:90px;height:90px;left:110px;top:70px;background:var(--ink);color:#fff;font-size:1.8rem;border-radius:50%!important;animation:flut 5s ease-in-out infinite .8s}
+.lg-c{width:80px;height:80px;left:140px;top:-6px;background:var(--paper2);color:var(--c);font-size:1.5rem;border:2px dashed var(--c);animation:flut 5s ease-in-out infinite 1.6s}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.insta-obs{margin-top:18px;font-size:.88rem;color:rgba(243,240,234,.55)}
+/* boas-vindas e aviso */
+.boas[hidden]{display:none!important}
+.boas{position:fixed;inset:0;z-index:60;background:rgba(21,20,18,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;animation:fade .4s ease}
+.boas-box{background:var(--paper);border-radius:26px;padding:34px 30px 26px;max-width:440px;text-align:center;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);animation:sobe .5s cubic-bezier(.2,.7,.2,1)}
+.boas-mono{width:84px;height:84px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:800;font-size:1.8rem;overflow:hidden}
+.boas-mono img{width:100%;height:100%;object-fit:contain;background:#fff}
+.boas small{font-size:.78rem;font-weight:600;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.boas h2{font-size:1.7rem;margin:8px 0 12px;line-height:1.1}
+.boas p{color:var(--mut);font-size:.96rem;line-height:1.55}
+.boas button{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.boas button:hover{background:var(--c)}
+.boas span{display:block;margin-top:14px;font-size:.78rem;color:var(--mut)}
+@keyframes fade{from{opacity:0}}@keyframes sobe{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.previa-aviso{display:block!important;margin-top:16px;padding-top:16px;border-top:1px solid rgba(243,240,234,.1);font-size:.8rem;line-height:1.6;color:rgba(243,240,234,.5)}
+.previa-aviso[hidden]{display:none!important}
+@media (max-width:720px){.svc{flex-basis:78%}.logo-box{grid-template-columns:1fr;padding:30px 24px}.logo-demo{margin:0 auto}.gal-in img{height:200px}}
+/* serviços em lista (antigo) */
 .lista{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:70px 1fr 1.2fr 40px;gap:24px;align-items:center;padding:28px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
 .item:hover{background:var(--paper2);padding-left:18px;padding-right:18px}
@@ -444,7 +500,23 @@ body.previa .flut{bottom:68px}
 
 <section id="servicos"><div class="wrap">
   <div class="topo-sec rv"><div><div class="label">Serviços</div><h2>O que a gente faz</h2></div><p>Toque em um serviço e peça o orçamento direto no WhatsApp. A resposta vem no mesmo dia.</p></div>
-  <div class="lista" id="lista"></div>
+  <div class="carro rv">
+    <div class="trilho" id="lista"></div>
+    <div class="carro-ctl"><div class="carro-bar"><i id="carroBar"></i></div><button class="carro-b" id="cPrev" aria-label="Anterior">←</button><button class="carro-b" id="cNext" aria-label="Próximo">→</button></div>
+  </div>
+</div></section>
+
+<section id="galeria" class="gal-sec" hidden>
+  <div class="wrap"><div class="topo-sec rv"><div><div class="label">A oficina</div><h2>Por dentro</h2></div><p id="galTx">Fotos do Google de vocês.</p></div></div>
+  <div class="gal-rolo"><div class="gal-in" id="gal"></div></div>
+</section>
+
+<section id="secLogo" class="logo-sec" hidden><div class="wrap">
+  <div class="logo-box rv">
+    <div class="logo-demo"><span class="lg-a" id="lgA"></span><span class="lg-b" id="lgB"></span><span class="lg-c" id="lgC"></span></div>
+    <div><div class="label">Identidade visual</div><h2>Ainda não têm logo? A gente cria.</h2>
+    <p>Não encontramos a logo de vocês. Criamos uma com a cara da oficina, pronta pro site, pro Instagram, pro uniforme e pra fachada. Por enquanto, usamos as iniciais.</p></div>
+  </div>
 </div></section>
 
 <section id="postsPrevia" class="insta" hidden><div class="wrap insta-in">
@@ -453,12 +525,13 @@ body.previa .flut{bottom:68px}
     <h2>Seu Instagram postando <em>todo dia</em>. Sem vocês mexerem um dedo.</h2>
     <p>A gente cria as artes com a logo e as cores de vocês e publica sozinho, no horário certo. Vocês só atendem os clientes que chegam.</p>
     <ul class="insta-lista">
-      <li><b>12 posts</b> por mês no feed</li>
-      <li><b>Stories</b> todos os dias</li>
-      <li>Artes com a <b>marca de vocês</b></li>
+      <li><b>8 posts por mês</b> no feed, 2 por semana</li>
+      <li><b>Stories todos os dias</b></li>
+      <li>Artes com a <b>logo e as cores</b> de vocês</li>
       <li>Publicação <b>automática</b>, vocês só aprovam</li>
     </ul>
     <div class="semana" id="semana"></div>
+    <p class="insta-obs">A quantidade de posts é ajustável: montamos o pacote do tamanho da oficina.</p>
   </div>
   <div class="phone-wrap rv"><div class="phone" id="phone"></div><div class="toast" id="toast"></div></div>
 </div></section>
@@ -468,10 +541,6 @@ body.previa .flut{bottom:68px}
   <div class="difs" id="difs"></div>
 </div></section>
 
-<section id="galeria" hidden><div class="wrap">
-  <div class="topo-sec rv"><div><div class="label">A oficina</div><h2>Por dentro</h2></div></div>
-  <div class="gal" id="gal"></div>
-</div></section>
 
 <section id="avaliacoes"><div class="wrap">
   <div class="topo-sec rv"><div><div class="label">Avaliações</div><h2>O que dizem os clientes</h2></div><div class="nota" id="nota" style="justify-self:end"></div></div>
@@ -496,7 +565,8 @@ body.previa .flut{bottom:68px}
   <h2 class="rv" id="finalH"></h2>
   <div class="acoes rv"><a class="btn btn-claro" id="finalWa" target="_blank" rel="noopener"></a><a class="btn btn-linha" id="finalTel"></a></div>
 </div></div>
-<footer><div class="wrap"><span id="copy"></span><a id="cred" target="_blank" rel="noopener"></a></div></footer>
+<footer><div class="wrap"><span id="copy"></span><a id="cred" target="_blank" rel="noopener"></a></div><div class="wrap previa-aviso" id="previaAviso" hidden></div></footer>
+<div class="boas" id="boas" hidden><div class="boas-box"><div class="boas-mono" id="boasLogo"></div><small>Demonstração</small><h2 id="boasH"></h2><p id="boasP"></p><button id="boasOk">Ver a demonstração →</button><span id="boasRod"></span></div></div>
 <a class="flut" id="flut" target="_blank" rel="noopener"></a>
 
 <script>
@@ -614,10 +684,47 @@ $("aberto").classList.toggle("on", aberto); $("abertoTx").textContent = tx;
 const itens = C.servicos.map(s => `<span>${esc(s.titulo)}</span>`).join("");
 $("faixa").innerHTML = itens + itens + itens + itens;
 
-$("lista").innerHTML = C.servicos.map((s, i) => `<a class="item rv" href="${wa(`Olá! Gostaria de um orçamento de ${s.titulo.toLowerCase()}.`)}" target="_blank" rel="noopener">
-  <span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p><span class="seta">${SV.seta}</span></a>`).join("");
+const IC = {
+  oleo:'<path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  freio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1"/>',
+  suspensao:'<path d="M12 2v3M12 19v3M7 5h10M7 19h10M8 7.5l8 2-8 2 8 2-8 2 8 2"/>',
+  motor:'<path d="M3 10h2V8h3V6h7v2h2l2 2h2v6h-2l-2 2H9l-3-2H3z"/><path d="M1 11v4M10 6V4h3v2"/>',
+  eletrica:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  ar:'<path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+  pneu:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+  revisao:'<path d="M9 3h6v3H9z"/><path d="M16 4.5h2a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2"/><path d="m9 13 2 2 4-4"/>',
+  scanner:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12l2-3 2 2 3-4 3 5M8 20h8M12 16v4"/>',
+  solda:'<path d="M3 21l7-7M10 14l3-3 4 4-3 3z"/><path d="M15 9l2-2M17 5l2-2M19 9h2M13 3V1M20 4l1.5-1.5"/>',
+  guincho:'<path d="M2 17V9h8v8M10 12h5l3 3v2H10"/><circle cx="6" cy="17.5" r="2"/><circle cx="15" cy="17.5" r="2"/><path d="M10 9 17 4l4 1v4"/><path d="M21 9a1.5 1.5 0 1 1-3 0"/>',
+  caminhao:'<path d="M1 16V5h12v11M13 9h5l4 4v3h-9"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  embreagem:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M14.2 13.2l5.6 3.3M9.8 13.2l-5.6 3.3"/>',
+  moto:'<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-7h5l5 7M9 9l-1-3H5M14 9l2-3h3"/>',
+  trator:'<circle cx="7" cy="16" r="5"/><circle cx="19" cy="18" r="3"/><path d="M7 11V5h7l2 6h5v4M14 5v6"/>',
+  estrada:'<path d="M6 21 10 3M18 21 14 3M12 6v2M12 11v2M12 16v3"/>',
+  chave:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'
+};
+const icone = t => { const x = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const r = [[/oleo|filtro|lubrif/, "oleo"], [/freio|pastilha/, "freio"], [/suspens|amortec/, "suspensao"], [/eletr|bateria|pane/, "eletrica"], [/ar.?cond|ar-cond/, "ar"],
+    [/pneu|alinh|balanc|borrach/, "pneu"], [/revis|check|preventiv/, "revisao"], [/injec|scanner|diagn/, "scanner"], [/solda/, "solda"], [/reboque|guincho|socorro/, "guincho"],
+    [/caminh|pesad|diesel|onibus|utilit|medio/, "caminhao"], [/embreag/, "embreagem"], [/moto/, "moto"], [/agric|trator|maquin|florest|terraplan/, "trator"],
+    [/viag|estrada|nacional/, "estrada"], [/motor|arrefec|radiador/, "motor"]];
+  for (const [re, k] of r) if (re.test(x)) return k; return "chave"; };
+const svgI = (k, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
+$("lista").innerHTML = C.servicos.map((s, i) => { const k = icone(s.titulo); return `<article class="svc">
+  <div class="svc-art"><span class="n">${String(i + 1).padStart(2, "0")}</span>${svgI(k, "big")}${svgI(k)}</div>
+  <div class="svc-b"><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p>
+  <a class="svc-wa" href="${wa(`Olá! Gostaria de um orçamento de ${s.titulo.toLowerCase()}.`)}" target="_blank" rel="noopener">${SV.wa}Pedir orçamento</a></div></article>`; }).join("");
+(() => { const t = $("lista"), bar = $("carroBar"); let auto;
+  const passo = () => (t.querySelector(".svc")?.offsetWidth || 300) + 18;
+  const atual = () => { const max = t.scrollWidth - t.clientWidth; const vis = t.clientWidth / t.scrollWidth; bar.style.width = (vis * 100) + "%"; bar.style.marginLeft = (max ? (t.scrollLeft / max) * (100 - vis * 100) : 0) + "%"; };
+  const vai = d => { const max = t.scrollWidth - t.clientWidth; t.scrollLeft = d > 0 && t.scrollLeft >= max - 5 ? 0 : t.scrollLeft + d * passo(); };
+  $("cPrev").onclick = () => vai(-1); $("cNext").onclick = () => vai(1);
+  t.addEventListener("scroll", atual, { passive: true }); addEventListener("resize", atual); setTimeout(atual, 50);
+  const liga = () => { clearInterval(auto); auto = setInterval(() => vai(1), 4200); };
+  t.addEventListener("pointerenter", () => clearInterval(auto)); t.addEventListener("pointerleave", liga); t.addEventListener("touchstart", () => clearInterval(auto), { passive: true }); liga(); })();
 $("difs").innerHTML = C.diferenciais.map((d, i) => `<div class="dif rv"><small>${String(i + 1).padStart(2, "0")}</small><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("");
-if (C.fotos.length) { $("galeria").hidden = false; $("gal").innerHTML = C.fotos.slice(0, 5).map((f, i) => `<img class="rv" src="${esc(f)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); }
+if (C.fotos.length) { $("galeria").hidden = false; const f = C.fotos.map((u, i) => `<img src="${esc(u)}" alt="${esc(C.nome)}, foto ${i + 1}" loading="lazy">`).join(""); $("gal").innerHTML = f + f; if (!C.previa) $("galTx").textContent = ""; }
+if (C.previa && !C.logo) { $("secLogo").hidden = false; $("lgA").textContent = ini; $("lgB").textContent = ini; $("lgC").textContent = ini; }
 $("nota").innerHTML = C.nota ? `<b>${String(C.nota).replace(".", ",")}</b><div><div class="estrelas">★★★★★</div><small style="color:var(--mut)">${C.avaliacoes} avaliações no Google</small></div>` : "";
 const GG = '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
 const cores = ["#1A73E8", "#D93025", "#188038", "#E37400", "#9334E6"];
@@ -657,7 +764,7 @@ if (C.previa && C.postsPrevia.length) {
     <div class="ph-st">${rot.map((r, i) => `<div class="st ${i ? "" : "hoje"}"><div class="r"><img src="${esc(st[i % st.length])}" alt=""></div>${r}</div>`).join("")}</div>
     <div class="ph-grid">${C.postsPrevia.slice(0, 9).map((p, i) => `<div class="${i ? "" : "novo"}"><img src="${esc(p)}" alt="" style="--d:${.2 + i * .18}s"></div>`).join("")}</div>`;
   $("toast").innerHTML = `<i>✓</i><span><b>Story publicado</b><small>hoje, 9:00 · automático</small></span>`;
-  $("semana").innerHTML = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d, i) => `<div class="dia"><b>${d}</b>${i < 5 ? "post + story" : "story"}<i style="--d:${i * .7}s">✓</i></div>`).join("");
+  $("semana").innerHTML = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d, i) => `<div class="dia"><b>${d}</b>${i === 1 || i === 3 ? "post + story" : "story"}<i style="--d:${i * .7}s">✓</i></div>`).join("");
 }
 
 // marca d'água de prévia
@@ -666,6 +773,20 @@ if (C.previa) {
   const r = document.createElement("meta"); r.name = "robots"; r.content = "noindex,nofollow"; document.head.appendChild(r);
   document.body.insertAdjacentHTML("beforeend", `<div class="previa-marca"><div>${"<span>PRÉVIA</span>".repeat(80)}</div></div>
     <div class="previa-barra"><span><b>Prévia gratuita</b> feita para ${esc(C.nome)} por ${esc(C.creditos.texto.replace("Site por ", ""))}. Nada foi publicado em nome de vocês.</span></div>`);
+}
+
+if (C.previa) {
+  const av = $("previaAviso"); av.hidden = false;
+  av.innerHTML = `Esta é uma demonstração feita por ${esc(C.creditos.texto.replace("Site por ", ""))}, usando apenas informações públicas ${C.instagram ? "do Google e do Instagram" : "do Google"} de ${esc(C.nome)}. Nada foi publicado em nome de vocês. Se não seguirmos juntos, esta página e os dados usados são apagados em até 30 dias, ou na hora, se pedirem.`;
+  let visto = false; try { visto = sessionStorage.getItem("boas") === "1"; } catch (e) {}
+  if (!visto) {
+    $("boas").hidden = false;
+    $("boasLogo").innerHTML = C.logo ? `<img src="${esc(C.logo)}" alt="">` : esc(ini);
+    $("boasH").textContent = `Bem-vindos à demonstração do novo site da ${C.nome}`;
+    $("boasP").textContent = "Montamos esta prévia com as informações públicas de vocês, pra mostrar como ficaria o site, a página de links do Instagram e as postagens. Fique à vontade pra navegar: os botões de WhatsApp já levam pro número de vocês.";
+    $("boasRod").textContent = "Prévia gratuita, sem compromisso.";
+    $("boasOk").onclick = () => { $("boas").hidden = true; try { sessionStorage.setItem("boas", "1"); } catch (e) {} };
+  }
 }
 
 // cabeçalho fixo e botão flutuante depois do topo

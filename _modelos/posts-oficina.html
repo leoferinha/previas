@@ -91,7 +91,17 @@ const MODELOS = {
     selo: ["Selo", "Fique atento"],
     titulo: ["Título", "5 sinais de que o freio pede revisão"],
     itens: ["Itens (um por linha)", "Barulho ao frear\nPedal mais baixo ou mole\nCarro puxando pro lado\nVibração no volante\nLuz do freio acesa no painel", "area"],
-    cta: ["Chamada", "Revisão de freios? Chame a gente"] } }
+    cta: ["Chamada", "Revisão de freios? Chame a gente"] } },
+  mito: { rotulo: "Mito ou verdade", campos: {
+    afirmacao: ["Afirmação", "Carro novo não precisa de revisão."],
+    resposta: ["Resposta (Mito ou Verdade)", "Mito"],
+    texto: ["Explicação", "As revisões mantêm a garantia e pegam desgastes no começo, quando o conserto é mais barato.", "area"] } },
+  servico: { rotulo: "Serviço", campos: {
+    selo: ["Selo", "Serviço em destaque"],
+    icone: ["Ícone (oleo, freio, pneu, motor, solda, guincho, caminhao...)", "freio"],
+    servico: ["Serviço", "Freios"],
+    texto: ["Texto", "Pastilhas, discos e fluido, com orçamento antes de qualquer troca.", "area"],
+    cta: ["Chamada", "Peça seu orçamento"] } }
 };
 
 let atual = "dica", formato = "feed", logoImg = null;
@@ -160,9 +170,38 @@ function rodape(tema) {
   x.fillStyle = sub; x.font = F(400, 25); x.fillText("WhatsApp", W - M, y + 70); x.textAlign = "left";
 }
 
+/* ícones (desenhados em branco e tingidos na hora) */
+const IC = {
+  oleo:'<path d="M12 2.5s6.5 7 6.5 12a6.5 6.5 0 0 1-13 0c0-5 6.5-12 6.5-12z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+  freio:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1"/>',
+  suspensao:'<path d="M12 2v3M12 19v3M7 5h10M7 19h10M8 7.5l8 2-8 2 8 2-8 2 8 2"/>',
+  motor:'<path d="M3 10h2V8h3V6h7v2h2l2 2h2v6h-2l-2 2H9l-3-2H3z"/><path d="M1 11v4M10 6V4h3v2"/>',
+  eletrica:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  pneu:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',
+  revisao:'<path d="M9 3h6v3H9z"/><path d="M16 4.5h2a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1h2"/><path d="m9 13 2 2 4-4"/>',
+  scanner:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12l2-3 2 2 3-4 3 5M8 20h8M12 16v4"/>',
+  solda:'<path d="M3 21l7-7M10 14l3-3 4 4-3 3z"/><path d="M15 9l2-2M17 5l2-2M19 9h2M13 3V1M20 4l1.5-1.5"/>',
+  guincho:'<path d="M2 17V9h8v8M10 12h5l3 3v2H10"/><circle cx="6" cy="17.5" r="2"/><circle cx="15" cy="17.5" r="2"/><path d="M10 9 17 4l4 1v4"/><path d="M21 9a1.5 1.5 0 1 1-3 0"/>',
+  caminhao:'<path d="M1 16V5h12v11M13 9h5l4 4v3h-9"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  embreagem:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5V3M14.2 13.2l5.6 3.3M9.8 13.2l-5.6 3.3"/>',
+  moto:'<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-7h5l5 7M9 9l-1-3H5M14 9l2-3h3"/>',
+  trator:'<circle cx="7" cy="16" r="5"/><circle cx="19" cy="18" r="3"/><path d="M7 11V5h7l2 6h5v4M14 5v6"/>',
+  chave:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'
+};
+const ICI = {};
+window.ICONES_OK = Promise.all(Object.entries(IC).map(([k, p]) => new Promise(ok => { const im = new Image(); im.onload = () => { ICI[k] = im; ok(); }; im.onerror = ok;
+  im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="480" height="480" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`); })));
+function icone(k, px, py, tam, cor, alfa = 1) {
+  const im = ICI[k] || ICI.chave; if (!im) return;
+  const t = document.createElement("canvas"); t.width = t.height = tam; const c = t.getContext("2d");
+  c.drawImage(im, 0, 0, tam, tam); c.globalCompositeOperation = "source-in"; c.fillStyle = cor; c.fillRect(0, 0, tam, tam);
+  x.save(); x.globalAlpha = alfa; x.drawImage(t, px, py); x.restore();
+}
+
 /* cada modelo: (dados, escala, topo) → devolve onde terminou. tema = cor do fundo */
 const R = {
   dica: { tema: "papel", draw(d, S, t) {
+    icone(d.icone || "chave", W - 330, t - 70, 300, MARCA.cor, .07);
     x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
     x.fillStyle = INK; const s = cabe(d.titulo, 700, W - 2 * M, 4, 124 * S, 60);
     let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.02);
@@ -202,13 +241,16 @@ const R = {
     return y + 192;
   } },
   aviso: { tema: "cor", draw(d, S, t) {
-    const fg = claro(MARCA.cor) ? INK : "#fff"; x.fillStyle = fg; selo(d.selo, t, fg);
+    const fg = claro(MARCA.cor) ? INK : "#fff";
+    icone("chave", W - 420, H - 640, 520, fg, .08);
+    x.fillStyle = fg; selo(d.selo, t, fg);
     const s = cabe(d.titulo, 700, W - 2 * M, 4, 128 * S, 60);
     let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.02);
     x.globalAlpha = .85; x.font = F(400, 42 * S); y = escreve(d.texto, M, y + 60 + 42 * S, W - 2 * M - 40, 58 * S, 5); x.globalAlpha = 1;
     return y;
   } },
   lista: { tema: "papel", draw(d, S, t) {
+    icone(d.icone || "revisao", W - 300, t - 60, 260, MARCA.cor, .07);
     x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
     x.fillStyle = INK; const s = cabe(d.titulo, 700, W - 2 * M, 3, 100 * S, 52);
     let y = escreve(d.titulo, M - 4, t + 70 + s * .85, W - 2 * M, s * 1.04) + 50;
@@ -223,6 +265,30 @@ const R = {
     return botao(d.cta, y + itens.length * gap + 50, INK, PAPER);
   } }
 };
+R.mito = { tema: "ink", draw(d, S, t) {
+  icone("chave", W - 360, t - 60, 320, MARCA.cor, .1);
+  x.fillStyle = MARCA.cor; selo("Mito ou verdade?", t, MARCA.cor);
+  x.fillStyle = PAPER; const s = cabe("“" + d.afirmacao + "”", 700, W - 2 * M, 4, 110 * S, 56);
+  let y = escreve("“" + d.afirmacao + "”", M - 6, t + 70 + s * .85, W - 2 * M, s * 1.06);
+  const mito = /mito/i.test(d.resposta); x.font = F(800, 64 * S); const tw = x.measureText(d.resposta.toUpperCase()).width + 90;
+  rr(M, y + 60, tw, 108 * S, 54 * S); x.fillStyle = mito ? "#E5484D" : "#2E9B55"; x.fill();
+  x.fillStyle = "#fff"; x.fillText(d.resposta.toUpperCase(), M + 45, y + 60 + 78 * S);
+  x.fillStyle = "rgba(243,240,234,.75)"; x.font = F(400, 40 * S); y = escreve(d.texto, M, y + 60 + 108 * S + 70 * S, W - 2 * M - 40, 56 * S, 5);
+  return y;
+} };
+R.servico = { tema: "papel", draw(d, S, t) {
+  x.fillStyle = MARCA.cor; selo(d.selo, t, MARCA.cor);
+  const bh = 380 * S; rr(M, t + 50, W - 2 * M, bh, 32); 
+  const g = x.createLinearGradient(M, t + 50, W - M, t + 50 + bh); g.addColorStop(0, MARCA.cor); g.addColorStop(1, INK); x.fillStyle = g; x.fill();
+  x.save(); rr(M, t + 50, W - 2 * M, bh, 32); x.clip(); x.fillStyle = "rgba(255,255,255,.08)";
+  for (let yy = t + 50; yy < t + 50 + bh; yy += 26) for (let xx = M; xx < W - M; xx += 26) { x.beginPath(); x.arc(xx, yy, 2, 0, 7); x.fill(); }
+  icone(d.icone, W - M - 260 * S, t + 50 + bh - 220 * S, 320 * S, "#fff", .12); x.restore();
+  icone(d.icone, M + 60, t + 50 + (bh - 200 * S) / 2, 200 * S, "#fff", 1);
+  x.fillStyle = INK; const s = cabe(d.servico, 700, W - 2 * M, 2, 110 * S, 56);
+  let y = escreve(d.servico, M - 4, t + 50 + bh + 50 + s * .85, W - 2 * M, s * 1.02);
+  x.fillStyle = "#4A4740"; x.font = F(400, 40 * S); y = escreve(d.texto, M, y + 40 + 40 * S, W - 2 * M - 40, 56 * S, 3);
+  return botao(d.cta, y + 50, INK, PAPER);
+} };
 const COR_TEMA = { papel: () => PAPER, ink: () => INK, cor: () => MARCA.cor };
 
 function desenha(k, S, t) { const m = R[k]; fundo(COR_TEMA[m.tema]()); const b = m.draw(dados[k], S, t); return b; }
@@ -248,7 +314,7 @@ $("baixar").onclick = () => baixar(atual);
 $("todos").onclick = async () => { for (const k of Object.keys(MODELOS)) { render(k); baixar(k); await new Promise(r => setTimeout(r, 400)); } render(); };
 
 campos(); render();
-Promise.all([400, 500, 600, 700].map(p => document.fonts.load(F(p, 40)))).finally(() => render());
+Promise.all([window.ICONES_OK, ...[400, 500, 600, 700, 800].map(p => document.fonts.load(F(p, 40)))]).finally(() => render());
 </script>
 </body>
 </html>

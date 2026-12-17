@@ -15,22 +15,29 @@ def troca_config(tpl, cfg):
     j = tpl.index("};", i) + 2
     return tpl[:i] + "const CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";" + tpl[j:]
 
+import re as _re, unicodedata as _ud
+def icone_de(t):
+    x = _ud.normalize("NFD", t.lower()); x = "".join(c for c in x if not _ud.combining(c))
+    for pat, k in [("oleo|filtro", "oleo"), ("freio|pastilha", "freio"), ("suspens|amortec", "suspensao"), ("eletr|bateria|pane", "eletrica"),
+                   ("pneu|alinh|balanc", "pneu"), ("revis|preventiv", "revisao"), ("injec|scanner|diagn", "scanner"), ("solda", "solda"),
+                   ("reboque|guincho|socorro", "guincho"), ("caminh|pesad|diesel|utilit", "caminhao"), ("embreag", "embreagem"), ("moto", "moto"),
+                   ("agric|trator|maquin|florest", "trator"), ("motor|arrefec", "motor")]:
+        if _re.search(pat, x): return k
+    return "chave"
+
 PACOTES = {
-  "oficina": [
-    ("dica", {"selo": "Dica do mecânico", "titulo": "Luz da injeção acesa: e agora?", "texto": "Não ignore. Pode ser um sensor simples ou algo que vira prejuízo se esperar. Um diagnóstico com scanner mostra o que é.", "cta": "Agende o diagnóstico"}),
-    ("lista", {"selo": "Vai viajar?", "titulo": "Confira antes de pegar a estrada", "itens": "Óleo e água do radiador\nPneus e estepe\nFreios\nLuzes e setas\nPalhetas do limpador", "cta": "Revisão de viagem? Chame a gente"}),
-    ("dica", {"selo": "Você sabia?", "titulo": "Por que alinhar e balancear?", "texto": "Evita desgaste irregular dos pneus, deixa o carro firme na pista e economiza combustível. Faça a cada 10 mil km ou depois de cair num buraco forte.", "cta": "Agende pelo WhatsApp"}),
-  ],
-  "diesel": [
-    ("dica", {"selo": "Dica do mecânico", "titulo": "Trinca no chassi não espera", "texto": "Trinca em chassi, implemento ou tanque precisa de solda com o processo certo. Traga pra avaliar antes que vire quebra no meio do serviço.", "cta": "Mande uma foto no WhatsApp"}),
-    ("lista", {"selo": "Antes da safra", "titulo": "Revisão do caminhão em 5 pontos", "itens": "Freios e lonas\nEmbreagem\nSuspensão e molas\nArrefecimento\nFiltros e óleo", "cta": "Agende a revisão"}),
-    ("dica", {"selo": "Você sabia?", "titulo": "Máquina parada é prejuízo", "texto": "Manutenção preventiva custa menos que uma quebra no meio do serviço. Planeje as revisões fora do pico de trabalho.", "cta": "Fale com a gente"}),
-  ],
-  "guincho": [
-    ("dica", {"selo": "Dica rápida", "titulo": "Bateria arriou?", "texto": "Nem sempre precisa de guincho: às vezes uma carga resolve. Mande a sua localização e a gente orienta pelo WhatsApp.", "cta": "Chame no WhatsApp"}),
-    ("lista", {"selo": "Tenha no carro", "titulo": "Kit pra emergência na estrada", "itens": "Triângulo\nEstepe calibrado\nMacaco e chave de roda\nLanterna\nNúmero do guincho salvo", "cta": "Salve nosso número"}),
-    ("dica", {"selo": "Você sabia?", "titulo": "Moto também vai no guincho", "texto": "Levamos motos com o equipamento certo, sem riscar nem forçar a suspensão. De dia ou de madrugada.", "cta": "Chame o guincho"}),
-  ],
+  "oficina": {
+    "mito": {"afirmacao": "Carro novo não precisa de revisão.", "resposta": "Mito", "texto": "As revisões mantêm a garantia e pegam desgastes no começo, quando o conserto é mais barato."},
+    "extra": {"selo": "Dica do mecânico", "icone": "scanner", "titulo": "Luz da injeção acesa: e agora?", "texto": "Não ignore. Pode ser um sensor simples ou algo que vira prejuízo se esperar. Um diagnóstico com scanner mostra o que é.", "cta": "Agende o diagnóstico"},
+  },
+  "diesel": {
+    "mito": {"afirmacao": "Diesel parado no tanque não estraga.", "resposta": "Mito", "texto": "Com o tempo o diesel acumula água e borra, que entopem filtros e bicos. Drenar e trocar filtros evita dor de cabeça."},
+    "extra": {"selo": "Dica do mecânico", "icone": "solda", "titulo": "Trinca no chassi não espera", "texto": "Trinca em chassi, implemento ou tanque precisa de solda com o processo certo. Traga pra avaliar antes que vire quebra no meio do serviço.", "cta": "Mande uma foto no WhatsApp"},
+  },
+  "guincho": {
+    "mito": {"afirmacao": "Dá pra rebocar qualquer carro com corda.", "resposta": "Mito", "texto": "Carros automáticos e com tração integral podem danificar o câmbio se rebocados do jeito errado. O seguro é a plataforma."},
+    "extra": {"selo": "Dica rápida", "icone": "eletrica", "titulo": "Bateria arriou?", "texto": "Nem sempre precisa de guincho: às vezes uma carga resolve. Mande a sua localização e a gente orienta pelo WhatsApp.", "cta": "Chame no WhatsApp"},
+  },
 }
 
 def hr(t):
@@ -55,7 +62,7 @@ async def gera_posts(oficinas, saida):
             css = Path(FONTES).read_text()
             await pg.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(status=200, content_type="text/css", body=css))
         tmp = saida / "_posts.html"; tmp.write_text(POSTS)
-        await pg.goto(tmp.as_uri()); await pg.wait_for_timeout(1200)
+        await pg.goto(tmp.as_uri()); await pg.wait_for_timeout(1200); await pg.evaluate("window.ICONES_OK")
         for o in oficinas:
             pasta = saida / o["slug"] / "posts"; pasta.mkdir(parents=True, exist_ok=True)
             marca = {"nome": o["nome"], "zap": o["telefone"], "insta": o.get("instagram", ""), "cor": o["cor"]}
@@ -63,10 +70,12 @@ async def gera_posts(oficinas, saida):
                               ("data:image/png;base64," + base64.b64encode(Path(o["logoArquivo"]).read_bytes()).decode()) if o.get("logoArquivo") else "")
             aviso = ("aviso", {"selo": "Horário de atendimento", "titulo": o.get("avisoTitulo") or horario_txt(o["horarios"]),
                      "texto": o.get("avisoTexto", "Chame no WhatsApp e receba seu orçamento sem compromisso.")})
-            extra = PACOTES.get(o.get("nicho", "oficina"), PACOTES["oficina"])
+            pac = PACOTES.get(o.get("nicho", "oficina"), PACOTES["oficina"])
             base = o.get("posts", {})
-            feed = [("dica", base.get("dica", {})), ("lista", base.get("lista", {})), aviso] + extra
-            stories = [("dica", base.get("dica", {})), aviso, ("lista", base.get("lista", {}))]
+            s0 = o["servicos"][0]
+            svc = ("servico", {"icone": icone_de(s0["titulo"]), "servico": s0["titulo"], "texto": s0["texto"], "cta": "Peça seu orçamento"})
+            feed = [("dica", base.get("dica", {})), svc, ("lista", base.get("lista", {})), ("mito", pac["mito"]), aviso, ("dica", pac["extra"])]
+            stories = [svc, aviso, ("mito", pac["mito"])]
             (pasta.parent / "stories").mkdir(exist_ok=True)
             for fmt, lista, dest in (("feed", feed, pasta), ("story", stories, pasta.parent / "stories")):
                 for n, (k, ex) in enumerate(lista, 1):
