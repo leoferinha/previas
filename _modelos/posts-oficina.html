@@ -151,10 +151,11 @@ function rodape(tema) {
   const y = formato === "story" ? H - 290 : H - 160; // story: logo acima da barra de resposta do Instagram
   const fg = tema === "ink" || tema === "cor" ? PAPER : INK, sub = tema === "ink" ? "rgba(243,240,234,.55)" : tema === "cor" ? "rgba(255,255,255,.75)" : MUT;
   x.fillStyle = tema === "papel" ? LINE : "rgba(255,255,255,.22)"; x.fillRect(M, y - 36, W - 2 * M, 2);
-  if (logoImg) capa(logoImg, M, y, 76, 76, 10);
+  let tx = M + 100;
+  if (logoImg) { const lw = Math.min(230, logoImg.width / logoImg.height * 76); x.save(); rr(M, y, lw, 76, 8); x.clip(); x.drawImage(logoImg, M, y, lw, 76); x.restore(); tx = M + lw + 24; }
   else { rr(M + 1, y + 1, 74, 74, 10); x.lineWidth = 2.5; x.strokeStyle = fg; x.stroke(); x.fillStyle = fg; x.font = F(700, 28); x.textAlign = "center"; x.fillText(iniciais(), M + 38, y + 48); x.textAlign = "left"; }
-  x.fillStyle = fg; x.font = F(600, 32); x.fillText(MARCA.nome, M + 100, y + 34);
-  x.fillStyle = sub; x.font = F(400, 27); x.fillText(MARCA.insta ? "@" + MARCA.insta : "", M + 100, y + 70);
+  x.fillStyle = fg; x.font = F(600, 32); x.fillText(MARCA.nome, tx, y + 34);
+  x.fillStyle = sub; x.font = F(400, 27); x.fillText(MARCA.insta ? "@" + MARCA.insta : "", tx, y + 70);
   x.textAlign = "right"; x.fillStyle = fg; x.font = F(600, 30); x.fillText(MARCA.zap, W - M, y + 34);
   x.fillStyle = sub; x.font = F(400, 25); x.fillText("WhatsApp", W - M, y + 70); x.textAlign = "left";
 }

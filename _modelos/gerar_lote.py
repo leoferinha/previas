@@ -41,14 +41,16 @@ async def gera_posts(oficinas, saida):
         for o in oficinas:
             pasta = saida / o["slug"] / "posts"; pasta.mkdir(parents=True, exist_ok=True)
             marca = {"nome": o["nome"], "zap": o["telefone"], "insta": o.get("instagram", ""), "cor": o["cor"]}
+            await pg.evaluate("""async (src) => { if (!src) { logoImg = null; return; } const im = new Image(); im.src = src; await im.decode(); logoImg = im; }""",
+                              ("data:image/png;base64," + base64.b64encode(Path(o["logoArquivo"]).read_bytes()).decode()) if o.get("logoArquivo") else "")
             posts = [
-                ("dica", {}),
-                ("lista", {}),
+                ("dica", o.get("posts", {}).get("dica", {})),
+                ("lista", o.get("posts", {}).get("lista", {})),
                 ("aviso", {"selo": "Horário de atendimento", "titulo": o.get("avisoTitulo") or horario_txt(o["horarios"]),
                            "texto": o.get("avisoTexto", "Chame no WhatsApp e receba seu orçamento sem compromisso.")}),
             ]
             for n, (k, extra) in enumerate(posts, 1):
-                d = await pg.evaluate("""([m, k, extra]) => { Object.assign(MARCA, m); Object.assign(dados[k], extra);
+                d = await pg.evaluate("""([m, k, extra]) => { Object.assign(MARCA, m); window._def = window._def || JSON.parse(JSON.stringify(dados)); dados[k] = Object.assign({}, window._def[k], extra);
                     previa = true; render(k); return cv.toDataURL('image/jpeg', .9); }""", [marca, k, extra])
                 (pasta / f"{n}.jpg").write_bytes(base64.b64decode(d.split(",")[1]))
         tmp.unlink(); await b.close()
@@ -59,6 +61,9 @@ def main():
     base = lote["base"].rstrip("/")
     for o in lote["oficinas"]:
         pasta = saida / o["slug"]; (pasta / "links").mkdir(parents=True, exist_ok=True)
+        import shutil
+        for k in ("logo", "fotoCapa"):
+            if o.get(k + "Arquivo"): shutil.copy(o[k + "Arquivo"], pasta / o[k])
         url = f"{base}/{o['slug']}/"
         cfg = {
             "previa": True, "nome": o["nome"], "titulo": o["titulo"], "slogan": o["slogan"], "cidade": lote["cidade"],
@@ -73,7 +78,7 @@ def main():
         }
         (pasta / "index.html").write_text(troca_config(SITE, cfg))
         lcfg = {
-            "previa": True, "nome": o["nome"], "descricao": o["bio"], "cor": o["cor"], "logo": o.get("logo", ""), "capa": o.get("fotoCapa", ""),
+            "previa": True, "nome": o["nome"], "descricao": o["bio"], "cor": o["cor"], "logo": ("../" + o["logo"]) if o.get("logo") else "", "capa": ("../" + o["fotoCapa"]) if o.get("fotoCapa") else "",
             "whatsapp": o["whatsapp"], "mensagemWhats": "Olá! Vim pelo Instagram e gostaria de um orçamento.",
             "horarios": o["horarios"], "destaque": None,
             "links": [
