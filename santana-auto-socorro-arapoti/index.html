@@ -178,7 +178,7 @@ header.fixo{position:fixed;background:rgba(243,240,234,.94);backdrop-filter:blur
 .selos small{font-size:.8rem;color:rgba(243,240,234,.55)}
 
 /* animação: gota de óleo */
-.anim{width:210px;height:322px;color:#F3F0EA}
+.anim{width:236px;height:300px;color:#F3F0EA;overflow:visible}
 .anim .bico{fill:none;stroke:rgba(243,240,234,.6);stroke-width:2.2;stroke-linecap:round}
 .gota{fill:var(--c);transform-box:fill-box;transform-origin:50% 0;animation:cai 3.2s cubic-bezier(.55,0,1,.45) infinite}
 @keyframes cai{
@@ -305,7 +305,7 @@ body.previa .flut{bottom:68px}
   .hero-in{grid-template-columns:1fr}
   .hero-lado{flex-direction:row-reverse;justify-content:space-between;align-items:flex-end;gap:16px}
   .selos{justify-content:flex-start;width:auto;flex:1}.selos div{text-align:left}
-  .anim{width:84px;height:129px}
+  .anim{width:96px;height:122px}
   .topo-sec,.contato,.final .wrap{grid-template-columns:1fr}
   .topo-sec p{justify-self:start}
   .item{grid-template-columns:40px 1fr 36px}
@@ -408,12 +408,63 @@ const SV = {
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>'
 };
 const ANIM = {
-  oleo: `<svg class="anim" viewBox="0 0 150 230" aria-hidden="true">
-    <path class="bico" d="M45 2v14c0 6 4 10 10 10h20c4 0 6 3 6 6v6"/><path class="bico" d="M75 38h12"/>
-    <path class="gota" d="M81 40c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z"/>
-    <ellipse class="poca" cx="81" cy="206" rx="18" ry="3.5"/>
-    <ellipse class="onda" cx="81" cy="206" rx="16" ry="3"/><ellipse class="onda b" cx="81" cy="206" rx="16" ry="3"/>
-    <path d="M30 206h102" stroke="rgba(243,240,234,.18)" stroke-width="1"/></svg>`,
+  oleo: `<svg class="anim" viewBox="0 0 260 330" aria-hidden="true">
+    <defs>
+      <linearGradient id="oleoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5C04A"/><stop offset="1" stop-color="#C98512"/></linearGradient>
+      <linearGradient id="somb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    </defs>
+    <line x1="18" y1="302" x2="242" y2="302" stroke="rgba(243,240,234,.16)" stroke-width="1"/>
+    <!-- poça -->
+    <ellipse cx="72" cy="302" rx="0" ry="0" fill="url(#oleoG)" opacity=".95">
+      <animate attributeName="rx" dur="5s" repeatCount="indefinite" values="0;0;36;38;38" keyTimes="0;.3;.72;.9;1"/>
+      <animate attributeName="ry" dur="5s" repeatCount="indefinite" values="0;0;6;6.5;6.5" keyTimes="0;.3;.72;.9;1"/>
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values=".95;.95;.95;0;0" keyTimes="0;.3;.86;.98;1"/>
+    </ellipse>
+    <ellipse cx="66" cy="300" rx="0" ry="1.6" fill="#fff" opacity=".35">
+      <animate attributeName="rx" dur="5s" repeatCount="indefinite" values="0;0;14;14;0" keyTimes="0;.34;.72;.86;.98"/>
+    </ellipse>
+    <!-- respingos e ondas durante o despejo -->
+    <g opacity="0">
+      <animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.29;.31;.7;.73;1"/>
+      <ellipse cx="72" cy="302" rx="10" ry="2" fill="none" stroke="#F5C04A" stroke-width="1.4">
+        <animate attributeName="rx" dur=".9s" repeatCount="indefinite" values="6;30"/><animate attributeName="ry" dur=".9s" repeatCount="indefinite" values="1.2;5"/>
+        <animate attributeName="opacity" dur=".9s" repeatCount="indefinite" values=".9;0"/>
+      </ellipse>
+      <circle cx="64" cy="298" r="2.2" fill="#F5C04A"><animate attributeName="cy" dur=".55s" repeatCount="indefinite" values="298;286;298"/><animate attributeName="cx" dur=".55s" repeatCount="indefinite" values="68;58;54"/></circle>
+      <circle cx="80" cy="298" r="1.8" fill="#F5C04A"><animate attributeName="cy" dur=".7s" begin=".2s" repeatCount="indefinite" values="298;288;298"/><animate attributeName="cx" dur=".7s" begin=".2s" repeatCount="indefinite" values="76;86;90"/></circle>
+    </g>
+    <!-- fio de óleo -->
+    <path d="M80 156 C 76 196, 72 246, 72 300" fill="none" stroke="url(#oleoG)" stroke-width="7" stroke-linecap="round" stroke-dasharray="160" stroke-dashoffset="160">
+      <animate attributeName="stroke-dashoffset" dur="5s" repeatCount="indefinite" values="160;160;0;0;-160;-160" keyTimes="0;.21;.3;.7;.78;1"/>
+      <animate attributeName="stroke-width" dur=".6s" repeatCount="indefinite" values="7;5.6;7"/>
+    </path>
+    <!-- última gota -->
+    <circle cx="79" cy="158" r="0" fill="#E9A92A">
+      <animate attributeName="r" dur="5s" repeatCount="indefinite" values="0;0;4;4;0;0" keyTimes="0;.79;.82;.88;.9;1"/>
+      <animate attributeName="cy" dur="5s" repeatCount="indefinite" values="158;158;160;298;298" keyTimes="0;.82;.84;.9;1" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;.5 0 1 1;0 0 1 1"/>
+    </circle>
+    <!-- galão -->
+    <g transform="translate(78 152)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" dur="5s" repeatCount="indefinite"
+          values="-48;-48;-118;-118;-48;-48" keyTimes="0;.06;.22;.72;.88;1" calcMode="spline"
+          keySplines="0 0 1 1;.6 0 .3 1;0 0 1 1;.6 0 .3 1;0 0 1 1"/>
+        <path d="M34 42 V27 Q34 17 44 17 H58 Q68 17 68 27 V44" fill="none" style="stroke:var(--c)" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M-8 24 V29 Q-8 36 -16 41 Q-24 46 -24 56 V152 Q-24 166 -10 166 H60 Q74 166 74 152 V56 Q74 42 60 42 H26 Q14 42 8 31 V24 Z" style="fill:var(--c)"/>
+        <path d="M-8 24 V29 Q-8 36 -16 41 Q-24 46 -24 56 V152 Q-24 166 -10 166 H60 Q74 166 74 152 V56 Q74 42 60 42 H26 Q14 42 8 31 V24 Z" fill="url(#somb)"/>
+        <rect x="-10" y="11" width="20" height="15" rx="2" fill="#E9E4DA"/>
+        <rect x="-12" y="0" width="24" height="13" rx="3" fill="#24221E"/>
+        <rect x="-12" y="4" width="24" height="2" fill="#3a3732"/>
+        <rect x="-12" y="78" width="74" height="64" rx="7" fill="#F6F3EE"/>
+        <text x="25" y="104" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#151412" letter-spacing=".5">ÓLEO</text>
+        <rect x="2" y="111" width="46" height="1.5" fill="#151412" opacity=".2"/>
+        <text x="25" y="127" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="11" style="fill:var(--c)">5W-30 · 1L</text>
+        <rect x="63" y="58" width="4" height="96" rx="2" fill="#000" opacity=".18"/>
+        <rect x="63" y="96" width="4" height="58" rx="2" fill="#F5C04A" opacity=".85"/>
+        <path d="M-17 60 V140" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>`,
   pneu: `<svg class="anim" viewBox="0 0 150 230" aria-hidden="true"><g class="pneu">
     <circle cx="75" cy="115" r="62" fill="none" stroke="rgba(243,240,234,.75)" stroke-width="14" stroke-dasharray="6 5"/>
     <circle cx="75" cy="115" r="46" fill="none" stroke="rgba(243,240,234,.25)" stroke-width="1.5"/>
@@ -424,7 +475,7 @@ const ANIM = {
 const wa = (msg = C.mensagemWhats) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
 const digitos = C.telefone.replace(/\D/g, ""), tel = "tel:+" + (digitos.startsWith("55") ? digitos : "55" + digitos);
 const rota = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(C.mapa);
-const ini = C.nome.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const ini = (nome => { const g = /^(oficina|mec[aâ]nica|auto|center|centro|do|da|de|dos|das|e|socorro)$/i; const w = nome.replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter(x => x && !g.test(x)); return (w.length ? w : nome.split(/\s+/)).slice(0, 2).map(x => x[0]).join("").toUpperCase(); })(C.nome);
 
 document.documentElement.style.setProperty("--c", C.cor);
 document.title = `${C.nome} · Oficina mecânica em ${C.cidade}`;

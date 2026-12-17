@@ -78,16 +78,13 @@ def main():
         }
         (pasta / "index.html").write_text(troca_config(SITE, cfg))
         lcfg = {
-            "previa": True, "nome": o["nome"], "descricao": o["bio"], "cor": o["cor"], "logo": ("../" + o["logo"]) if o.get("logo") else "", "capa": ("../" + o["fotoCapa"]) if o.get("fotoCapa") else "",
-            "whatsapp": o["whatsapp"], "mensagemWhats": "Olá! Vim pelo Instagram e gostaria de um orçamento.",
-            "horarios": o["horarios"], "destaque": None,
-            "links": [
-                {"titulo": "Pedir orçamento no WhatsApp", "tipo": "whats"},
-                {"titulo": "Site", "sub": "Serviços, horários e endereço", "url": url},
-                {"titulo": "Como chegar", "sub": o["endereco"].split(" - ")[0], "url": "https://www.google.com/maps/dir/?api=1&destination=" + urllib.parse.quote(o["endereco"])},
-                {"titulo": "Ligar", "sub": o["telefone"], "url": "tel:+" + o["whatsapp"]},
-            ],
-            "instagram": o.get("instagram", ""), "creditos": {"texto": "Leonardo Plinta", "url": "https://www.linkedin.com/in/leoplinta/"},
+            "previa": True, "nome": o["nome"], "descricao": o["bio"].replace("\n", " "), "cidade": lote["cidade"], "cor": o["cor"],
+            "logo": ("../" + o["logo"]) if o.get("logo") else "", "capa": ("../" + o["fotoCapa"]) if o.get("fotoCapa") else "",
+            "whatsapp": o["whatsapp"], "telefone": o["telefone"], "endereco": o["endereco"], "site": url,
+            "instagram": o.get("instagram", ""), "linkAvaliar": "", "nota": o.get("nota"), "avaliacoes": o.get("avaliacoes"),
+            "mensagemWhats": "Olá! Vim pelo Instagram e gostaria de um orçamento.", "destaque": None,
+            "servicos": [s["titulo"] for s in o["servicos"]], "horarios": o["horarios"], "links": [],
+            "creditos": {"texto": "Leonardo Plinta", "url": "https://www.linkedin.com/in/leoplinta/"},
         }
         (pasta / "links" / "index.html").write_text(troca_config(LINKS, lcfg))
         o["_url"] = url

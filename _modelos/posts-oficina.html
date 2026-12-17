@@ -133,7 +133,7 @@ function cabe(t, peso, maxW, maxL, ini, min) { let s = ini; while (s > min) { x.
 function track(t, px, py, sp) { let cx = px; for (const ch of t) { x.fillText(ch, cx, py); cx += x.measureText(ch).width + sp; } }
 function claro(hex) { const n = parseInt(hex.slice(1), 16); return (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) > 160; }
 function capa(img, px, py, w, h, r) { x.save(); rr(px, py, w, h, r); x.clip(); const s = Math.max(w / img.width, h / img.height); x.drawImage(img, px + (w - img.width * s) / 2, py + (h - img.height * s) / 2, img.width * s, img.height * s); x.restore(); }
-function iniciais() { return MARCA.nome.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join("").toUpperCase(); }
+function iniciais() { return (nome => { const g = /^(oficina|mec[aâ]nica|auto|center|centro|do|da|de|dos|das|e|socorro)$/i; const w = nome.replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter(x => x && !g.test(x)); return (w.length ? w : nome.split(/\s+/)).slice(0, 2).map(x => x[0]).join("").toUpperCase(); })(MARCA.nome); }
 
 function fundo(cor) {
   x.fillStyle = cor; x.fillRect(0, 0, W, H);
