@@ -102,7 +102,7 @@ def main():
             "instagram": o.get("instagram", ""), "desde": o.get("desde"), "nota": o.get("nota"), "avaliacoes": o.get("avaliacoes"),
             "linkAvaliar": "", "mensagemWhats": "Olá! Vi o site de vocês e gostaria de um orçamento.",
             "animacao": o.get("animacao", "oleo"), "horarios": o["horarios"], "servicos": o["servicos"],
-            "diferenciais": o["diferenciais"], "siteHoje": o.get("siteHoje", "Sem site"), "categoria": o.get("categoria", "Oficina mecânica"),
+            "diferenciais": o["diferenciais"], "siteHoje": o.get("siteHoje", "Sem site"), "hojeExtra": o.get("hojeExtra", []), "categoria": o.get("categoria", "Oficina mecânica"),
             "postsPrevia": [f"posts/{i}.jpg" for i in range(1, 7)], "storiesPrevia": [f"stories/{i}.jpg" for i in range(1, 4)],
             "animacaoTitulo": o.get("animacaoTitulo", "Troca de óleo e filtros"), "animacaoTexto": o.get("animacaoTexto", "Agende pelo WhatsApp"), "fotos": [],
             "depoimentos": o.get("depoimentos", []), "faq": o.get("faq", []),
@@ -153,7 +153,7 @@ document.querySelectorAll("article").forEach(a => {{ const id = "lote:" + a.data
   try {{ c.checked = localStorage.getItem(id) === "1"; }} catch (e) {{}} a.classList.toggle("feito", c.checked);
   c.onchange = () => {{ a.classList.toggle("feito", c.checked); try {{ localStorage.setItem(id, c.checked ? "1" : "0"); }} catch (e) {{}} }}; }});
 </script></body></html>"""
-    (saida / "lote.html").write_text(lote_html)
+    (saida / lote.get("arquivo", "lote.html")).write_text(lote_html)
     print("ok:", [o["slug"] for o in lote["oficinas"]])
 
 if __name__ == "__main__":

@@ -1,0 +1,501 @@
+{
+  "cidade": "Jaguariaíva - PR",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-jaguariaiva.html",
+  "oficinas": [
+    {
+      "slug": "a-auto-mecanica-jaguariaiva",
+      "nome": "A Auto Mecânica",
+      "cor": "#C8501E",
+      "titulo": "Honestidade e solução pro seu carro.",
+      "slogan": "Mecânica para carros em Jaguariaíva, com seriedade e preço justo. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica para carros em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5543996717933",
+      "telefone": "(43) 99671-7933",
+      "endereco": "Altino Martins, Lagoão - Jaguariaíva - PR",
+      "nota": 4.8,
+      "avaliacoes": 53,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Maria Alice Jurachek dos Santos",
+          "quando": "Avaliação no Google",
+          "texto": "Excelentes profissionais! Honestidade e solução do problema do seu veículo."
+        },
+        {
+          "nome": "João Feyh",
+          "quando": "Avaliação no Google",
+          "texto": "A melhor. Sem comentários. Vá e confira. Qualidade e preço justo. Parabéns a todos."
+        },
+        {
+          "nome": "Professora Selma",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento, seriedade, responsabilidade e comprometimento nos serviços executados!"
+        }
+      ],
+      "hojeExtra": [
+        "Endereço no Google sem número"
+      ],
+      "problema": "Nota 4,8 com 53 avaliações, sem site e sem Instagram encontrado. Endereço no Google sem número ('Altino Martins Lagoao').",
+      "conferir": "Endereço incompleto: confirme rua e número. O WhatsApp está registrado no formato antigo (43 9671-7933), mas o link funciona.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Jaguariaíva e vi que a A Auto Mecânica tem 53 avaliações e nota 4,8, com cliente elogiando a honestidade. Mas o perfil ainda está sem site e o endereço aparece sem número, o que atrapalha quem quer chegar.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "jgr-car-jaguariaiva",
+      "nome": "JGR Car",
+      "cor": "#3B3B98",
+      "titulo": "Diagnóstico com scanner completo, direto ao ponto.",
+      "slogan": "Oficina mecânica em Jaguariaíva: preço justo e sem enganação. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica em Jaguariaíva.\nDiagnóstico com scanner completo.",
+      "whatsapp": "5543998732545",
+      "telefone": "(43) 99873-2545",
+      "endereco": "Av. Morretes, 994 - Jaguariaíva - PR",
+      "animacaoTitulo": "Diagnóstico com scanner",
+      "nota": 4.9,
+      "avaliacoes": 22,
+      "horarios": {
+        "seg": [
+          "08:30",
+          "18:00"
+        ],
+        "ter": [
+          "08:30",
+          "18:00"
+        ],
+        "qua": [
+          "08:30",
+          "18:00"
+        ],
+        "qui": [
+          "08:30",
+          "18:00"
+        ],
+        "sex": [
+          "08:30",
+          "18:00"
+        ],
+        "sab": [
+          "08:30",
+          "13:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Diagnóstico com scanner",
+          "texto": "Equipamento completo pra achar o problema de verdade."
+        },
+        {
+          "titulo": "Injeção eletrônica",
+          "texto": "Limpeza, ajuste e reparo."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Scanner completo",
+          "texto": "Diagnóstico eletrônico de verdade, sem chute."
+        },
+        {
+          "titulo": "Sem enganação",
+          "texto": "Vai direto ao ponto, com preço justo."
+        },
+        {
+          "titulo": "Recomendada",
+          "texto": "Clientes chamam de a melhor da região."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Cleófas Fadel",
+          "quando": "Avaliação no Google",
+          "texto": "A melhor oficina mecânica da região. Preço justo e sem enganações. Vai direto ao ponto."
+        },
+        {
+          "nome": "Edson Paulino",
+          "quando": "Avaliação no Google",
+          "texto": "Mecânico excelente! Serviço honesto e preço justo. Está entre os melhores da região."
+        },
+        {
+          "nome": "Lauro Pepi",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente mecânico, super recomendado. Ótimo atendimento! Serviço de qualidade."
+        }
+      ],
+      "problema": "Nota 4,9 com 22 avaliações. Um cliente diz que é o único lugar da cidade com scanner completo. Sem site e sem Instagram encontrado.",
+      "conferir": "Os dados do scanner vêm de uma avaliação de 5 anos atrás: confirme se ainda vale.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Jaguariaíva e vi um cliente da JGR Car dizendo que vocês são os únicos da cidade com scanner completo. Isso é um diferencial enorme, mas quem procura no Google não fica sabendo: não tem site nem Instagram.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "marquinhos-auto-mecanica-jaguariaiva",
+      "nome": "Marquinhos Auto Mecânica",
+      "cor": "#0E7C66",
+      "titulo": "Excelente atendimento e preço justo.",
+      "slogan": "Mecânica para carros no Lagoão, em Jaguariaíva. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica para carros em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5543996860481",
+      "telefone": "(43) 99686-0481",
+      "endereco": "R. Altair Carlos Santana, 149 - Lagoão, Jaguariaíva - PR",
+      "nota": 5.0,
+      "avaliacoes": 12,
+      "horarios": {
+        "seg": [
+          "08:30",
+          "18:30"
+        ],
+        "ter": [
+          "08:30",
+          "18:30"
+        ],
+        "qua": [
+          "08:30",
+          "18:30"
+        ],
+        "qui": [
+          "08:30",
+          "18:30"
+        ],
+        "sex": [
+          "08:30",
+          "18:30"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Maralyne Nolasco",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento, ótimo serviço. Recomendo a todos, sem dúvidas."
+        },
+        {
+          "nome": "Priscila Miranda",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente profissional e preço justo. Recomendo com certeza."
+        },
+        {
+          "nome": "Vera Farias de Miranda",
+          "quando": "Avaliação no Google",
+          "texto": "Serviço de qualidade! Recomendo 100%."
+        }
+      ],
+      "problema": "Nota 5,0 com 12 avaliações, sem site e sem Instagram encontrado. WhatsApp validado.",
+      "conferir": "Lista de serviços é genérica de oficina.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Jaguariaíva e vi que a Marquinhos Auto Mecânica só tem nota 5 no Google, todo mundo recomendando. Mas não encontrei site nem Instagram de vocês pra quem ainda não conhece.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "autokar-jaguariaiva",
+      "nome": "AutoKar",
+      "cor": "#C9A400",
+      "instagram": "autokar1130",
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/autokar_logo.png",
+      "titulo": "Mecânicos profissionais e ótimos preços.",
+      "slogan": "Oficina mecânica no Jardim Matarazzo, em Jaguariaíva. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica AutoKar em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5543998223403",
+      "telefone": "(43) 99822-3403",
+      "endereco": "R. José Adacheski, 526 - Jardim Matarazzo, Jaguariaíva - PR",
+      "nota": 5.0,
+      "avaliacoes": 10,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Moacir de Paula Santos",
+          "quando": "Avaliação no Google",
+          "texto": "Mecânicos profissionais com excelente atendimento e ótimos preços."
+        }
+      ],
+      "siteHoje": "O Google leva pro Instagram, sem site",
+      "problema": "Instagram ativo (@autokar1130, 877 seguidores, 156 posts, perfil no nome do Kayque Martins Silva), logo forte. O site no Google é o Insta. Nota 5,0 com 10 avaliações. WhatsApp: conta comercial.",
+      "conferir": "Logo veio do Instagram. O perfil do Insta está no nome pessoal (Kayque).",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi o Instagram da AutoKar, com a logo e os serviços, muito bacana. Mas no Google o link de site de vocês leva direto pro Instagram, e quem procura oficina em Jaguariaíva não acha um site com serviços, horário e mapa.\n\nMontei uma prévia de como poderia ficar o site de vocês, com a logo da AutoKar: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "mw-auto-center-jaguariaiva",
+      "nome": "MW Auto Center",
+      "cor": "#C62828",
+      "instagram": "mw.autocenter",
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/mw_logo.png",
+      "titulo": "Pneus, alinhamento e balanceamento com qualidade.",
+      "slogan": "Auto center em Jaguariaíva, com transparência e profissionalismo. Orçamento pelo WhatsApp.",
+      "bio": "Auto center em Jaguariaíva.\nPneus, alinhamento e balanceamento.",
+      "whatsapp": "5543998731162",
+      "telefone": "(43) 99873-1162",
+      "endereco": "R. José Carrer, 70 - Jaguariaíva - PR",
+      "categoria": "Auto center",
+      "animacao": "pneu",
+      "animacaoTitulo": "Alinhamento e balanceamento",
+      "horarios": {
+        "seg": [
+          "08:00",
+          "19:00"
+        ],
+        "ter": [
+          "08:00",
+          "19:00"
+        ],
+        "qua": [
+          "08:00",
+          "19:00"
+        ],
+        "qui": [
+          "08:00",
+          "19:00"
+        ],
+        "sex": [
+          "08:00",
+          "19:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Montagem de pneu",
+          "texto": "Pneus novos montados com cuidado."
+        },
+        {
+          "titulo": "Alinhamento",
+          "texto": "Carro firme e pneu durando mais."
+        },
+        {
+          "titulo": "Balanceamento",
+          "texto": "Fim da vibração no volante."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Transparência",
+          "texto": "Você sabe o que vai ser feito e quanto custa."
+        },
+        {
+          "titulo": "Até 19h",
+          "texto": "Horário estendido de segunda a sexta."
+        },
+        {
+          "titulo": "Pneus e mais",
+          "texto": "Montagem, alinhamento, balanceamento e mecânica."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Bruno Covalski",
+          "quando": "Avaliação no Google",
+          "texto": "Transparência e profissionalismo."
+        },
+        {
+          "nome": "Luiz Brodowski",
+          "quando": "Avaliação no Google",
+          "texto": "Serviço padrão de qualidade e atendimento!"
+        },
+        {
+          "nome": "Igo Albert Borges Matucheski",
+          "quando": "Avaliação no Google",
+          "texto": "Melhor autocenter da cidade."
+        }
+      ],
+      "problema": "Instagram muito ativo (@mw.autocenter, 1.116 posts, 1.072 seguidores), mas no Google a nota é 3,5 com 11 avaliações e não tem site.",
+      "conferir": "Nota 3,5 escondida no site. Na conversa, fale do Google com cuidado: o foco é conseguir mais avaliações de quem já é cliente.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi o Instagram da MW Auto Center, com mais de mil posts, trabalho que não acaba mais. Só que no Google isso não aparece: não tem site e tem poucas avaliações, e é lá que muita gente decide onde levar o carro.\n\nMontei uma prévia de como poderia ficar o site de vocês, com a logo da MW: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

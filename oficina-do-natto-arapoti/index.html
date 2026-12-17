@@ -101,6 +101,7 @@ const CONFIG = {
     }
   ],
   "siteHoje": "Sem site",
+  "hojeExtra": [],
   "categoria": "Oficina mecânica",
   "postsPrevia": [
     "posts/1.jpg",
@@ -443,6 +444,10 @@ footer{background:var(--dark);color:rgba(243,240,234,.45);font-size:.85rem;borde
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:#F3F0EA}
 
+.hero-logo{width:112px;height:112px;border-radius:26px;background:#fff;padding:6px;margin-bottom:26px;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);overflow:hidden}
+.hero-logo img{width:100%;height:100%;object-fit:contain;border-radius:20px}
+.hero-logo.largo{width:auto;height:96px;max-width:300px}
+@media (max-width:560px){.hero-logo{width:84px;height:84px;border-radius:20px}.hero-logo.largo{height:72px}}
 /* card da animação no topo */
 .anim-card{position:relative;display:block;width:300px;border-radius:24px;padding:16px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);overflow:hidden;color:#F3F0EA;transition:transform .3s,border-color .3s}
 .anim-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
@@ -571,6 +576,7 @@ body.previa .flut{bottom:68px}
   <div class="hero-foto" id="foto"></div><div class="hero-grao"></div>
   <div class="wrap hero-in">
     <div>
+      <div class="hero-logo" id="heroLogo" hidden></div>
       <div class="aberto" id="aberto"><i></i><span id="abertoTx"></span></div>
       <h1 id="h1"></h1>
       <p id="lead"></p>
@@ -768,6 +774,7 @@ $("navTel").href = tel; $("navTel").textContent = C.telefone;
 if (C.fotoCapa) $("foto").style.backgroundImage = `url("${C.fotoCapa}")`;
 requestAnimationFrame(() => $("hero").classList.add("ok"));
 $("h1").textContent = C.titulo;
+if (C.logo) { const li = new Image(); li.onload = () => { const hl = $("heroLogo"); hl.hidden = false; if (li.naturalWidth / li.naturalHeight > 1.4) hl.classList.add("largo"); hl.innerHTML = `<img src="${esc(C.logo)}" alt="${esc(C.nome)}">`; }; li.src = C.logo; }
 $("lead").textContent = C.slogan;
 $("heroWa").href = wa(); $("heroWa").innerHTML = SV.wa + "Pedir orçamento";
 $("heroRota").href = rota; $("heroRota").innerHTML = SV.pin + "Como chegar";
@@ -935,10 +942,11 @@ if (C.previa) {
   <div class="g-dir"><div class="g-fotos">${fotosG.slice(0, 3).map((f, i) => `<div style="background-image:url('${esc(f)}')" class="${i === 2 ? "mais" : ""}">${i === 2 ? "<span>+ fotos</span>" : ""}</div>`).join("")}</div>
     <div class="g-selo">✓ <b>Perfil completo</b> · fotos, horário e site</div></div>`;
   const hojeL = [
+    ...(C.hojeExtra || []).map(esc),
     esc(C.siteHoje || "Sem site"),
     C.logo ? "Logo existe, mas não aparece num site" : "Sem logo",
     C.instagram ? "Instagram sem ligação com o Google e o site" : "Não encontramos Instagram",
-    C.nota ? `${String(C.nota).replace(".", ",")} de nota com ${C.avaliacoes} avaliaç${C.avaliacoes === 1 ? "ão" : "ões"}` : "Quase nenhuma avaliação no Google",
+    ...(!C.nota ? ["Quase nenhuma avaliação no Google"] : (C.nota < 4.5 || C.avaliacoes < 10) ? [`Só ${C.avaliacoes} avaliaç${C.avaliacoes === 1 ? "ão" : "ões"} no Google`] : []),
     totalF ? "Poucas fotos no perfil do Google" : "Perfil do Google sem fotos próprias"];
   const comL = ["Site profissional, com WhatsApp em cada serviço", C.logo ? "Logo de vocês em tudo: site, Insta e posts" : "Logo criada pra oficina", "Instagram cuidado: story todo dia de manhã e 2 posts por semana",
     "QR code no balcão pra cliente satisfeito avaliar", "Perfil do Google completo: fotos, horário, serviços e site"];

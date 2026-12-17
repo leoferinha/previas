@@ -1,0 +1,532 @@
+{
+  "cidade": "Itapeva - SP",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-itapeva.html",
+  "oficinas": [
+    {
+      "slug": "daniel-auto-mecanica-itapeva",
+      "nome": "Daniel Auto Mecânica",
+      "cor": "#C99A0E",
+      "instagram": "danielautomecanica",
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/daniel_logo.png",
+      "titulo": "Motor, câmbio e suspensão em boas mãos.",
+      "slogan": "Oficina automotiva em Itapeva, dentro do orçamento combinado. Orçamento pelo WhatsApp.",
+      "bio": "Oficina automotiva em Itapeva.\nMotor, câmbio, rastreador e suspensão.",
+      "whatsapp": "5515996820245",
+      "telefone": "(15) 99682-0245",
+      "endereco": "Vila dos Comerciários, Itapeva - SP",
+      "nota": 4.9,
+      "avaliacoes": 42,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "19:00"
+        ],
+        "ter": [
+          "08:00",
+          "19:00"
+        ],
+        "qua": [
+          "08:00",
+          "19:00"
+        ],
+        "qui": [
+          "08:00",
+          "19:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo do motor."
+        },
+        {
+          "titulo": "Câmbio",
+          "texto": "Manutenção e reparo de câmbio."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Rastreador",
+          "texto": "Instalação de rastreador no seu veículo."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Jurandyr Moura",
+          "quando": "Avaliação no Google",
+          "texto": "Gostei do trabalho feito, ficou dentro do orçamento combinado, recomendo."
+        },
+        {
+          "nome": "Miguel Ferreira",
+          "quando": "Avaliação no Google",
+          "texto": "Muito bom. Ótimo atendimento. Muitos capacitados no serviço."
+        },
+        {
+          "nome": "Pésca Gil",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente lugar, todos competentes no que fazem."
+        }
+      ],
+      "siteHoje": "O Google leva pro Instagram, sem site",
+      "hojeExtra": [
+        "Endereço no Google sem rua nem número"
+      ],
+      "problema": "Nota 4,9 com 42 avaliações. O 'site' no Google é o Instagram, e o endereço aparece só como 'Vila dos Comerciários', sem rua. WhatsApp: conta comercial.",
+      "conferir": "Endereço sem rua: pergunte o endereço completo. Logo veio do Instagram.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itapeva e vi que a Daniel Auto Mecânica tem nota 4,9 com 42 avaliações, muito bom. Mas o Google de vocês leva direto pro Instagram e o endereço aparece sem rua, o que dificulta pra quem quer chegar.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com a logo: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "itacar-center-automotivo-itapeva",
+      "nome": "Itacar Center Automotivo",
+      "cor": "#1E5AA8",
+      "titulo": "Trabalho impecável e preço justo, no centro de Itapeva.",
+      "slogan": "Centro automotivo com atendimento de amigo. Orçamento pelo WhatsApp.",
+      "bio": "Centro automotivo no centro de Itapeva.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515997553809",
+      "telefone": "(15) 99755-3809",
+      "endereco": "Centro, Itapeva - SP",
+      "nota": 4.8,
+      "avaliacoes": 19,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Hamilton Antonio Gianfratti",
+          "quando": "Avaliação no Google",
+          "texto": "Sou cliente há muitos e sempre contei com a amizade e atenção do proprietário Fran e de toda a sua competente equipe de profissionais. Recomendo."
+        },
+        {
+          "nome": "Letícia Abreu",
+          "quando": "Avaliação no Google",
+          "texto": "Ótimo atendimento. Trabalho impecável. Serviço de qualidade."
+        },
+        {
+          "nome": "David Moreira da Silva Junior",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento excelente e preço justo."
+        }
+      ],
+      "hojeExtra": [
+        "No Google, o endereço aparece como 'Zap (15 - 92006.3711' no lugar da rua"
+      ],
+      "problema": "O endereço no Google está escrito 'Zap (15 - 92006.3711 - Centro'. O mesmo texto aparece no endereço de outra oficina da cidade (Teixeira), então parece que alguém editou os dois perfis.",
+      "conferir": "Não sei se o 92006-3711 é deles. Não consegui validar esse número. Use o 99755-3809, que é o do Google e está validado. Dono citado nas avaliações: Fran.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itapeva e reparei numa coisa estranha no Google da Itacar: no lugar do endereço aparece 'Zap (15 - 92006.3711', sem a rua. Quem tenta chegar pelo mapa se perde. E isso aparece também no perfil de outra oficina da cidade, então vale conferir se foi vocês que colocaram.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "chevrocar-auto-center-itapeva",
+      "nome": "Chevrocar Auto Center",
+      "cor": "#1238A6",
+      "instagram": "chevrocarautocenter",
+      "desde": 2011,
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/chevrocar_logo.png",
+      "titulo": "O maior auto center da região.",
+      "slogan": "Estrutura completa pra cuidar do seu veículo, desde 2011. Agende pelo WhatsApp.",
+      "bio": "O maior auto center da região, desde 2011.\nAgende pelo WhatsApp.",
+      "whatsapp": "5515996393314",
+      "telefone": "(15) 99639-3314",
+      "endereco": "Av. Paulina de Morais, 1191 - Jardim Maringá, Itapeva - SP",
+      "categoria": "Auto center",
+      "nota": 4.5,
+      "avaliacoes": 158,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Estrutura completa pra cuidar do seu veículo."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Discos e pastilhas, com qualidade e preço justo."
+        },
+        {
+          "titulo": "Alinhamento e balanceamento",
+          "texto": "Carro firme na estrada e pneus durando mais."
+        },
+        {
+          "titulo": "Injeção eletrônica",
+          "texto": "Diagnóstico com scanner."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Desde 2011",
+          "texto": "Mais de uma década cuidando dos carros de Itapeva."
+        },
+        {
+          "titulo": "Estrutura completa",
+          "texto": "O maior auto center da região."
+        },
+        {
+          "titulo": "158 avaliações",
+          "texto": "Clientes de verdade recomendando no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Ana Daniela Porcel",
+          "quando": "Avaliação no Google",
+          "texto": "Meu carro estragou na estrada em pleno sábado e o Ricardo e o Leandro foram extremamente prestativos e honestos sobre a situação e os valores."
+        },
+        {
+          "nome": "ZInho Zinho",
+          "quando": "Avaliação no Google",
+          "texto": "Fui muito bem atendido na Chevrocar. Realizei a troca dos discos e pastilhas de freio e o serviço foi executado com qualidade e profissionalismo."
+        }
+      ],
+      "siteHoje": "O Google leva pro Instagram, sem site com agendamento",
+      "problema": "Instagram forte (2.135 seguidores, 370 posts, 'o maior auto center da região'), 158 avaliações, mas o site no Google é só o Instagram. WhatsApp: conta comercial 'Chevrocar Auto Center'.",
+      "conferir": "Negócio maior: foque no site e no agendamento, não no pacote de Instagram. Na bio do Insta tem outro WhatsApp (15 99715-4650).",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi o Instagram da Chevrocar, muito bem cuidado, e as 158 avaliações no Google. Pro tamanho de vocês, só faltou uma coisa: um site de verdade. Hoje o Google leva direto pro Instagram, e quem quer ver serviços, horário ou agendar precisa ficar rolando o feed.\n\nMontei uma prévia de como poderia ficar o site da Chevrocar: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "oficina-teixeira-itapeva",
+      "nome": "Oficina Mecânica Teixeira",
+      "cor": "#5B6B2E",
+      "titulo": "De carro a trator: todo tipo de veículo.",
+      "slogan": "Oficina mecânica em Itapeva, com pontualidade e preço justo. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica em Itapeva.\nCarros, vans, tratores e pesados.",
+      "whatsapp": "5515996470994",
+      "telefone": "(15) 99647-0994",
+      "endereco": "Parque Cimentolândia, Itapeva - SP",
+      "nicho": "diesel",
+      "animacaoTitulo": "Leves e pesados",
+      "animacaoTexto": "Agende pelo WhatsApp",
+      "nota": 4.6,
+      "avaliacoes": 36,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:30"
+        ],
+        "ter": [
+          "08:00",
+          "18:30"
+        ],
+        "qua": [
+          "08:00",
+          "18:30"
+        ],
+        "qui": [
+          "08:00",
+          "18:30"
+        ],
+        "sex": [
+          "08:00",
+          "18:30"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Veículos leves",
+          "texto": "Carros e utilitários."
+        },
+        {
+          "titulo": "Vans e utilitários",
+          "texto": "Manutenção de vans e furgões."
+        },
+        {
+          "titulo": "Tratores e pesados",
+          "texto": "Mecânica pra máquina e veículo pesado."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Luis C. Milhoratti",
+          "quando": "Avaliação no Google",
+          "texto": "O pessoal lá é incrível, e estão investindo ainda mais na estrutura pra entregar mais qualidade! Trabalham com todo tipo de veículo: vans, tratores, carros."
+        },
+        {
+          "nome": "Karolyne Paes",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento excelente, pontualidade e preço justo! #recomendo"
+        },
+        {
+          "nome": "Valdevino Silva",
+          "quando": "Avaliação no Google",
+          "texto": "Fui muito bem atendido, muito obrigado e Deus abençoe."
+        }
+      ],
+      "hojeExtra": [
+        "No Google, o endereço aparece como 'Zap (15 - 92006.3711' no lugar da rua"
+      ],
+      "problema": "Mesmo caso da Itacar: endereço no Google com 'Zap (15 - 92006.3711' no lugar da rua. Nota 4,6 com 36 avaliações, sem site.",
+      "conferir": "Talvez o Instagram seja o @mecanicateixeira ('Veículos leves & pesados', 824 seguidores), mas não mostra cidade: não usei. O 92006-3711 não foi validado.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itapeva e reparei que no Google da Oficina Teixeira o endereço aparece como 'Zap (15 - 92006.3711', sem a rua. Quem tenta chegar pelo mapa não acha. E o mesmo texto aparece no perfil de outra oficina da cidade, então vale conferir se foi vocês que colocaram.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "nazare-auto-mecanica-itapeva",
+      "nome": "Nazaré Auto Mecânica",
+      "cor": "#2D4B8E",
+      "titulo": "O melhor mecânico da cidade. Quem conhece, sabe.",
+      "slogan": "Oficina mecânica na Vila Aparecida, com preço justo. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica em Itapeva.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515996777014",
+      "telefone": "(15) 99677-7014",
+      "endereco": "R. Tatuí, 54 - Vila Aparecida, Itapeva - SP",
+      "nota": 4.9,
+      "avaliacoes": 14,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "13:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Jesse Gomes Diniz",
+          "quando": "Avaliação no Google",
+          "texto": "O melhor mecânico da cidade... cara nota 10, quem conhece sabe."
+        },
+        {
+          "nome": "Fernando Nunes",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente atendimento e preço justo!"
+        },
+        {
+          "nome": "Jerry Canho",
+          "quando": "Avaliação no Google",
+          "texto": "Excelente oficina mecânica, recomendo."
+        }
+      ],
+      "problema": "Nota 4,9 com 14 avaliações ('o melhor mecânico da cidade'), sem site e sem Instagram encontrado. WhatsApp validado.",
+      "conferir": "Lista de serviços é genérica de oficina.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itapeva e vi que um cliente chama a Nazaré de 'o melhor mecânico da cidade, quem conhece sabe'. Só que quem ainda não conhece não acha site nem Instagram de vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}

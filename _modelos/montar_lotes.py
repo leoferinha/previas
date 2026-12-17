@@ -1,0 +1,218 @@
+"""Monta os JSON dos lotes de Itararé, Itapeva e Jaguariaíva a partir da coleta."""
+import json
+
+BASE = "https://leoferinha.github.io/previas"
+A = "/home/claude/assets/"
+
+def H(semana, sab=None, dom=None):
+    d = {k: semana for k in ("seg", "ter", "qua", "qui", "sex")}
+    d["sab"] = sab; d["dom"] = dom
+    return d
+
+ALMOCO = lambda a, b: [a, "11:30", "13:00", b]
+
+SVC_GERAL = [
+    {"titulo": "Revisão completa", "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."},
+    {"titulo": "Troca de óleo e filtros", "texto": "Óleo certo pro seu motor, na hora."},
+    {"titulo": "Freios", "texto": "Pastilhas, discos e fluido."},
+    {"titulo": "Suspensão", "texto": "Amortecedores, buchas e terminais."},
+    {"titulo": "Motor", "texto": "Diagnóstico e reparo, do básico ao retífica."},
+    {"titulo": "Embreagem", "texto": "Troca e regulagem."},
+]
+def svc(*primeiros):
+    lista = list(primeiros) + [s for s in SVC_GERAL if s["titulo"] not in [p["titulo"] for p in primeiros]]
+    return lista[:6]
+
+DIF = [
+    {"titulo": "Orçamento antes", "texto": "Você sabe o valor antes de qualquer serviço."},
+    {"titulo": "Atendimento direto", "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."},
+    {"titulo": "Bem avaliada", "texto": "Clientes da cidade recomendam no Google."},
+]
+
+def msg(abertura, link_txt="Montei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes"):
+    return f"Oi, tudo bem? Aqui é o Leonardo. {abertura}\n\n{link_txt}: {{link}}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+
+def dep(*l):
+    return [{"nome": n, "quando": q, "texto": t} for n, q, t in l]
+
+lotes = {}
+
+lotes["itarare"] = {"cidade": "Itararé - SP", "data": "18/12/2026", "base": BASE, "arquivo": "lote-itarare.html", "oficinas": [
+  {"slug": "mc-mecanica-correia-itarare", "nome": "M C Mecânica Correia", "cor": "#1F6F8B",
+   "titulo": "Mecânica leve e pesada, com diagnóstico preciso.", "slogan": "Mecânica de confiança no centro de Itararé. Orçamento pelo WhatsApp e preço justo.",
+   "bio": "Mecânica leve e pesada no centro de Itararé.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515981124591", "telefone": "(15) 98112-4591", "endereco": "R. Treze de Maio, 601 - Centro, Itararé - SP",
+   "nota": 4.9, "avaliacoes": 23, "horarios": H(["08:00", "18:00"], ["08:00", "13:00"]),
+   "servicos": svc({"titulo": "Mecânica leve", "texto": "Carros e utilitários, da revisão ao reparo."}, {"titulo": "Mecânica pesada", "texto": "Caminhões e veículos de carga."}, {"titulo": "Diagnóstico", "texto": "Achar a causa do problema com rapidez e precisão."}),
+   "diferenciais": DIF, "depoimentos": dep(["Natan Mendes", "Avaliação no Google", "O melhor mecânico da cidade, 5 estrelas é pouco para esse profissional!"], ["Robson Masselli", "Avaliação no Google", "Atendimento muito bom, profissional excelente. Preço bom também. Parabéns."], ["Vagner Scheidt", "Avaliação no Google", "Muito bom profissional, somos parceiros de longa data, mão de obra de respeito, valor justo."]),
+   "problema": "Nota 4,9 com 23 avaliações (clientes chamam de 'o melhor mecânico da cidade'), mas sem site e sem Instagram encontrado. WhatsApp validado: conta comercial.",
+   "conferir": "Achei um @mecanica_correia no Instagram, mas é de São Jorge d'Oeste-PR, não é deles. Foto do WhatsApp é uma Kombi, não logo: ofereça criar a logo.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itararé e vi que a M C Mecânica Correia tem nota 4,9 no Google, com cliente dizendo que é o melhor mecânico da cidade. Mas quem procura não acha site nem Instagram de vocês.")},
+  {"slug": "ge-auto-mecanica-itarare", "nome": "G.E Auto Mecânica", "cor": "#2E6B4F",
+   "titulo": "Serviço de qualidade pro seu carro, em Itararé.", "slogan": "Mecânica para carros com experiência e confiança. Orçamento pelo WhatsApp.",
+   "bio": "Mecânica para carros em Itararé.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515998593532", "telefone": "(15) 99859-3532", "endereco": "Rua 07 de Setembro, 2008 - Vila Beca, Itararé - SP",
+   "nota": 5.0, "avaliacoes": 8, "horarios": H(["08:00", "18:00"], ["08:00", "12:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Ryan de Oliveira", "Avaliação no Google", "Serviço de alta qualidade, muito bom!"], ["Jonathan Murilo", "Avaliação no Google", "Oficina top, serviço de alta qualidade."]),
+   "problema": "Nota 5,0 com 8 avaliações, sem site. WhatsApp validado: conta comercial (sem foto de perfil).",
+   "conferir": "Existe um @ge_auto_mecanica (730 seguidores), mas não mostra cidade nem telefone: não usei. Pergunte se é deles.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itararé e vi que a G.E Auto Mecânica tem nota 5 no Google, só com elogios. Mas o perfil ainda está sem site e com poucas avaliações, e quem procura acaba indo em quem aparece mais completo.")},
+  {"slug": "lm-garagem-itarare", "nome": "LM Garagem", "cor": "#8A3B12",
+   "titulo": "Os melhores profissionais da região, no centro de Itararé.", "slogan": "Oficina mecânica com serviço de qualidade. Orçamento pelo WhatsApp.",
+   "bio": "Oficina mecânica no centro de Itararé.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515997502685", "telefone": "(15) 99750-2685", "endereco": "R. Treze de Maio, 658 - Centro, Itararé - SP",
+   "nota": 4.9, "avaliacoes": 15, "horarios": H(ALMOCO("08:00", "18:00")),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Fabrício Zambianco", "Avaliação no Google", "Lugar onde os profissionais são ótimos, fazem um serviço excelente, os melhores da região."], ["Larissa Gomes", "Avaliação no Google", "Excelentes profissionais e serviços de qualidade!!"], ["Renan Almeida", "Avaliação no Google", "Bons profissionais. Bom atendimento."]),
+   "problema": "Nota 4,9 com 15 avaliações ('os melhores da região'), sem site e sem Instagram encontrado. WhatsApp validado: conta comercial com foto.",
+   "conferir": "Instagram não confirmado (há @lm_garagem07 e @lm__garage._, mas nenhum mostra Itararé).",
+   "mensagem": msg("Pesquisei oficina mecânica em Itararé e vi que a LM Garagem tem nota 4,9 no Google, com cliente dizendo que vocês são os melhores da região. Mas não encontrei site nem Instagram de vocês.")},
+  {"slug": "latino-auto-center-itarare", "nome": "Latino Auto Center", "cor": "#B7472A",
+   "titulo": "Mão de obra especializada e honesta.", "slogan": "Auto center em Itararé com atendimento atencioso e preço justo. Orçamento pelo WhatsApp.",
+   "bio": "Auto center em Itararé.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515981242137", "telefone": "(15) 98124-2137", "endereco": "R. São Pedro, 2838 - Vila Tonico Adolfo, Itararé - SP",
+   "nota": 5.0, "avaliacoes": 7, "horarios": H(["08:00", "18:00"], ["08:00", "13:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Jefferson Vieira", "Avaliação no Google", "Ótimo atendimento, pessoal atencioso. Mão de obra especializada e honesta! Ótimo preço."]),
+   "problema": "Nota 5,0 com 7 avaliações (uma de 2 semanas atrás elogiando a honestidade), sem site e sem Instagram encontrado. WhatsApp validado.",
+   "conferir": "Lista de serviços é genérica de auto center.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itararé e vi uma avaliação recente da Latino Auto Center elogiando a mão de obra honesta e o preço. Nota 5 no Google, mas sem site nem Instagram pra quem procura conhecer vocês.")},
+  {"slug": "pardal-auto-center-itarare", "nome": "Pardal Auto Center", "cor": "#1D4E9E", "instagram": "pardalcentercar",
+   "logo": "logo.png", "logoArquivo": A + "pardal_logo.png",
+   "titulo": "A oficina que você confia, em Itararé.", "slogan": "O centro automotivo especializado de Itararé. Orçamento pelo WhatsApp.",
+   "bio": "O centro automotivo especializado de Itararé.\nA oficina que você confia!",
+   "whatsapp": "5515997965207", "telefone": "(15) 99796-5207", "endereco": "R. João Mariano Ribas, 1309 - Vila Osório, Itararé - SP",
+   "nota": 5.0, "avaliacoes": 4, "horarios": H(ALMOCO("08:00", "18:00"), ["08:00", "12:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["José Paulo Ribeiro", "Avaliação no Google", "Muito bom, e o atendimento é ótimo."], ["Anderson Rodrigues", "Avaliação no Google", "Uma mecânica de excelência."]),
+   "siteHoje": "Sem site (o Google não leva pro Instagram)",
+   "problema": "Tem Instagram com logo forte (@pardalcentercar, 757 seguidores, mesmo telefone), mas o Google não tem site, nem link pro Insta, e só 4 avaliações.",
+   "conferir": "Logo e slogan 'A oficina que você confia!' vieram do Instagram.",
+   "mensagem": msg("Vi o Instagram da Pardal, com a logo e o slogan 'a oficina que você confia', muito bacana. Mas no Google o perfil de vocês tem só 4 avaliações, sem site e sem link pro Instagram, e quem pesquisa oficina em Itararé não vê nada disso.", "Montei uma prévia de como poderia ficar o site de vocês, com a logo de vocês")},
+]}
+
+lotes["itapeva"] = {"cidade": "Itapeva - SP", "data": "18/12/2026", "base": BASE, "arquivo": "lote-itapeva.html", "oficinas": [
+  {"slug": "daniel-auto-mecanica-itapeva", "nome": "Daniel Auto Mecânica", "cor": "#C99A0E", "instagram": "danielautomecanica",
+   "logo": "logo.png", "logoArquivo": A + "daniel_logo.png",
+   "titulo": "Motor, câmbio e suspensão em boas mãos.", "slogan": "Oficina automotiva em Itapeva, dentro do orçamento combinado. Orçamento pelo WhatsApp.",
+   "bio": "Oficina automotiva em Itapeva.\nMotor, câmbio, rastreador e suspensão.",
+   "whatsapp": "5515996820245", "telefone": "(15) 99682-0245", "endereco": "Vila dos Comerciários, Itapeva - SP",
+   "nota": 4.9, "avaliacoes": 42, "horarios": {"seg": ["08:00", "19:00"], "ter": ["08:00", "19:00"], "qua": ["08:00", "19:00"], "qui": ["08:00", "19:00"], "sex": ["08:00", "18:00"], "sab": None, "dom": None},
+   "servicos": svc({"titulo": "Motor", "texto": "Diagnóstico e reparo do motor."}, {"titulo": "Câmbio", "texto": "Manutenção e reparo de câmbio."}, {"titulo": "Suspensão", "texto": "Amortecedores, buchas e terminais."}, {"titulo": "Rastreador", "texto": "Instalação de rastreador no seu veículo."}),
+   "diferenciais": DIF,
+   "depoimentos": dep(["Jurandyr Moura", "Avaliação no Google", "Gostei do trabalho feito, ficou dentro do orçamento combinado, recomendo."], ["Miguel Ferreira", "Avaliação no Google", "Muito bom. Ótimo atendimento. Muitos capacitados no serviço."], ["Pésca Gil", "Avaliação no Google", "Excelente lugar, todos competentes no que fazem."]),
+   "siteHoje": "O Google leva pro Instagram, sem site", "hojeExtra": ["Endereço no Google sem rua nem número"],
+   "problema": "Nota 4,9 com 42 avaliações. O 'site' no Google é o Instagram, e o endereço aparece só como 'Vila dos Comerciários', sem rua. WhatsApp: conta comercial.",
+   "conferir": "Endereço sem rua: pergunte o endereço completo. Logo veio do Instagram.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itapeva e vi que a Daniel Auto Mecânica tem nota 4,9 com 42 avaliações, muito bom. Mas o Google de vocês leva direto pro Instagram e o endereço aparece sem rua, o que dificulta pra quem quer chegar.", "Montei uma prévia de como poderia ficar o site de vocês, já com a logo")},
+  {"slug": "itacar-center-automotivo-itapeva", "nome": "Itacar Center Automotivo", "cor": "#1E5AA8",
+   "titulo": "Trabalho impecável e preço justo, no centro de Itapeva.", "slogan": "Centro automotivo com atendimento de amigo. Orçamento pelo WhatsApp.",
+   "bio": "Centro automotivo no centro de Itapeva.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515997553809", "telefone": "(15) 99755-3809", "endereco": "Centro, Itapeva - SP",
+   "nota": 4.8, "avaliacoes": 19, "horarios": H(["08:00", "18:00"], ["08:00", "12:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Hamilton Antonio Gianfratti", "Avaliação no Google", "Sou cliente há muitos e sempre contei com a amizade e atenção do proprietário Fran e de toda a sua competente equipe de profissionais. Recomendo."], ["Letícia Abreu", "Avaliação no Google", "Ótimo atendimento. Trabalho impecável. Serviço de qualidade."], ["David Moreira da Silva Junior", "Avaliação no Google", "Atendimento excelente e preço justo."]),
+   "hojeExtra": ["No Google, o endereço aparece como 'Zap (15 - 92006.3711' no lugar da rua"],
+   "problema": "O endereço no Google está escrito 'Zap (15 - 92006.3711 - Centro'. O mesmo texto aparece no endereço de outra oficina da cidade (Teixeira), então parece que alguém editou os dois perfis.",
+   "conferir": "Não sei se o 92006-3711 é deles. Não consegui validar esse número. Use o 99755-3809, que é o do Google e está validado. Dono citado nas avaliações: Fran.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itapeva e reparei numa coisa estranha no Google da Itacar: no lugar do endereço aparece 'Zap (15 - 92006.3711', sem a rua. Quem tenta chegar pelo mapa se perde. E isso aparece também no perfil de outra oficina da cidade, então vale conferir se foi vocês que colocaram.")},
+  {"slug": "chevrocar-auto-center-itapeva", "nome": "Chevrocar Auto Center", "cor": "#1238A6", "instagram": "chevrocarautocenter", "desde": 2011,
+   "logo": "logo.png", "logoArquivo": A + "chevrocar_logo.png",
+   "titulo": "O maior auto center da região.", "slogan": "Estrutura completa pra cuidar do seu veículo, desde 2011. Agende pelo WhatsApp.",
+   "bio": "O maior auto center da região, desde 2011.\nAgende pelo WhatsApp.",
+   "whatsapp": "5515996393314", "telefone": "(15) 99639-3314", "endereco": "Av. Paulina de Morais, 1191 - Jardim Maringá, Itapeva - SP", "categoria": "Auto center",
+   "nota": 4.5, "avaliacoes": 158, "horarios": H(["08:00", "18:00"], ["08:00", "12:00"]),
+   "servicos": svc({"titulo": "Revisão completa", "texto": "Estrutura completa pra cuidar do seu veículo."}, {"titulo": "Freios", "texto": "Discos e pastilhas, com qualidade e preço justo."}, {"titulo": "Alinhamento e balanceamento", "texto": "Carro firme na estrada e pneus durando mais."}, {"titulo": "Injeção eletrônica", "texto": "Diagnóstico com scanner."}),
+   "diferenciais": [{"titulo": "Desde 2011", "texto": "Mais de uma década cuidando dos carros de Itapeva."}, {"titulo": "Estrutura completa", "texto": "O maior auto center da região."}, {"titulo": "158 avaliações", "texto": "Clientes de verdade recomendando no Google."}],
+   "depoimentos": dep(["Ana Daniela Porcel", "Avaliação no Google", "Meu carro estragou na estrada em pleno sábado e o Ricardo e o Leandro foram extremamente prestativos e honestos sobre a situação e os valores."], ["ZInho Zinho", "Avaliação no Google", "Fui muito bem atendido na Chevrocar. Realizei a troca dos discos e pastilhas de freio e o serviço foi executado com qualidade e profissionalismo."]),
+   "siteHoje": "O Google leva pro Instagram, sem site com agendamento",
+   "problema": "Instagram forte (2.135 seguidores, 370 posts, 'o maior auto center da região'), 158 avaliações, mas o site no Google é só o Instagram. WhatsApp: conta comercial 'Chevrocar Auto Center'.",
+   "conferir": "Negócio maior: foque no site e no agendamento, não no pacote de Instagram. Na bio do Insta tem outro WhatsApp (15 99715-4650).",
+   "mensagem": msg("Vi o Instagram da Chevrocar, muito bem cuidado, e as 158 avaliações no Google. Pro tamanho de vocês, só faltou uma coisa: um site de verdade. Hoje o Google leva direto pro Instagram, e quem quer ver serviços, horário ou agendar precisa ficar rolando o feed.", "Montei uma prévia de como poderia ficar o site da Chevrocar")},
+  {"slug": "oficina-teixeira-itapeva", "nome": "Oficina Mecânica Teixeira", "cor": "#5B6B2E",
+   "titulo": "De carro a trator: todo tipo de veículo.", "slogan": "Oficina mecânica em Itapeva, com pontualidade e preço justo. Orçamento pelo WhatsApp.",
+   "bio": "Oficina mecânica em Itapeva.\nCarros, vans, tratores e pesados.",
+   "whatsapp": "5515996470994", "telefone": "(15) 99647-0994", "endereco": "Parque Cimentolândia, Itapeva - SP", "nicho": "diesel", "animacaoTitulo": "Leves e pesados", "animacaoTexto": "Agende pelo WhatsApp",
+   "nota": 4.6, "avaliacoes": 36, "horarios": H(["08:00", "18:30"], ["08:00", "12:00"]),
+   "servicos": svc({"titulo": "Veículos leves", "texto": "Carros e utilitários."}, {"titulo": "Vans e utilitários", "texto": "Manutenção de vans e furgões."}, {"titulo": "Tratores e pesados", "texto": "Mecânica pra máquina e veículo pesado."}),
+   "diferenciais": DIF,
+   "depoimentos": dep(["Luis C. Milhoratti", "Avaliação no Google", "O pessoal lá é incrível, e estão investindo ainda mais na estrutura pra entregar mais qualidade! Trabalham com todo tipo de veículo: vans, tratores, carros."], ["Karolyne Paes", "Avaliação no Google", "Atendimento excelente, pontualidade e preço justo! #recomendo"], ["Valdevino Silva", "Avaliação no Google", "Fui muito bem atendido, muito obrigado e Deus abençoe."]),
+   "hojeExtra": ["No Google, o endereço aparece como 'Zap (15 - 92006.3711' no lugar da rua"],
+   "problema": "Mesmo caso da Itacar: endereço no Google com 'Zap (15 - 92006.3711' no lugar da rua. Nota 4,6 com 36 avaliações, sem site.",
+   "conferir": "Talvez o Instagram seja o @mecanicateixeira ('Veículos leves & pesados', 824 seguidores), mas não mostra cidade: não usei. O 92006-3711 não foi validado.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itapeva e reparei que no Google da Oficina Teixeira o endereço aparece como 'Zap (15 - 92006.3711', sem a rua. Quem tenta chegar pelo mapa não acha. E o mesmo texto aparece no perfil de outra oficina da cidade, então vale conferir se foi vocês que colocaram.")},
+  {"slug": "nazare-auto-mecanica-itapeva", "nome": "Nazaré Auto Mecânica", "cor": "#2D4B8E",
+   "titulo": "O melhor mecânico da cidade. Quem conhece, sabe.", "slogan": "Oficina mecânica na Vila Aparecida, com preço justo. Orçamento pelo WhatsApp.",
+   "bio": "Oficina mecânica em Itapeva.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5515996777014", "telefone": "(15) 99677-7014", "endereco": "R. Tatuí, 54 - Vila Aparecida, Itapeva - SP",
+   "nota": 4.9, "avaliacoes": 14, "horarios": H(ALMOCO("08:00", "18:00"), ["08:00", "13:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Jesse Gomes Diniz", "Avaliação no Google", "O melhor mecânico da cidade... cara nota 10, quem conhece sabe."], ["Fernando Nunes", "Avaliação no Google", "Excelente atendimento e preço justo!"], ["Jerry Canho", "Avaliação no Google", "Excelente oficina mecânica, recomendo."]),
+   "problema": "Nota 4,9 com 14 avaliações ('o melhor mecânico da cidade'), sem site e sem Instagram encontrado. WhatsApp validado.",
+   "conferir": "Lista de serviços é genérica de oficina.",
+   "mensagem": msg("Pesquisei oficina mecânica em Itapeva e vi que um cliente chama a Nazaré de 'o melhor mecânico da cidade, quem conhece sabe'. Só que quem ainda não conhece não acha site nem Instagram de vocês.")},
+]}
+
+lotes["jaguariaiva"] = {"cidade": "Jaguariaíva - PR", "data": "18/12/2026", "base": BASE, "arquivo": "lote-jaguariaiva.html", "oficinas": [
+  {"slug": "a-auto-mecanica-jaguariaiva", "nome": "A Auto Mecânica", "cor": "#C8501E",
+   "titulo": "Honestidade e solução pro seu carro.", "slogan": "Mecânica para carros em Jaguariaíva, com seriedade e preço justo. Orçamento pelo WhatsApp.",
+   "bio": "Mecânica para carros em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5543996717933", "telefone": "(43) 99671-7933", "endereco": "Altino Martins, Lagoão - Jaguariaíva - PR",
+   "nota": 4.8, "avaliacoes": 53, "horarios": H(["08:00", "18:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Maria Alice Jurachek dos Santos", "Avaliação no Google", "Excelentes profissionais! Honestidade e solução do problema do seu veículo."], ["João Feyh", "Avaliação no Google", "A melhor. Sem comentários. Vá e confira. Qualidade e preço justo. Parabéns a todos."], ["Professora Selma", "Avaliação no Google", "Excelente atendimento, seriedade, responsabilidade e comprometimento nos serviços executados!"]),
+   "hojeExtra": ["Endereço no Google sem número"],
+   "problema": "Nota 4,8 com 53 avaliações, sem site e sem Instagram encontrado. Endereço no Google sem número ('Altino Martins Lagoao').",
+   "conferir": "Endereço incompleto: confirme rua e número. O WhatsApp está registrado no formato antigo (43 9671-7933), mas o link funciona.",
+   "mensagem": msg("Pesquisei oficina mecânica em Jaguariaíva e vi que a A Auto Mecânica tem 53 avaliações e nota 4,8, com cliente elogiando a honestidade. Mas o perfil ainda está sem site e o endereço aparece sem número, o que atrapalha quem quer chegar.")},
+  {"slug": "jgr-car-jaguariaiva", "nome": "JGR Car", "cor": "#3B3B98",
+   "titulo": "Diagnóstico com scanner completo, direto ao ponto.", "slogan": "Oficina mecânica em Jaguariaíva: preço justo e sem enganação. Orçamento pelo WhatsApp.",
+   "bio": "Oficina mecânica em Jaguariaíva.\nDiagnóstico com scanner completo.",
+   "whatsapp": "5543998732545", "telefone": "(43) 99873-2545", "endereco": "Av. Morretes, 994 - Jaguariaíva - PR", "animacaoTitulo": "Diagnóstico com scanner",
+   "nota": 4.9, "avaliacoes": 22, "horarios": H(["08:30", "18:00"], ["08:30", "13:00"]),
+   "servicos": svc({"titulo": "Diagnóstico com scanner", "texto": "Equipamento completo pra achar o problema de verdade."}, {"titulo": "Injeção eletrônica", "texto": "Limpeza, ajuste e reparo."}),
+   "diferenciais": [{"titulo": "Scanner completo", "texto": "Diagnóstico eletrônico de verdade, sem chute."}, {"titulo": "Sem enganação", "texto": "Vai direto ao ponto, com preço justo."}, {"titulo": "Recomendada", "texto": "Clientes chamam de a melhor da região."}],
+   "depoimentos": dep(["Cleófas Fadel", "Avaliação no Google", "A melhor oficina mecânica da região. Preço justo e sem enganações. Vai direto ao ponto."], ["Edson Paulino", "Avaliação no Google", "Mecânico excelente! Serviço honesto e preço justo. Está entre os melhores da região."], ["Lauro Pepi", "Avaliação no Google", "Excelente mecânico, super recomendado. Ótimo atendimento! Serviço de qualidade."]),
+   "problema": "Nota 4,9 com 22 avaliações. Um cliente diz que é o único lugar da cidade com scanner completo. Sem site e sem Instagram encontrado.",
+   "conferir": "Os dados do scanner vêm de uma avaliação de 5 anos atrás: confirme se ainda vale.",
+   "mensagem": msg("Pesquisei oficina mecânica em Jaguariaíva e vi um cliente da JGR Car dizendo que vocês são os únicos da cidade com scanner completo. Isso é um diferencial enorme, mas quem procura no Google não fica sabendo: não tem site nem Instagram.")},
+  {"slug": "marquinhos-auto-mecanica-jaguariaiva", "nome": "Marquinhos Auto Mecânica", "cor": "#0E7C66",
+   "titulo": "Excelente atendimento e preço justo.", "slogan": "Mecânica para carros no Lagoão, em Jaguariaíva. Orçamento pelo WhatsApp.",
+   "bio": "Mecânica para carros em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5543996860481", "telefone": "(43) 99686-0481", "endereco": "R. Altair Carlos Santana, 149 - Lagoão, Jaguariaíva - PR",
+   "nota": 5.0, "avaliacoes": 12, "horarios": H(["08:30", "18:30"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Maralyne Nolasco", "Avaliação no Google", "Excelente atendimento, ótimo serviço. Recomendo a todos, sem dúvidas."], ["Priscila Miranda", "Avaliação no Google", "Excelente profissional e preço justo. Recomendo com certeza."], ["Vera Farias de Miranda", "Avaliação no Google", "Serviço de qualidade! Recomendo 100%."]),
+   "problema": "Nota 5,0 com 12 avaliações, sem site e sem Instagram encontrado. WhatsApp validado.",
+   "conferir": "Lista de serviços é genérica de oficina.",
+   "mensagem": msg("Pesquisei oficina mecânica em Jaguariaíva e vi que a Marquinhos Auto Mecânica só tem nota 5 no Google, todo mundo recomendando. Mas não encontrei site nem Instagram de vocês pra quem ainda não conhece.")},
+  {"slug": "autokar-jaguariaiva", "nome": "AutoKar", "cor": "#C9A400", "instagram": "autokar1130",
+   "logo": "logo.png", "logoArquivo": A + "autokar_logo.png",
+   "titulo": "Mecânicos profissionais e ótimos preços.", "slogan": "Oficina mecânica no Jardim Matarazzo, em Jaguariaíva. Orçamento pelo WhatsApp.",
+   "bio": "Oficina mecânica AutoKar em Jaguariaíva.\nOrçamento pelo WhatsApp.",
+   "whatsapp": "5543998223403", "telefone": "(43) 99822-3403", "endereco": "R. José Adacheski, 526 - Jardim Matarazzo, Jaguariaíva - PR",
+   "nota": 5.0, "avaliacoes": 10, "horarios": H(["08:00", "18:00"], ["08:00", "12:00"]),
+   "servicos": svc(), "diferenciais": DIF,
+   "depoimentos": dep(["Moacir de Paula Santos", "Avaliação no Google", "Mecânicos profissionais com excelente atendimento e ótimos preços."]),
+   "siteHoje": "O Google leva pro Instagram, sem site",
+   "problema": "Instagram ativo (@autokar1130, 877 seguidores, 156 posts, perfil no nome do Kayque Martins Silva), logo forte. O site no Google é o Insta. Nota 5,0 com 10 avaliações. WhatsApp: conta comercial.",
+   "conferir": "Logo veio do Instagram. O perfil do Insta está no nome pessoal (Kayque).",
+   "mensagem": msg("Vi o Instagram da AutoKar, com a logo e os serviços, muito bacana. Mas no Google o link de site de vocês leva direto pro Instagram, e quem procura oficina em Jaguariaíva não acha um site com serviços, horário e mapa.", "Montei uma prévia de como poderia ficar o site de vocês, com a logo da AutoKar")},
+  {"slug": "mw-auto-center-jaguariaiva", "nome": "MW Auto Center", "cor": "#C62828", "instagram": "mw.autocenter",
+   "logo": "logo.png", "logoArquivo": A + "mw_logo.png",
+   "titulo": "Pneus, alinhamento e balanceamento com qualidade.", "slogan": "Auto center em Jaguariaíva, com transparência e profissionalismo. Orçamento pelo WhatsApp.",
+   "bio": "Auto center em Jaguariaíva.\nPneus, alinhamento e balanceamento.",
+   "whatsapp": "5543998731162", "telefone": "(43) 99873-1162", "endereco": "R. José Carrer, 70 - Jaguariaíva - PR", "categoria": "Auto center", "animacao": "pneu", "animacaoTitulo": "Alinhamento e balanceamento",
+   "horarios": H(["08:00", "19:00"]),
+   "servicos": svc({"titulo": "Montagem de pneu", "texto": "Pneus novos montados com cuidado."}, {"titulo": "Alinhamento", "texto": "Carro firme e pneu durando mais."}, {"titulo": "Balanceamento", "texto": "Fim da vibração no volante."}),
+   "diferenciais": [{"titulo": "Transparência", "texto": "Você sabe o que vai ser feito e quanto custa."}, {"titulo": "Até 19h", "texto": "Horário estendido de segunda a sexta."}, {"titulo": "Pneus e mais", "texto": "Montagem, alinhamento, balanceamento e mecânica."}],
+   "depoimentos": dep(["Bruno Covalski", "Avaliação no Google", "Transparência e profissionalismo."], ["Luiz Brodowski", "Avaliação no Google", "Serviço padrão de qualidade e atendimento!"], ["Igo Albert Borges Matucheski", "Avaliação no Google", "Melhor autocenter da cidade."]),
+   "problema": "Instagram muito ativo (@mw.autocenter, 1.116 posts, 1.072 seguidores), mas no Google a nota é 3,5 com 11 avaliações e não tem site.",
+   "conferir": "Nota 3,5 escondida no site. Na conversa, fale do Google com cuidado: o foco é conseguir mais avaliações de quem já é cliente.",
+   "mensagem": msg("Vi o Instagram da MW Auto Center, com mais de mil posts, trabalho que não acaba mais. Só que no Google isso não aparece: não tem site e tem poucas avaliações, e é lá que muita gente decide onde levar o carro.", "Montei uma prévia de como poderia ficar o site de vocês, com a logo da MW")},
+]}
+
+for k, v in lotes.items():
+    json.dump(v, open(f"/home/claude/kit-oficina/lote-{k}.json", "w"), ensure_ascii=False, indent=2)
+print("ok", {k: len(v["oficinas"]) for k, v in lotes.items()})

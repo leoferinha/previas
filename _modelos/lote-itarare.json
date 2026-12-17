@@ -1,0 +1,509 @@
+{
+  "cidade": "Itararé - SP",
+  "data": "18/12/2026",
+  "base": "https://leoferinha.github.io/previas",
+  "arquivo": "lote-itarare.html",
+  "oficinas": [
+    {
+      "slug": "mc-mecanica-correia-itarare",
+      "nome": "M C Mecânica Correia",
+      "cor": "#1F6F8B",
+      "titulo": "Mecânica leve e pesada, com diagnóstico preciso.",
+      "slogan": "Mecânica de confiança no centro de Itararé. Orçamento pelo WhatsApp e preço justo.",
+      "bio": "Mecânica leve e pesada no centro de Itararé.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515981124591",
+      "telefone": "(15) 98112-4591",
+      "endereco": "R. Treze de Maio, 601 - Centro, Itararé - SP",
+      "nota": 4.9,
+      "avaliacoes": 23,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "13:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Mecânica leve",
+          "texto": "Carros e utilitários, da revisão ao reparo."
+        },
+        {
+          "titulo": "Mecânica pesada",
+          "texto": "Caminhões e veículos de carga."
+        },
+        {
+          "titulo": "Diagnóstico",
+          "texto": "Achar a causa do problema com rapidez e precisão."
+        },
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Natan Mendes",
+          "quando": "Avaliação no Google",
+          "texto": "O melhor mecânico da cidade, 5 estrelas é pouco para esse profissional!"
+        },
+        {
+          "nome": "Robson Masselli",
+          "quando": "Avaliação no Google",
+          "texto": "Atendimento muito bom, profissional excelente. Preço bom também. Parabéns."
+        },
+        {
+          "nome": "Vagner Scheidt",
+          "quando": "Avaliação no Google",
+          "texto": "Muito bom profissional, somos parceiros de longa data, mão de obra de respeito, valor justo."
+        }
+      ],
+      "problema": "Nota 4,9 com 23 avaliações (clientes chamam de 'o melhor mecânico da cidade'), mas sem site e sem Instagram encontrado. WhatsApp validado: conta comercial.",
+      "conferir": "Achei um @mecanica_correia no Instagram, mas é de São Jorge d'Oeste-PR, não é deles. Foto do WhatsApp é uma Kombi, não logo: ofereça criar a logo.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itararé e vi que a M C Mecânica Correia tem nota 4,9 no Google, com cliente dizendo que é o melhor mecânico da cidade. Mas quem procura não acha site nem Instagram de vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "ge-auto-mecanica-itarare",
+      "nome": "G.E Auto Mecânica",
+      "cor": "#2E6B4F",
+      "titulo": "Serviço de qualidade pro seu carro, em Itararé.",
+      "slogan": "Mecânica para carros com experiência e confiança. Orçamento pelo WhatsApp.",
+      "bio": "Mecânica para carros em Itararé.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515998593532",
+      "telefone": "(15) 99859-3532",
+      "endereco": "Rua 07 de Setembro, 2008 - Vila Beca, Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 8,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Ryan de Oliveira",
+          "quando": "Avaliação no Google",
+          "texto": "Serviço de alta qualidade, muito bom!"
+        },
+        {
+          "nome": "Jonathan Murilo",
+          "quando": "Avaliação no Google",
+          "texto": "Oficina top, serviço de alta qualidade."
+        }
+      ],
+      "problema": "Nota 5,0 com 8 avaliações, sem site. WhatsApp validado: conta comercial (sem foto de perfil).",
+      "conferir": "Existe um @ge_auto_mecanica (730 seguidores), mas não mostra cidade nem telefone: não usei. Pergunte se é deles.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itararé e vi que a G.E Auto Mecânica tem nota 5 no Google, só com elogios. Mas o perfil ainda está sem site e com poucas avaliações, e quem procura acaba indo em quem aparece mais completo.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "lm-garagem-itarare",
+      "nome": "LM Garagem",
+      "cor": "#8A3B12",
+      "titulo": "Os melhores profissionais da região, no centro de Itararé.",
+      "slogan": "Oficina mecânica com serviço de qualidade. Orçamento pelo WhatsApp.",
+      "bio": "Oficina mecânica no centro de Itararé.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515997502685",
+      "telefone": "(15) 99750-2685",
+      "endereco": "R. Treze de Maio, 658 - Centro, Itararé - SP",
+      "nota": 4.9,
+      "avaliacoes": 15,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sab": null,
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Fabrício Zambianco",
+          "quando": "Avaliação no Google",
+          "texto": "Lugar onde os profissionais são ótimos, fazem um serviço excelente, os melhores da região."
+        },
+        {
+          "nome": "Larissa Gomes",
+          "quando": "Avaliação no Google",
+          "texto": "Excelentes profissionais e serviços de qualidade!!"
+        },
+        {
+          "nome": "Renan Almeida",
+          "quando": "Avaliação no Google",
+          "texto": "Bons profissionais. Bom atendimento."
+        }
+      ],
+      "problema": "Nota 4,9 com 15 avaliações ('os melhores da região'), sem site e sem Instagram encontrado. WhatsApp validado: conta comercial com foto.",
+      "conferir": "Instagram não confirmado (há @lm_garagem07 e @lm__garage._, mas nenhum mostra Itararé).",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itararé e vi que a LM Garagem tem nota 4,9 no Google, com cliente dizendo que vocês são os melhores da região. Mas não encontrei site nem Instagram de vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "latino-auto-center-itarare",
+      "nome": "Latino Auto Center",
+      "cor": "#B7472A",
+      "titulo": "Mão de obra especializada e honesta.",
+      "slogan": "Auto center em Itararé com atendimento atencioso e preço justo. Orçamento pelo WhatsApp.",
+      "bio": "Auto center em Itararé.\nOrçamento pelo WhatsApp.",
+      "whatsapp": "5515981242137",
+      "telefone": "(15) 98124-2137",
+      "endereco": "R. São Pedro, 2838 - Vila Tonico Adolfo, Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 7,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "13:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "Jefferson Vieira",
+          "quando": "Avaliação no Google",
+          "texto": "Ótimo atendimento, pessoal atencioso. Mão de obra especializada e honesta! Ótimo preço."
+        }
+      ],
+      "problema": "Nota 5,0 com 7 avaliações (uma de 2 semanas atrás elogiando a honestidade), sem site e sem Instagram encontrado. WhatsApp validado.",
+      "conferir": "Lista de serviços é genérica de auto center.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Pesquisei oficina mecânica em Itararé e vi uma avaliação recente da Latino Auto Center elogiando a mão de obra honesta e o preço. Nota 5 no Google, mas sem site nem Instagram pra quem procura conhecer vocês.\n\nMontei uma prévia de como poderia ficar o site de vocês, já com horário, WhatsApp e avaliações de clientes: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    },
+    {
+      "slug": "pardal-auto-center-itarare",
+      "nome": "Pardal Auto Center",
+      "cor": "#1D4E9E",
+      "instagram": "pardalcentercar",
+      "logo": "logo.png",
+      "logoArquivo": "/home/claude/assets/pardal_logo.png",
+      "titulo": "A oficina que você confia, em Itararé.",
+      "slogan": "O centro automotivo especializado de Itararé. Orçamento pelo WhatsApp.",
+      "bio": "O centro automotivo especializado de Itararé.\nA oficina que você confia!",
+      "whatsapp": "5515997965207",
+      "telefone": "(15) 99796-5207",
+      "endereco": "R. João Mariano Ribas, 1309 - Vila Osório, Itararé - SP",
+      "nota": 5.0,
+      "avaliacoes": 4,
+      "horarios": {
+        "seg": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "ter": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qua": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "qui": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sex": [
+          "08:00",
+          "11:30",
+          "13:00",
+          "18:00"
+        ],
+        "sab": [
+          "08:00",
+          "12:00"
+        ],
+        "dom": null
+      },
+      "servicos": [
+        {
+          "titulo": "Revisão completa",
+          "texto": "Check-up dos itens de segurança, com orçamento antes de qualquer troca."
+        },
+        {
+          "titulo": "Troca de óleo e filtros",
+          "texto": "Óleo certo pro seu motor, na hora."
+        },
+        {
+          "titulo": "Freios",
+          "texto": "Pastilhas, discos e fluido."
+        },
+        {
+          "titulo": "Suspensão",
+          "texto": "Amortecedores, buchas e terminais."
+        },
+        {
+          "titulo": "Motor",
+          "texto": "Diagnóstico e reparo, do básico ao retífica."
+        },
+        {
+          "titulo": "Embreagem",
+          "texto": "Troca e regulagem."
+        }
+      ],
+      "diferenciais": [
+        {
+          "titulo": "Orçamento antes",
+          "texto": "Você sabe o valor antes de qualquer serviço."
+        },
+        {
+          "titulo": "Atendimento direto",
+          "texto": "Fale com a oficina pelo WhatsApp, sem enrolação."
+        },
+        {
+          "titulo": "Bem avaliada",
+          "texto": "Clientes da cidade recomendam no Google."
+        }
+      ],
+      "depoimentos": [
+        {
+          "nome": "José Paulo Ribeiro",
+          "quando": "Avaliação no Google",
+          "texto": "Muito bom, e o atendimento é ótimo."
+        },
+        {
+          "nome": "Anderson Rodrigues",
+          "quando": "Avaliação no Google",
+          "texto": "Uma mecânica de excelência."
+        }
+      ],
+      "siteHoje": "Sem site (o Google não leva pro Instagram)",
+      "problema": "Tem Instagram com logo forte (@pardalcentercar, 757 seguidores, mesmo telefone), mas o Google não tem site, nem link pro Insta, e só 4 avaliações.",
+      "conferir": "Logo e slogan 'A oficina que você confia!' vieram do Instagram.",
+      "mensagem": "Oi, tudo bem? Aqui é o Leonardo. Vi o Instagram da Pardal, com a logo e o slogan 'a oficina que você confia', muito bacana. Mas no Google o perfil de vocês tem só 4 avaliações, sem site e sem link pro Instagram, e quem pesquisa oficina em Itararé não vê nada disso.\n\nMontei uma prévia de como poderia ficar o site de vocês, com a logo de vocês: {link}\n\nÉ sem compromisso. Posso te mandar um áudio de 1 minuto explicando?"
+    }
+  ]
+}
